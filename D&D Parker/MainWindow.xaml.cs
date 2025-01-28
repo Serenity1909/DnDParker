@@ -19,12 +19,11 @@ namespace D_D_Parker
 
             // Lire un son à l'ouverture de la fenêtre
             mediaPlayer.Open(new Uri(@"Resources/Music/MainMusic.mp3", UriKind.Relative));
-            //mediaPlayer.Play();
+            mediaPlayer.Play();
             BackgroundVideo.Play();
 
-            var newGameWindow = new InGame();
-            newGameWindow.Show();
-            this.Close();
+            ConfirmationPopup.Visibility = Visibility.Collapsed;
+            SettingNewGame.Visibility = Visibility.Collapsed;
         }
 
         // Cette méthode est appelée au chargement de la fenêtre
@@ -109,7 +108,7 @@ namespace D_D_Parker
         {
             PlayClickSound();
             // Afficher la boîte de confirmation
-            ConfirmationPopup.Visibility = Visibility.Visible;
+            SettingNewGame.Visibility = Visibility.Visible;
             mainButton.Visibility = Visibility.Collapsed;
         }
 
@@ -121,10 +120,14 @@ namespace D_D_Parker
             // Fermer la boîte de confirmation
             ConfirmationPopup.Visibility = Visibility.Collapsed;
 
+            // Récupérer l'état des CheckBox
+            bool isMorkhanSelected = MorkhanCheckBox.IsChecked == true;
+            bool isElwickSelected = ElwickCheckBox.IsChecked == true;
+
             // Lancer la nouvelle partie
             mediaPlayer.Stop();
             BackgroundVideo.Stop();
-            var newGameWindow = new InGame();
+            var newGameWindow = new InGame(isMorkhanSelected, isElwickSelected);
             newGameWindow.Show();
             this.Close();
         }
@@ -135,7 +138,7 @@ namespace D_D_Parker
 
             // Cacher la boîte de confirmation
             ConfirmationPopup.Visibility = Visibility.Collapsed;
-            mainButton.Visibility = Visibility.Visible;
+            SettingNewGame.Visibility = Visibility.Visible;
         }
 
         private void LoadGame_Click(object sender, RoutedEventArgs e)
@@ -146,6 +149,20 @@ namespace D_D_Parker
         private void Option_Click(object sender, RoutedEventArgs e)
         {
             PlayClickSound();
+        }
+
+        // init settings new game
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            ConfirmationPopup.Visibility = Visibility.Visible;
+            SettingNewGame.Visibility = Visibility.Collapsed;
+        }
+
+        // cancel settings new game
+        private void Button_Click_2(object sender, RoutedEventArgs e)
+        {
+            SettingNewGame.Visibility = Visibility.Collapsed;
+            mainButton.Visibility = Visibility.Visible;
         }
     }
 }

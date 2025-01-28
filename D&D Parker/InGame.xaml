@@ -510,7 +510,7 @@
             </Grid>
 
             <!-- Cards Morkahn -->
-            <Grid Grid.Row="2" Grid.Column="0" Margin="0,0,0,5">
+            <Grid x:Name="CardsMorkhan" Grid.Row="2" Grid.Column="0" Margin="0,0,0,5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -543,7 +543,7 @@
                 </Grid>
             </Grid>
             <!-- Bagpack Morkahn -->
-            <Grid Grid.Row="2" Grid.Column="2">
+            <Grid x:Name="BagpackMorkhan" Grid.Row="2" Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
@@ -584,7 +584,7 @@
                 </Grid>
             </Grid>
             <!-- Paper Morkahn -->
-            <Grid Grid.Row="2" Grid.Column="1">
+            <Grid x:Name="PaperMorkhan" Grid.Row="2" Grid.Column="1">
                 <Viewbox Stretch="Fill">
                     <Grid>
                         <Image x:Name="MorkahnImage" Source="Resources/Perso/Morkahn.jpg" Margin="0,0,0,1"/>
@@ -907,7 +907,7 @@
             </Grid>
 
             <!-- Cards Elwick -->
-            <Grid Grid.Row="2" Grid.Column="3" Margin="0,0,0,5">
+            <Grid x:Name="CardsElwick" Grid.Row="2" Grid.Column="3" Margin="0,0,0,5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -948,7 +948,7 @@
                 </Grid>
             </Grid>
             <!-- Bagpack Elwick -->
-            <Grid Grid.Row="2" Grid.Column="5">
+            <Grid x:Name="BagpackElwick" Grid.Row="2" Grid.Column="5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
@@ -997,7 +997,7 @@
                 </Grid>
             </Grid>
             <!-- Paper Elwick -->
-            <Grid Grid.Row="2" Grid.Column="4">
+            <Grid x:Name="PaperElwick" Grid.Row="2" Grid.Column="4">
                 <Viewbox Stretch="Fill">
                     <Grid>
                         <Image x:Name="ElwickImage" Source="/Resources/Perso/Elwick.jpg" Margin="0,0,0,1"/>

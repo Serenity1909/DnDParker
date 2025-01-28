@@ -20,6 +20,9 @@ namespace D_D_Parker
 {
     public partial class InGame : Window
     {
+        public bool IsMorkhanSelected { get; private set; }
+        public bool IsElwickSelected { get; private set; }
+       
         private MediaPlayer mediaPlayer = new MediaPlayer();
 
         private Dictionary<string, Dictionary<string, List<Card>>> cardCategories = new Dictionary<string, Dictionary<string, List<Card>>>(); // Dictionnaire des cartes disponible en jeu
@@ -35,15 +38,30 @@ namespace D_D_Parker
 
         private Window cardWindow;
 
-        public InGame()
+        public InGame(bool isMorkhanSelected, bool isElwickSelected)
         {
             InitializeComponent();
 
+            IsMorkhanSelected = isMorkhanSelected;
+            IsElwickSelected = isElwickSelected;
+
             mediaPlayer.Open(new Uri(@"Resources/Music/InGameMusic.mp3", UriKind.Relative));
-            //mediaPlayer.Play();
+            mediaPlayer.Play();
 
             LoadAvailableCards(); // Charger les cartes disponibles
 
+            if (!IsMorkhanSelected)
+            {
+                CardsMorkhan.Visibility = Visibility.Collapsed;
+                BagpackMorkhan.Visibility = Visibility.Collapsed;
+                PaperMorkhan.Visibility = Visibility.Collapsed;
+            }
+            if (!isElwickSelected)
+            {
+                CardsElwick.Visibility = Visibility.Collapsed;
+                BagpackElwick.Visibility = Visibility.Collapsed;
+                PaperElwick.Visibility = Visibility.Collapsed;
+            }
         }
 
         // CARD GESTION ---------------------------------------------------------------------------------------
@@ -264,7 +282,7 @@ namespace D_D_Parker
                 Width = 300,
                 Height = 200,
                 Stretch = Stretch.Uniform,
-                Margin = new Thickness(0, 50, 0, 0)
+                Margin = new Thickness(0, 60, 0, 0)
             };
 
             // Appliquer une rotation de 90° vers la droite à la fenêtre
@@ -296,7 +314,7 @@ namespace D_D_Parker
                 Content = "Fermer",
                 Width = 100,
                 Height = 30,
-                Margin = new Thickness(0, 20, 0, 0),
+                Margin = new Thickness(0, 60, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Center
             };
 
