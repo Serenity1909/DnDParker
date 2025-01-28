@@ -33,6 +33,8 @@ namespace D_D_Parker
         private bool _isDragging = false;
         private Image _draggedImage = null;
 
+        private Window cardWindow;
+
         public InGame()
         {
             InitializeComponent();
@@ -243,7 +245,7 @@ namespace D_D_Parker
             Card randomCard = ShowRandomCardallCards[rand.Next(ShowRandomCardallCards.Count)];
 
             // Création de la fenêtre popup
-            Window cardWindow = new Window
+            cardWindow = new Window
             {
                 Width = 300,
                 Height = 350,
@@ -285,12 +287,6 @@ namespace D_D_Parker
 
                     // Démarrer le drag-and-drop
                     DragDrop.DoDragDrop(cardImage, data, DragDropEffects.Move);
-
-                    // supprimer de cardCategories
-                    RemoveCardFromCategories(randomCard);
-
-                    // Fermer la fenêtre une fois l'opération de drag-and-drop effectuée
-                    cardWindow.Close();
                 }
             };
 
@@ -378,14 +374,25 @@ namespace D_D_Parker
                 {
                     // Démarrer le drag & drop
                     DataObject data = new DataObject();
-                    data.SetData(typeof(Card), selectedCard);
+
+                    // Créez une instance Image basée sur l'ImageSource de la carte
+                    Image selectedImage = new Image
+                    {
+                        Source = selectedCard.ImageSource, // Assurez-vous que selectedCard.ImageSource est bien une BitmapImage
+                        Width = 150,  // Vous pouvez ajuster la taille comme vous voulez
+                        Height = 100,
+                        Tag = "DiscardPile"
+                    };
+
+                    // Ajoutez les données au DataObject
+                    data.SetData(typeof(BitmapImage), selectedCard.ImageSource);
+                    data.SetData(typeof(Image), selectedImage);  // Ajoutez l'instance Image
+                    data.SetData(typeof(string), selectedCard.Category);
 
                     DragDrop.DoDragDrop(listBox, data, DragDropEffects.Move);
 
-                    // Une fois récupérée, supprimer la carte de la défausse
-                    discardedCards.Remove(selectedCard);
-                    listBox.ItemsSource = null;  // Rafraîchir la liste
-                    listBox.ItemsSource = discardedCards;
+                    // Fermer le menu contextuel après l'opération de drag & drop
+                    contextMenu.IsOpen = false;
                 }
             };
 
@@ -536,9 +543,35 @@ namespace D_D_Parker
 
                 // Supprimer l'image de la grille source
                 draggedImage.Source = null;
+
+                // Si la carte vient de la pile de défausse, supprimer la carte de la défausse
+                if (draggedImage.Tag as string == "DiscardPile")
+                {
+                    var cardToRemove = discardedCards.FirstOrDefault(c => c.ImageSource == draggedImageSource);
+                    if (cardToRemove != null)
+                    {
+                        discardedCards.Remove(cardToRemove);
+                    }
+                }
+                else
+                {
+                    // Associer une carte avec l'image source
+                    var cardToRemove = GetCardFromCategory(draggedCategory, draggedImageSource);
+                    if (cardToRemove != null)
+                    {
+                        RemoveCardFromCategories(cardToRemove);
+                        cardWindow.Close();
+                    }
+                }
             }
             else // Si la grille cible est déjà occupée, on échange les cartes
             {
+                // Vérifier si l'image vient de la pile de défausse
+                if (draggedImage.Tag as string == "DiscardPile")
+                {
+                    return;
+                }
+
                 var tempSource = targetImage.Source;
                 var tempCategory = targetImage.Tag as string;
 
@@ -550,7 +583,7 @@ namespace D_D_Parker
 
                 // Vérifier si l'ancienne carte peut retourner dans son emplacement d'origine
                 if (sourceCategory != "Bagpack" && sourceCategory != tempCategory)
-                    return; // Annuler l'échange si l'ancienne carte ne peut pas retourner à sa place
+                    return;
 
                 // Effectuer l'échange
                 targetImage.Source = draggedImageSource;
@@ -559,6 +592,23 @@ namespace D_D_Parker
                 draggedImage.Source = tempSource;
                 draggedImage.Tag = tempCategory;
             }
+        }
+
+        // Méthode pour obtenir la carte à partir de la catégorie et de l'image source
+        private Card GetCardFromCategory(string category, BitmapImage imageSource)
+        {
+            foreach (var mainCategory in cardCategories.Values)
+            {
+                foreach (var subCategory in mainCategory.Values)
+                {
+                    var card = subCategory.FirstOrDefault(c => c.ImageSource != null && c.ImageSource.UriSource == imageSource.UriSource);
+                    if (card != null)
+                    {
+                        return card;
+                    }
+                }
+            }
+            return null;
         }
 
         private void ClearImage_Click(object sender, RoutedEventArgs e)
@@ -681,10 +731,17 @@ namespace D_D_Parker
                 return;
             }
 
-            // Vérifier si les Tag des Grids source et cible sont identiques
+            // Vérifier si le parent de draggedImage est bien un Grid
             var draggedGrid = VisualTreeHelper.GetParent(draggedImage) as Grid;
 
-            if (draggedGrid != null && draggedGrid.Tag.ToString() != targetGrid.Tag.ToString())
+            // Si draggedGrid est null, sortir de la méthode
+            if (draggedGrid == null)
+            {
+                return;
+            }
+
+            // Vérifier si les Tag des Grids source et cible sont identiques
+            if (draggedGrid.Tag.ToString() != targetGrid.Tag.ToString())
             {
                 return;
             }
@@ -697,7 +754,9 @@ namespace D_D_Parker
                 targetGrid.Children.Add(targetImage);
             }
 
-            if (targetImage.Source == null) // Vérifier si l'image est vide (bagpack vide)
+            // Vérifier que le Tag de la grille source et de la grille cible sont identiques ou sont égaux à "Bagpack"
+            if (targetImage.Source == null &&
+                (draggedGrid.Tag.ToString() == targetGrid.Tag.ToString() || draggedGrid.Tag.ToString() == "Bagpack"))
             {
                 // Déplacer l'image vers la nouvelle grille
                 targetImage.Source = draggedImage.Source;
@@ -707,7 +766,7 @@ namespace D_D_Parker
             }
         }
 
-        // Lorsqu'on passe la souris sur une grille de drop (permet de gérer visuellement)
+
         private void Grid_DragOver_Token(object sender, DragEventArgs e)
         {
             // On permet simplement de déplacer l'image sans conditions supplémentaires
