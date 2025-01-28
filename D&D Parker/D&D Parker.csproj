@@ -1,0 +1,674 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>D_D_Parker</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Cards\Base\Artefact\amulette d oudammara.png" />
+    <None Remove="Resources\Cards\Base\Artefact\amulette de yondalla.png" />
+    <None Remove="Resources\Cards\Base\Artefact\amulette_de_yondalla.png" />
+    <None Remove="Resources\Cards\Base\Artefact\amulette_d_oudammara.png" />
+    <None Remove="Resources\Cards\Base\Artefact\anneau des ombres.png" />
+    <None Remove="Resources\Cards\Base\Artefact\anneau_des_ombres.png" />
+    <None Remove="Resources\Cards\Base\Artefact\bouclier du chaos.png" />
+    <None Remove="Resources\Cards\Base\Artefact\bouclier miroir elfe.png" />
+    <None Remove="Resources\Cards\Base\Artefact\bouclier_du_chaos.png" />
+    <None Remove="Resources\Cards\Base\Artefact\bouclier_miroir_elfe.png" />
+    <None Remove="Resources\Cards\Base\Artefact\cape de boccob.png" />
+    <None Remove="Resources\Cards\Base\Artefact\cape_de_boccob.png" />
+    <None Remove="Resources\Cards\Base\Artefact\cape_en_peau_d_ecorce.png" />
+    <None Remove="Resources\Cards\Base\Artefact\cor de l%27invocateur.png" />
+    <None Remove="Resources\Cards\Base\Artefact\cor_de_l_invocateur.png" />
+    <None Remove="Resources\Cards\Base\Artefact\fortune de yondalla.png" />
+    <None Remove="Resources\Cards\Base\Artefact\fortune_de_yondalla.png" />
+    <None Remove="Resources\Cards\Base\Artefact\orbe de vision lucide.png" />
+    <None Remove="Resources\Cards\Base\Artefact\orbe_de_vision_lucide.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion d arret du temps.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion d attaque soudaine.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion d introspection.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion d ombre fumigene.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion d%27initiative.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de benediction de kord.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de cercle de guerison.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de faiblesse supreme.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de fou rire.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de la sagesse d%27olidammara.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de main imperieuse.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de montee d adrenaline.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de restauration partielle.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de restauration supreme.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de restauration supreme3.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de restauration.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de soins importants.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de soins legers.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion de soins moderes.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_benediction_de_kord.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_cercle_de_guerison.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_faiblesse.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_faiblesse_supreme.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_fou_rire.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_la_sagesse_d_olidammara.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_main_imperieuse.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_montee_d_adrenaline.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_restauration.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_restauration_partielle.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_restauration_supreme.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_restauration_supreme3.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_soins_importants.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_soins_legers.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_de_soins_moderes.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_d_arret_du_temps.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_d_attaque_soudaine.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_d_initiative.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_d_introspection.png" />
+    <None Remove="Resources\Cards\Base\Potion\potion_d_ombre_fumigene.png" />
+    <None Remove="Resources\Cards\Base\Spell\arme spirituelle.png" />
+    <None Remove="Resources\Cards\Base\Spell\arme_spirituelle.png" />
+    <None Remove="Resources\Cards\Base\Spell\bouclier d energie.png" />
+    <None Remove="Resources\Cards\Base\Spell\bouclier_d_energie.png" />
+    <None Remove="Resources\Cards\Base\Spell\boule de feu.png" />
+    <None Remove="Resources\Cards\Base\Spell\boule_de_feu.png" />
+    <None Remove="Resources\Cards\Base\Spell\brume de dissimulation.png" />
+    <None Remove="Resources\Cards\Base\Spell\brume_de_dissimulation.png" />
+    <None Remove="Resources\Cards\Base\Spell\cage de force.png" />
+    <None Remove="Resources\Cards\Base\Spell\cage_de_force.png" />
+    <None Remove="Resources\Cards\Base\Spell\cercle de guerison partielle.png" />
+    <None Remove="Resources\Cards\Base\Spell\cercle de guerison.png" />
+    <None Remove="Resources\Cards\Base\Spell\cercle_de_guerison.png" />
+    <None Remove="Resources\Cards\Base\Spell\cercle_de_guerison_partielle.png" />
+    <None Remove="Resources\Cards\Base\Spell\colonne de feu.png" />
+    <None Remove="Resources\Cards\Base\Spell\colonne_de_feu.png" />
+    <None Remove="Resources\Cards\Base\Spell\cone de froid.png" />
+    <None Remove="Resources\Cards\Base\Spell\cone_de_froid.png" />
+    <None Remove="Resources\Cards\Base\Spell\eclair multiple.png" />
+    <None Remove="Resources\Cards\Base\Spell\eclair.png" />
+    <None Remove="Resources\Cards\Base\Spell\eclair_multiple.png" />
+    <None Remove="Resources\Cards\Base\Spell\fleche acide de melf.png" />
+    <None Remove="Resources\Cards\Base\Spell\fleches enflammees.png" />
+    <None Remove="Resources\Cards\Base\Spell\fleches_enflammees.png" />
+    <None Remove="Resources\Cards\Base\Spell\fleche_acide_de_melf.png" />
+    <None Remove="Resources\Cards\Base\Spell\mains brulantes.png" />
+    <None Remove="Resources\Cards\Base\Spell\mains_brulantes.png" />
+    <None Remove="Resources\Cards\Base\Spell\poing de bigby.png" />
+    <None Remove="Resources\Cards\Base\Spell\poing_de_bigby.png" />
+    <None Remove="Resources\Cards\Base\Spell\projectile magique.png" />
+    <None Remove="Resources\Cards\Base\Spell\projectile_magique.png" />
+    <None Remove="Resources\Cards\Base\Spell\rayon de givre.png" />
+    <None Remove="Resources\Cards\Base\Spell\rayon_de_givre.png" />
+    <None Remove="Resources\Cards\Base\Spell\restauration supreme.png" />
+    <None Remove="Resources\Cards\Base\Spell\restauration_supreme.png" />
+    <None Remove="Resources\Cards\Base\Spell\serviteur_invisible.png" />
+    <None Remove="Resources\Cards\Base\Spell\tempete de feu.png" />
+    <None Remove="Resources\Cards\Base\Spell\tempete de glace.png" />
+    <None Remove="Resources\Cards\Base\Spell\tempete_de_feu.png" />
+    <None Remove="Resources\Cards\Base\Spell\tempete_de_glace.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arbalete de la foi.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arbalete sacree de pelor.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arbalete_de_la_foi.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arbalete_sacree_de_pelor.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc beni des elfes.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc de liberte.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc long composite.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc long des seigneurs elfes.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc petrificateur de medusa.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc phenix.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc_beni_des_elfes.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc_court_des_anciens.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc_de_liberte.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc_long_composite.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc_long_des_seigneurs_elfes.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc_petrificateur_de_medusa.png" />
+    <None Remove="Resources\Cards\Base\Weapon\arc_phenix.png" />
+    <None Remove="Resources\Cards\Base\Weapon\bolas impitoyables.png" />
+    <None Remove="Resources\Cards\Base\Weapon\bolas_impitoyables.png" />
+    <None Remove="Resources\Cards\Base\Weapon\bombes flash.png" />
+    <None Remove="Resources\Cards\Base\Weapon\bombes_flash.png" />
+    <None Remove="Resources\Cards\Base\Weapon\cape en peau d ecorce.png" />
+    <None Remove="Resources\Cards\Base\Weapon\dague de lancer equilibree.png" />
+    <None Remove="Resources\Cards\Base\Weapon\dague_de_lancer_equilibree.png" />
+    <None Remove="Resources\Cards\Base\Weapon\epee a deux mains.png" />
+    <None Remove="Resources\Cards\Base\Weapon\epee large a deux mains.png" />
+    <None Remove="Resources\Cards\Base\Weapon\epee large.png" />
+    <None Remove="Resources\Cards\Base\Weapon\epee tourmentee d esclavage.png" />
+    <None Remove="Resources\Cards\Base\Weapon\epee_a_deux_mains.png" />
+    <None Remove="Resources\Cards\Base\Weapon\epee_large.png" />
+    <None Remove="Resources\Cards\Base\Weapon\epee_large_a_deux_mains.png" />
+    <None Remove="Resources\Cards\Base\Weapon\epee_tourmentee_d_esclavage.png" />
+    <None Remove="Resources\Cards\Base\Weapon\fendeur de crane.png" />
+    <None Remove="Resources\Cards\Base\Weapon\fendeur_de_crane.png" />
+    <None Remove="Resources\Cards\Base\Weapon\fendoir a os.png" />
+    <None Remove="Resources\Cards\Base\Weapon\fendoir_a_os.png" />
+    <None Remove="Resources\Cards\Base\Weapon\fidele hache de forge naine.png" />
+    <None Remove="Resources\Cards\Base\Weapon\fidele_hache_de_forge_naine.png" />
+    <None Remove="Resources\Cards\Base\Weapon\furie du dragon.png" />
+    <None Remove="Resources\Cards\Base\Weapon\furie_du_dragon.png" />
+    <None Remove="Resources\Cards\Base\Weapon\gantelet de miseres.png" />
+    <None Remove="Resources\Cards\Base\Weapon\gantelet_de_miseres.png" />
+    <None Remove="Resources\Cards\Base\Weapon\hache de fureur de kord.png" />
+    <None Remove="Resources\Cards\Base\Weapon\hache du maitre.png" />
+    <None Remove="Resources\Cards\Base\Weapon\hache perche.png" />
+    <None Remove="Resources\Cards\Base\Weapon\hache_de_fureur_de_kord.png" />
+    <None Remove="Resources\Cards\Base\Weapon\hache_du_maitre.png" />
+    <None Remove="Resources\Cards\Base\Weapon\hache_perche.png" />
+    <None Remove="Resources\Cards\Base\Weapon\heraut de la douleur.png" />
+    <None Remove="Resources\Cards\Base\Weapon\heraut_de_la_douleur.png" />
+    <None Remove="Resources\Cards\Base\Weapon\hurleur.png" />
+    <None Remove="Resources\Cards\Base\Weapon\lames des rois proscrits.png" />
+    <None Remove="Resources\Cards\Base\Weapon\lames_des_rois_proscrits.png" />
+    <None Remove="Resources\Cards\Base\Weapon\le liberateur.png" />
+    <None Remove="Resources\Cards\Base\Weapon\le_liberateur.png" />
+    <None Remove="Resources\Cards\Base\Weapon\marteau de liberte.png" />
+    <None Remove="Resources\Cards\Base\Weapon\marteau de soumission.png" />
+    <None Remove="Resources\Cards\Base\Weapon\marteau_de_liberte.png" />
+    <None Remove="Resources\Cards\Base\Weapon\marteau_de_soumission.png" />
+    <None Remove="Resources\Cards\Base\Weapon\masse d arme de la delivrance.png" />
+    <None Remove="Resources\Cards\Base\Weapon\masse d arme de la foi.png" />
+    <None Remove="Resources\Cards\Base\Weapon\masse_d_arme_de_la delivrance.png" />
+    <None Remove="Resources\Cards\Base\Weapon\masse_d_arme_de_la_foi.png" />
+    <None Remove="Resources\Cards\Base\Weapon\porte mort.png" />
+    <None Remove="Resources\Cards\Base\Weapon\porte_mort.png" />
+    <None Remove="Resources\Cards\Base\Weapon\potion de faiblesse.png" />
+    <None Remove="Resources\Cards\Base\Weapon\sarbacane empoisonnee.png" />
+    <None Remove="Resources\Cards\Base\Weapon\sarbacane_empoisonnee.png" />
+    <None Remove="Resources\Cards\Base\Weapon\serviteur insoumis de kord.png" />
+    <None Remove="Resources\Cards\Base\Weapon\serviteur invisible.png" />
+    <None Remove="Resources\Cards\Base\Weapon\serviteur_insoumis_de_kord.png" />
+    <None Remove="Resources\Cards\Base\Weapon\shurikens explosifs.png" />
+    <None Remove="Resources\Cards\Base\Weapon\shurikens_explosifs.png" />
+    <None Remove="Resources\Cards\Base\Weapon\vrile du tourment.png" />
+    <None Remove="Resources\Cards\Base\Weapon\vrile_du_tourment.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\bracers_of_archery.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\bracers_of_speed.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\bracers_of_thrusting.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\crystal_ball_of_bevann.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\harp_of_charming.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\horn_of_fog.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\knapsack_of_holding.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\manual_of_spells.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\mask_of_ti-serp.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\medaillion_of_boccob.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\ring_of_ehlonna.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\ring_of_obadhai.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\ring_of_traps.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\twisted_cape_of_fingers.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\wand_of_revealing.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Artefact\wooden_shield.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Potion\elixir_of_nature.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Potion\herbal_potion.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Spell\chant_of_recovery.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Spell\command_charge.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Spell\hold_spell.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Spell\open-close_door.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Spell\spell_of_brilliance.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Spell\summon_object.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Spell\teleport_spell.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Spell\trap_master_spell.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Spell\warth_of_nature.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Weapon\bow_of_fortune.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Weapon\resolution_crossbow.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Weapon\staff_of_might.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Weapon\staff_of_striking.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Weapon\staff_of_tempers.png" />
+    <None Remove="Resources\Cards\Forbidden_forest\Weapon\staff_pf_recovery.png" />
+    <None Remove="Resources\DD_Title.png" />
+    <None Remove="Resources\fond_ecran.png" />
+    <None Remove="Resources\fond_ecran_InGame.jpg" />
+    <None Remove="Resources\Icon.ico" />
+    <None Remove="Resources\Img\chest.png" />
+    <None Remove="Resources\Img\piege_off.png" />
+    <None Remove="Resources\Img\piege_on.png" />
+    <None Remove="Resources\Img\token_Sans_fond.png" />
+    <None Remove="Resources\Img\trappe.png" />
+    <None Remove="Resources\MainBackground.mp4" />
+    <None Remove="Resources\MainMusic.mp3" />
+    <None Remove="Resources\Music\beginGame.mp3" />
+    <None Remove="Resources\Music\clicButton.mp3" />
+    <None Remove="Resources\Music\InGameMusic.mp3" />
+    <None Remove="Resources\Perso\Elwick.jpg" />
+    <None Remove="Resources\Perso\Jozan.jpg" />
+    <None Remove="Resources\Perso\Lidda.jpg" />
+    <None Remove="Resources\Perso\Mialye.jpg" />
+    <None Remove="Resources\Perso\Morkahn.jpg" />
+    <None Remove="Resources\Perso\Regdar.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\Cards\Base\Artefact\amulette_de_yondalla.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Artefact\amulette_d_oudammara.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Artefact\anneau_des_ombres.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Artefact\bouclier_du_chaos.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Artefact\bouclier_miroir_elfe.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Artefact\cape_de_boccob.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Artefact\cape_en_peau_d_ecorce.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Artefact\cor_de_l_invocateur.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Artefact\fortune_de_yondalla.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Artefact\orbe_de_vision_lucide.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_benediction_de_kord.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_cercle_de_guerison.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_faiblesse.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_faiblesse_supreme.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_fou_rire.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_la_sagesse_d_olidammara.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_main_imperieuse.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_montee_d_adrenaline.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_restauration.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_restauration_partielle.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_restauration_supreme.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_restauration_supreme3.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_soins_importants.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_soins_legers.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_de_soins_moderes.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_d_arret_du_temps.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_d_attaque_soudaine.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_d_initiative.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_d_introspection.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Potion\potion_d_ombre_fumigene.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\arme_spirituelle.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\bouclier_d_energie.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\boule_de_feu.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\brume_de_dissimulation.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\cage_de_force.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\cercle_de_guerison.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\cercle_de_guerison_partielle.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\colonne_de_feu.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\cone_de_froid.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\eclair.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\eclair_multiple.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\fleches_enflammees.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\fleche_acide_de_melf.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\mains_brulantes.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\poing_de_bigby.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\projectile_magique.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\rayon_de_givre.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\restauration_supreme.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\serviteur_invisible.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\tempete_de_feu.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Spell\tempete_de_glace.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\arbalete_de_la_foi.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\arbalete_sacree_de_pelor.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\arc_beni_des_elfes.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\arc_de_liberte.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\arc_long_composite.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\arc_long_des_seigneurs_elfes.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\arc_petrificateur_de_medusa.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\arc_phenix.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\bolas_impitoyables.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\bombes_flash.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\dague_de_lancer_equilibree.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\epee_a_deux_mains.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\epee_large.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\epee_large_a_deux_mains.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\epee_tourmentee_d_esclavage.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\fendeur_de_crane.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\fendoir_a_os.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\fidele_hache_de_forge_naine.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\furie_du_dragon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\gantelet_de_miseres.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\hache_de_fureur_de_kord.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\hache_du_maitre.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\hache_perche.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\heraut_de_la_douleur.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\lames_des_rois_proscrits.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\le_liberateur.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\marteau_de_liberte.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\marteau_de_soumission.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\masse_d_arme_de_la delivrance.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\masse_d_arme_de_la_foi.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\porte_mort.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\sarbacane_empoisonnee.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\serviteur_insoumis_de_kord.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\shurikens_explosifs.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\vrile_du_tourment.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\bracers_of_archery.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\bracers_of_speed.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\bracers_of_thrusting.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\crystal_ball_of_bevann.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\harp_of_charming.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\horn_of_fog.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\knapsack_of_holding.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\manual_of_spells.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\mask_of_ti-serp.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\medaillion_of_boccob.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\ring_of_ehlonna.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\ring_of_obadhai.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\ring_of_traps.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\twisted_cape_of_fingers.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\wand_of_revealing.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Artefact\wooden_shield.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Potion\elixir_of_nature.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Potion\herbal_potion.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Spell\chant_of_recovery.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Spell\command_charge.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Spell\hold_spell.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Spell\open-close_door.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Spell\spell_of_brilliance.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Spell\summon_object.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Spell\teleport_spell.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Spell\trap_master_spell.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Spell\warth_of_nature.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Weapon\bow_of_fortune.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Weapon\resolution_crossbow.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Weapon\staff_of_might.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Weapon\staff_of_striking.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Weapon\staff_of_tempers.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Forbidden_forest\Weapon\staff_pf_recovery.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Img\chest.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Img\DD_Title.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Img\fond_ecran_InGame.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Img\Icon.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Img\piege_off.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Img\piege_on.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Img\token_Sans_fond.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Img\trappe.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Music\beginGame.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Music\clicButton.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Music\InGameMusic.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Perso\Elwick.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Perso\Morkahn.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Video\MainBackground.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Music\MainMusic.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Perso\Jozan.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Perso\Lidda.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Perso\Mialye.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Perso\Regdar.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\Cards\Base\Weapon\arc_court_des_anciens.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Base\Weapon\hurleur.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Resources\Cards\Eternal_winter\Artefact\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Potion\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Spell\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Weapon\" />
+  </ItemGroup>
+
+</Project>
