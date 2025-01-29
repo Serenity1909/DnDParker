@@ -119,8 +119,8 @@
             </Button>
 
             <!-- Setting Button -->
-            <Button Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="45" Height="45"
-                 Margin="0,2,0,0" BorderThickness="2" BorderBrush="Black" Background="Transparent" Click="SettingsButton_Click">
+            <Button Grid.Row="2" HorizontalAlignment="Center" Width="45" Height="45"
+                 Margin="0,2,0,0" BorderThickness="2" BorderBrush="Black" Background="Transparent" Click="SettingsButton_Click" VerticalAlignment="Bottom">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
                         <Grid>

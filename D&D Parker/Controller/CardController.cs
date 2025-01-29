@@ -1,0 +1,180 @@
+﻿using D_D_Parker.Model;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows;
+
+namespace D_D_Parker.Controller
+{
+    internal class CardController
+    {
+        private Dictionary<string, Dictionary<string, List<Card>>> cardCategories = new();
+        private Dictionary<string, Dictionary<string, List<Card>>> GameAllCards = new();
+
+        // Charger les cartes disponibles dans la liste
+        public (Dictionary<string, Dictionary<string, List<Card>>>, Dictionary<string, Dictionary<string, List<Card>>>) LoadAvailableCards(
+            string selectedGameMode,
+            bool isHiverEternelSelected,
+            bool isForetInterditeSelected,
+            bool newGame)
+        {
+            string[] mainCategories = { "Base", "Eternal_winter", "Forbidden_forest" };
+            string[] levelCards = { "1", "2", "3", "Special" };
+            string[] subCategories = { "Weapon", "Spell", "Artefact", "Potion" };
+
+            Dictionary<string, Dictionary<string, List<Card>>> cardCategories = new();
+            Dictionary<string, Dictionary<string, List<Card>>> GameAllCards = new();
+
+            foreach (var mainCategory in mainCategories)
+            {
+                if (mainCategory == "Eternal_winter" && !isHiverEternelSelected) continue;
+                if (mainCategory == "Forbidden_forest" && !isForetInterditeSelected) continue;
+
+                Dictionary<string, List<Card>> subCategoryDict = new();
+                Dictionary<string, List<Card>> gameAllSubCategoryDict = new();
+
+                foreach (var subCategory in subCategories)
+                {
+                    List<Card> gameAllCardsList = new();
+                    List<Card> selectedCardsList = new();
+
+                    foreach (var level in levelCards)
+                    {
+                        string folderPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Cards", mainCategory, subCategory, level);
+
+                        if (Directory.Exists(folderPath))
+                        {
+                            string[] imageFiles = Directory.GetFiles(folderPath, "*.png");
+                            foreach (string file in imageFiles)
+                            {
+                                string fileName = Path.GetFileNameWithoutExtension(file);
+                                Card card = new(fileName, file, subCategory, level);
+                                gameAllCardsList.Add(card);
+                            }
+                        }
+                    }
+
+                    gameAllSubCategoryDict[subCategory] = new List<Card>(gameAllCardsList);
+
+                    if (newGame)
+                    {
+                        selectedCardsList = selectedGameMode == "Hiver Éternel"
+                            ? gameAllCardsList.Where(c => c.Level == "1" || c.Level == "2" || c.Level == "3").ToList()
+                            : gameAllCardsList.Where(c => c.Level == "1").ToList();
+                    }
+                    else
+                    {
+                        selectedCardsList = new List<Card>(gameAllCardsList);
+                    }
+
+                    subCategoryDict[subCategory] = selectedCardsList;
+                }
+
+                cardCategories[mainCategory] = subCategoryDict;
+                GameAllCards[mainCategory] = gameAllSubCategoryDict;
+            }
+
+            MessageBox.Show($"Total categories loaded: {GameAllCards.Count}");
+
+            return (cardCategories, GameAllCards);
+        }
+
+        // Gestionnaire générique de clic droit
+        public void Border_RightClick(object sender, MouseButtonEventArgs e, List<string> mainCategory, List<string> subCategories, List<string> levelCards, Dictionary<string, Dictionary<string, List<Card>>> cardCategories,
+             Dictionary<string, Dictionary<string, List<Card>>> GameAllCards)
+        {
+            var contextMenu = new ContextMenu { Width = 260 };
+            var searchBox = new TextBox { Margin = new Thickness(5), Width = 200 };
+            var listBox = new ListBox { HorizontalAlignment = HorizontalAlignment.Stretch, Height = 300, Width = 200 };
+            var Border_RightClickallCards = new List<Card>();
+
+            foreach (var subMenu in mainCategory)
+            {
+                if (GameAllCards.ContainsKey(subMenu))
+                {
+                    foreach (var subCategory in subCategories)
+                    {
+                        if (GameAllCards[subMenu].ContainsKey(subCategory))
+                        {
+                            foreach (var level in levelCards)
+                            {
+                                var cardsForLevel = GameAllCards[subMenu][subCategory]
+                                    .Where(card => card.Level == level)
+                                    .ToList();
+                                Border_RightClickallCards.AddRange(cardsForLevel);
+                            }
+                        }
+                    }
+                }
+            }
+
+            //MessageBox.Show($"Total cards found: {Border_RightClickallCards.Count}");
+
+            listBox.ItemsSource = Border_RightClickallCards;
+
+            var itemTemplate = new DataTemplate(typeof(Card));
+            var imageFactory = new FrameworkElementFactory(typeof(Image));
+            imageFactory.SetBinding(Image.SourceProperty, new Binding("ImageSource"));
+            imageFactory.SetValue(FrameworkElement.WidthProperty, 150.0);
+            imageFactory.SetValue(FrameworkElement.HeightProperty, 100.0);
+
+            var stackPanelFactory = new FrameworkElementFactory(typeof(StackPanel));
+            stackPanelFactory.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal);
+            stackPanelFactory.AppendChild(imageFactory);
+
+            itemTemplate.VisualTree = stackPanelFactory;
+            listBox.ItemTemplate = itemTemplate;
+
+            listBox.SelectionChanged += (s, args) =>
+            {
+                var selectedCard = listBox.SelectedItem as Card;
+                if (selectedCard != null)
+                {
+                    var grid = sender as Grid;
+                    if (grid != null)
+                    {
+                        var imageControl = grid.Children.OfType<Image>().FirstOrDefault();
+                        if (imageControl != null)
+                        {
+                            imageControl.Source = selectedCard.ImageSource;
+                            imageControl.Tag = selectedCard.Category;
+                        }
+                        else
+                        {
+                            imageControl = new Image
+                            {
+                                Source = selectedCard.ImageSource,
+                                Tag = selectedCard.Category
+                            };
+                            grid.Children.Add(imageControl);
+                        }
+                    }
+                }
+                contextMenu.IsOpen = false;
+            };
+
+            searchBox.TextChanged += (s, args) =>
+            {
+                var searchText = searchBox.Text.ToLower();
+                var filteredCards = Border_RightClickallCards
+                    .Where(card => card.Name.ToLower().Contains(searchText))
+                    .ToList();
+                listBox.ItemsSource = filteredCards;
+            };
+
+            var stackPanel = new StackPanel();
+            stackPanel.Children.Add(searchBox);
+            stackPanel.Children.Add(listBox);
+
+            contextMenu.Items.Add(stackPanel);
+            contextMenu.PlacementTarget = sender as UIElement;
+            contextMenu.IsOpen = true;
+        }
+    }
+}

@@ -1,28 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.IO;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+
+using D_D_Parker.Model;
+using D_D_Parker.Controller;
 
 namespace D_D_Parker
 {
     public partial class InGame : Window
     {
-        public bool IsMorkhanSelected { get; private set; }
-        public bool IsElwickSelected { get; private set; }
-       
+        public bool NewGame { get; private set; }
+
+        public string SelectedGameMode { get; private set; }
+        public bool IsHiverEternelSelected { get; private set; }
+        public bool IsForetInterditeSelected { get; private set; }
+
+        public bool IsMorkhanSelectedInGame { get; private set; }
+        public bool IsElwickSelectedInGame { get; private set; }
+
+        private CardController cardController = new CardController();
+
         private MediaPlayer mediaPlayer = new MediaPlayer();
 
         private Dictionary<string, Dictionary<string, List<Card>>> cardCategories = new Dictionary<string, Dictionary<string, List<Card>>>(); // Dictionnaire des cartes disponible en jeu
@@ -38,208 +40,85 @@ namespace D_D_Parker
 
         private Window cardWindow;
 
-        public InGame(bool isMorkhanSelected, bool isElwickSelected)
+        public InGame(bool newGame, string selectedGameMode, bool isHiverEternelSelected, bool isForetInterditeSelected, bool isMorkhanSelected, bool isElwickSelected)
         {
             InitializeComponent();
 
-            IsMorkhanSelected = isMorkhanSelected;
-            IsElwickSelected = isElwickSelected;
+            NewGame = newGame;
 
-            mediaPlayer.Open(new Uri(@"Resources/Music/InGameMusic.mp3", UriKind.Relative));
-            mediaPlayer.Play();
+            SelectedGameMode = selectedGameMode;
 
-            LoadAvailableCards(); // Charger les cartes disponibles
+            IsHiverEternelSelected = isHiverEternelSelected;
+            IsForetInterditeSelected = isForetInterditeSelected;
 
-            if (!IsMorkhanSelected)
+            IsMorkhanSelectedInGame = isMorkhanSelected;
+            IsElwickSelectedInGame = isElwickSelected;
+
+
+            (cardCategories, GameAllCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame); // Charger les cartes disponibles
+
+            if (!IsMorkhanSelectedInGame)
             {
                 CardsMorkhan.Visibility = Visibility.Collapsed;
                 BagpackMorkhan.Visibility = Visibility.Collapsed;
                 PaperMorkhan.Visibility = Visibility.Collapsed;
             }
-            if (!isElwickSelected)
+            if (!IsElwickSelectedInGame)
             {
                 CardsElwick.Visibility = Visibility.Collapsed;
                 BagpackElwick.Visibility = Visibility.Collapsed;
                 PaperElwick.Visibility = Visibility.Collapsed;
             }
+
+            mediaPlayer.Open(new Uri(@"Resources/Music/InGameMusic.mp3", UriKind.Relative));
+            mediaPlayer.Play();
         }
 
         // CARD GESTION ---------------------------------------------------------------------------------------
-        // Charger les cartes disponibles dans la liste
-        private void LoadAvailableCards()
-        {
-            string[] mainCategories = { "Base", "Eternal_winter", "Forbidden_forest" };
-            string[] subCategories = { "Weapon", "Spell", "Artefact", "Potion" };
-
-            foreach (var mainCategory in mainCategories)
-            {
-                Dictionary<string, List<Card>> subCategoryDict = new Dictionary<string, List<Card>>();
-                Dictionary<string, List<Card>> gameAllSubCategoryDict = new Dictionary<string, List<Card>>();
-
-                foreach (var subCategory in subCategories)
-                {
-                    string folderPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Cards", mainCategory, subCategory);
-                    List<Card> cardList = new List<Card>();
-
-                    if (Directory.Exists(folderPath))
-                    {
-                        string[] imageFiles = Directory.GetFiles(folderPath, "*.png");
-                        foreach (string file in imageFiles)
-                        {
-                            string fileName = System.IO.Path.GetFileNameWithoutExtension(file);
-                            cardList.Add(new Card(fileName, file, subCategory));
-                        }
-                    }
-
-                    // Cloner la liste de cartes
-                    subCategoryDict[subCategory] = new List<Card>(cardList);
-                    gameAllSubCategoryDict[subCategory] = new List<Card>(cardList);
-                }
-
-                cardCategories[mainCategory] = subCategoryDict;
-                GameAllCards[mainCategory] = gameAllSubCategoryDict;
-            }
-        }
-
-        // Gestionnaire générique de clic droit
-        private void Border_RightClick(object sender, MouseButtonEventArgs e, List<string> mainCategory, List<string> subCategories)
-        {
-            // Créer un menu contextuel
-            var contextMenu = new ContextMenu { Width = 260};
-
-            // Créer une TextBox pour la recherche
-            var searchBox = new TextBox { Margin = new Thickness(5), Width = 200};
-
-            // Créer une ListBox pour afficher les cartes
-            var listBox = new ListBox { HorizontalAlignment = HorizontalAlignment.Stretch, Height = 300, Width = 200};
-
-            // Créer une liste pour stocker toutes les cartes à afficher
-            var Border_RightClickallCards = new List<Card>();
-
-            foreach (var subMenu in mainCategory)
-            {
-                // Ajouter les cartes de chaque sous-catégorie à la liste
-                foreach (var subCategory in subCategories)
-                {
-                    if (GameAllCards[subMenu].ContainsKey(subCategory))
-                    {
-                        Border_RightClickallCards.AddRange(GameAllCards[subMenu][subCategory]);
-                    }
-                }
-            }
-
-            // Définir la source des items de la ListBox avec la liste combinée de cartes
-            listBox.ItemsSource = Border_RightClickallCards;
-
-            // Définir le modèle de données pour afficher l'image
-            var itemTemplate = new DataTemplate(typeof(Card));
-
-            // Créer une Image pour chaque carte dans la ListBox
-            var imageFactory = new FrameworkElementFactory(typeof(Image));
-            imageFactory.SetBinding(Image.SourceProperty, new Binding("ImageSource"));
-            imageFactory.SetValue(FrameworkElement.WidthProperty, 150.0);
-            imageFactory.SetValue(FrameworkElement.HeightProperty, 100.0);
-
-            // Créer un StackPanel pour contenir l'image
-            var stackPanelFactory = new FrameworkElementFactory(typeof(StackPanel));
-            stackPanelFactory.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal); // Alignement horizontal
-            stackPanelFactory.AppendChild(imageFactory); // Ajouter l'image au StackPanel
-
-            // Assigner le StackPanel comme contenu du DataTemplate
-            itemTemplate.VisualTree = stackPanelFactory;
-
-            // Appliquer le modèle à la ListBox
-            listBox.ItemTemplate = itemTemplate;
-
-            // Définir un événement pour le clic sur une carte
-            listBox.SelectionChanged += (s, args) =>
-            {
-                var selectedCard = listBox.SelectedItem as Card;
-                if (selectedCard != null)
-                {
-                    var grid = sender as Grid;
-                    if (grid != null)
-                    {
-                        var imageControl = grid.Children.OfType<Image>().FirstOrDefault();
-                        if (imageControl != null)
-                        {
-                            imageControl.Source = selectedCard.ImageSource;
-                            imageControl.Tag = selectedCard.Category; // Stocker la catégorie dans le Tag
-                        }
-                        else
-                        {
-                            imageControl = new Image
-                            {
-                                Source = selectedCard.ImageSource,
-                                Stretch = Stretch.UniformToFill,
-                                Tag = selectedCard.Category // Stocker la catégorie dans le Tag
-                            };
-                            grid.Children.Add(imageControl);
-                        }
-                    }
-                }
-                contextMenu.IsOpen = false;
-            };
-
-            // Ajouter un événement de saisie pour filtrer les cartes
-            searchBox.TextChanged += (s, args) =>
-            {
-                var searchText = searchBox.Text.ToLower();
-                var filteredCards = Border_RightClickallCards
-                    .Where(card => card.Name.ToLower().Contains(searchText))
-                    .ToList();
-                listBox.ItemsSource = filteredCards;
-            };
-
-            // Créer un StackPanel pour contenir la barre de recherche et la ListBox
-            var stackPanel = new StackPanel();
-            stackPanel.Children.Add(searchBox);
-            stackPanel.Children.Add(listBox);
-
-            // Ajouter StackPanel au menu contextuel
-            contextMenu.Items.Add(stackPanel);
-
-            // Ouvrir le menu contextuel à la position du Border
-            contextMenu.PlacementTarget = sender as UIElement;
-            contextMenu.IsOpen = true;
-        }
-
         // Pour chaque Border, utilisez la méthode générique
         private void Border_RightClick_Weapon(object sender, MouseButtonEventArgs e)
         {
             // Créer une liste des types de cartes
             var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
-            Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Weapon" });
+            var levelCards = new List<string> { "1", "2", "3", "Special"};
+
+            cardController.Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Weapon"}, new  List<string> {"1","2", "3", "Special"}, cardCategories, GameAllCards);
         }
 
         private void Border_RightClick_Spell(object sender, MouseButtonEventArgs e)
         {
             // Créer une liste des types de cartes
-            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter" };
+            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
-            Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Spell" });
+            var levelCards = new List<string> { "1", "2", "3", "Special"};
+
+            cardController.Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Spell" }, new List<string> { "1", "2", "3", "Special"}, cardCategories, GameAllCards);
         }
 
         private void Border_RightClick_Artefact(object sender, MouseButtonEventArgs e)
         {
             // Créer une liste des types de cartes
-            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter" };
+            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
-            Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Artefact" });
+            var levelCards = new List<string> { "1", "2", "3", "Special"};
+
+            cardController.Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Artefact"}, new List<string> { "1", "2", "3", "Special"}, cardCategories, GameAllCards);
         }
 
         private void Border_RightClick_Bagpack(object sender, MouseButtonEventArgs e)
         {
             // Créer une liste des types de cartes
-            var cardTypes = new List<string> { "Weapon", "Spell", "Artefact", "Potion" };
-            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter" };
+            var cardTypes = new List<string> { "Weapon", "Spell", "Artefact", "Potion"};
+            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
+
+            var levelCards = new List<string> { "1", "2", "3", "Special"};
 
             // Passer la liste complète à la méthode Border_RightClick
-            Border_RightClick(sender, e, cardTypesMenu, cardTypes);
+            cardController.Border_RightClick(sender, e, cardTypesMenu, cardTypes, new List<string> { "1", "2", "3", "Special" }, cardCategories, GameAllCards);
         }
 
-        // Add new card ---------------------------------------------------------------------------------------
+        // Add new card
         private void ShowRandomCard(object sender, RoutedEventArgs e)
         {
             // Sélectionner une carte aléatoire
@@ -352,7 +231,7 @@ namespace D_D_Parker
             }
         }
 
-        // Recover card from discard pile ---------------------------------------------------------------------
+        // Recover card from discard pile
         private void DiscardPile_Click(object sender, RoutedEventArgs e)
         {
             // Créer un menu contextuel
@@ -798,6 +677,11 @@ namespace D_D_Parker
         {
             var contextMenu = new ContextMenu();
 
+            // Option Sauvegarde
+            var saveGameMenuItem = new MenuItem { Header = "Sauvegarder la partie", Background = new SolidColorBrush(Colors.Gray), Foreground = Brushes.White };
+            saveGameMenuItem.Click += SaveGameMenuItem_Click;
+            contextMenu.Items.Add(saveGameMenuItem);
+
             // Option Volume
             var volumeMenuItem = new MenuItem { Header = "Volume", Background = new SolidColorBrush(Colors.Gray), Foreground = Brushes.White };
             volumeMenuItem.Click += VolumeMenuItem_Click;
@@ -815,6 +699,70 @@ namespace D_D_Parker
             contextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
 
             contextMenu.IsOpen = true;
+        }
+
+        private void SaveGameMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            string saveFilePath = "savegame.json";
+
+            var saveData = new GameSaveData
+            {
+                IsMorkhanSelected = IsMorkhanSelectedInGame,
+                IsElwickSelected = IsElwickSelectedInGame,
+
+                //CardCategories = cardCategories,
+                //DiscardedCards = discardedCards,
+
+                MialyeWeaponImage = BorderImage1Mialye.Source is BitmapImage bi1 ? bi1.UriSource.ToString() : "",
+                MialyeArtefactImage = BorderImage2Mialye.Source is BitmapImage bi2 ? bi2.UriSource.ToString() : "",
+                MialyeSpellImage = BorderImage3Mialye.Source is BitmapImage bi3 ? bi3.UriSource.ToString() : ""
+            };
+
+            try
+            {
+                string json = JsonSerializer.Serialize(saveData, new JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(saveFilePath, json);
+
+                MessageBox.Show("Partie sauvegardée avec succès !", "Sauvegarde", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur lors de la sauvegarde : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void LoadGame()
+        {
+            string saveFilePath = "savegame.json";
+            if (File.Exists(saveFilePath))
+            {
+                try
+                {
+                    string json = File.ReadAllText(saveFilePath);
+                    var saveData = JsonSerializer.Deserialize<GameSaveData>(json);
+
+                    // Restaurer les données
+                    IsMorkhanSelectedInGame = saveData?.IsMorkhanSelected ?? false;
+                    IsElwickSelectedInGame = saveData?.IsElwickSelected ?? false;
+
+                    //cardCategories = saveData?.CardCategories ?? new Dictionary<string, Dictionary<string, List<Card>>>();
+                    //discardedCards = saveData?.DiscardedCards ?? new List<Card>();
+
+                    // Restaurer les cartes de Mialye
+                    if (!string.IsNullOrEmpty(saveData?.MialyeWeaponImage))
+                        BorderImage1Mialye.Source = new BitmapImage(new Uri(saveData.MialyeWeaponImage, UriKind.RelativeOrAbsolute));
+
+                    if (!string.IsNullOrEmpty(saveData?.MialyeArtefactImage))
+                        BorderImage2Mialye.Source = new BitmapImage(new Uri(saveData.MialyeArtefactImage, UriKind.RelativeOrAbsolute));
+
+                    if (!string.IsNullOrEmpty(saveData?.MialyeSpellImage))
+                        BorderImage3Mialye.Source = new BitmapImage(new Uri(saveData.MialyeSpellImage, UriKind.RelativeOrAbsolute));
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Erreur lors du chargement de la sauvegarde : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
 
         // Modifier le volume de la musique
@@ -861,46 +809,6 @@ namespace D_D_Parker
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             ImagePopup.Visibility = Visibility.Collapsed;
-        }
-    }
-    // Classe représentant une carte
-    public class Card : INotifyPropertyChanged
-    {
-        public string Name { get; set; }
-        public string ImagePath { get; private set; }
-        public string Category { get; private set; } // Ajout de la catégorie
-
-        private BitmapImage _imageSource;
-        public BitmapImage ImageSource
-        {
-            get { return _imageSource; }
-            set
-            {
-                _imageSource = value;
-                OnPropertyChanged(nameof(ImageSource));
-            }
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        public Card(string name, string imagePath, string category)
-        {
-            Name = name;
-            ImagePath = imagePath;
-            Category = category; // Initialisation de la catégorie
-
-            try
-            {
-                ImageSource = new BitmapImage(new Uri(ImagePath, UriKind.RelativeOrAbsolute));
-            }
-            catch (Exception ex)
-            {
-                System.Windows.MessageBox.Show($"Erreur de chargement de l'image : {ex.Message}\nPath: {ImagePath}");
-            }
         }
     }
 }

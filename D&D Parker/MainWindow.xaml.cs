@@ -2,6 +2,7 @@
 using Microsoft.Win32;
 using System;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
@@ -98,6 +99,43 @@ namespace D_D_Parker
             mediaPlayerclic.Play();
         }
 
+        private void GameModeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ForetInterditeCheckBox == null || ElwickCheckBox == null ||
+                HiverEternelCheckBox == null || MorkhanCheckBox == null)
+            {
+                return; // Sortir si les CheckBox ne sont pas encore chargées
+            }
+
+            if (GameModeComboBox.SelectedItem is ComboBoxItem selectedItem)
+            {
+                string selectedText = selectedItem.Content.ToString();
+
+                if (selectedText == "Forêt Interdite")
+                {
+                    ForetInterditeCheckBox.IsChecked = true;
+                    ElwickCheckBox.IsChecked = true;
+                    HiverEternelCheckBox.IsChecked = false;
+                    MorkhanCheckBox.IsChecked = false;
+                }
+                else if (selectedText == "Hiver Éternel")
+                {
+                    HiverEternelCheckBox.IsChecked = true;
+                    MorkhanCheckBox.IsChecked = true;
+                    ForetInterditeCheckBox.IsChecked = false;
+                    ElwickCheckBox.IsChecked = false;
+                }
+                else
+                {
+                    // Désélectionne tout si "Jeu de Base" est choisi
+                    ForetInterditeCheckBox.IsChecked = false;
+                    ElwickCheckBox.IsChecked = false;
+                    HiverEternelCheckBox.IsChecked = false;
+                    MorkhanCheckBox.IsChecked = false;
+                }
+            }
+        }
+
         // EXIT BUTTON
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
@@ -120,14 +158,22 @@ namespace D_D_Parker
             // Fermer la boîte de confirmation
             ConfirmationPopup.Visibility = Visibility.Collapsed;
 
+            // Récupérer la sélection du ComboBox
+            string selectedGameMode = (GameModeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString();
+
+
             // Récupérer l'état des CheckBox
             bool isMorkhanSelected = MorkhanCheckBox.IsChecked == true;
             bool isElwickSelected = ElwickCheckBox.IsChecked == true;
+            bool isHiverEternelSelected = HiverEternelCheckBox.IsChecked == true;
+            bool isForetInterditeSelected = ForetInterditeCheckBox.IsChecked == true;
+
+            bool newGame = true;
 
             // Lancer la nouvelle partie
             mediaPlayer.Stop();
             BackgroundVideo.Stop();
-            var newGameWindow = new InGame(isMorkhanSelected, isElwickSelected);
+            var newGameWindow = new InGame(newGame, selectedGameMode, isHiverEternelSelected, isForetInterditeSelected, isMorkhanSelected, isElwickSelected);
             newGameWindow.Show();
             this.Close();
         }
