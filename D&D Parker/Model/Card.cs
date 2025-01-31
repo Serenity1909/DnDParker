@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Text.Json.Serialization;
 using System.Windows.Media.Imaging;
 
 namespace D_D_Parker.Model
@@ -11,6 +12,7 @@ namespace D_D_Parker.Model
         public string Level { get; private set; }
 
         private BitmapImage _imageSource;
+        [JsonIgnore]
         public BitmapImage ImageSource
         {
             get { return _imageSource; }

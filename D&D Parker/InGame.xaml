@@ -24,6 +24,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
             <!-- Chest Button -->
@@ -118,9 +119,63 @@
                 </Button.Template>
             </Button>
 
+            <!-- MD Button -->
+            <Button Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="45" Height="45"
+         Margin="0,2,0,0" BorderThickness="2" BorderBrush="Black" Background="Transparent">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <!-- Ombre portée pour le relief -->
+                            <Border x:Name="ButtonBorder" CornerRadius="22.5" BorderThickness="2" BorderBrush="Black">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="/Resources/Img/elwick_logo.png" Stretch="UniformToFill"/>
+                                </Border.Background>
+                                <Border.Effect>
+                                    <DropShadowEffect Color="Black" BlurRadius="8" ShadowDepth="3" Opacity="0.6"/>
+                                </Border.Effect>
+                            </Border>
+                        </Grid>
+
+                        <!-- Triggers pour les effets -->
+                        <ControlTemplate.Triggers>
+                            <!-- Hover : Augmente l’ombre pour donner du relief -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="Black" BlurRadius="12" ShadowDepth="5" Opacity="0.8"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+
+                            <!-- Clic : Réduction de l’ombre + léger déplacement vers le bas -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="Black" BlurRadius="4" ShadowDepth="1" Opacity="0.4"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="ButtonBorder" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <TranslateTransform Y="2"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+
+                <Button.ContextMenu>
+                    <ContextMenu Background="Black" Foreground="White">
+                        <MenuItem Header="Level 1" Background="Gray" Foreground="White" Click="MdChooseLevel"/>
+                        <MenuItem Header="Level 2" Background="Gray" Foreground="White" Click="MdChooseLevel"/>
+                        <MenuItem Header="Level 3" Background="Gray" Foreground="White" Click="MdChooseLevel"/>
+                    </ContextMenu>
+                </Button.ContextMenu>
+            </Button>
+
             <!-- Setting Button -->
-            <Button Grid.Row="2" HorizontalAlignment="Center" Width="45" Height="45"
-                 Margin="0,2,0,0" BorderThickness="2" BorderBrush="Black" Background="Transparent" Click="SettingsButton_Click" VerticalAlignment="Bottom">
+            <Button Grid.Row="3" HorizontalAlignment="Center" Width="45" Height="45"
+                 Margin="0,2,0,0" BorderThickness="2" BorderBrush="Black" Background="Transparent" VerticalAlignment="Bottom">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
                         <Grid>
@@ -162,6 +217,16 @@
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Button.Template>
+
+                <Button.ContextMenu>
+                    <ContextMenu Background="Black" Foreground="White">
+                        <MenuItem Header="Sauvegarder la partie" Background="Gray" Foreground="White" Click="SaveGameMenuItem_Click"/>
+                        <MenuItem Header="Volume" Background="Gray" Foreground="White" Click="VolumeMenuItem_Click"/>
+                        <MenuItem Header="Plein écran" Background="Gray" Foreground="White" Click="FullscreenMenuItem_Click"/>
+                        <MenuItem Header="Menu principal" Background="Gray" Foreground="White" Click="MainWindow_Click"/>
+                        <MenuItem Header="Quitter" Background="Gray" Foreground="White" Click="ExitGame_Click"/>
+                    </ContextMenu>
+                </Button.ContextMenu>
             </Button>
         </Grid>
 
@@ -214,7 +279,7 @@
                 <!-- Card Mialye weapon -->
                 <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Tag="Weapon" x:Name="BorderImage1Mialye" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\arc_court_des_anciens.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Tag="Weapon" x:Name="BorderImage1Mialye" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\arc_court_des_anciens.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
@@ -228,7 +293,7 @@
                 <!-- Card Mialye spell -->
                 <Grid Tag="Spell" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Spell" Background="#7F006F8C"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Tag="Spell" x:Name="BorderImage3Mialye" Stretch="Uniform" Source="Resources\Cards\Base\Spell\projectile_magique.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Tag="Spell" x:Name="BorderImage3Mialye" Stretch="Uniform" Source="Resources\Cards\Base\Spell\1\projectile_magique.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
             </Grid>
@@ -286,67 +351,67 @@
                 <Viewbox Stretch="Fill">
                     <Grid>
                         <Image x:Name="MialyeImage" Source="/Resources/Perso/Mialye.jpg" Margin="0,0,0,1"/>
-                        <Canvas>
+                        <Canvas x:Name="CanvasMialye">
                             <!-- Spell Point mialye -->
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="1" Background="#02000000">
+                            <Grid Tag="SpellMialye_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="1" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="10" Background="#02000000">
+                            <Grid Tag="SpellMialye_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="10" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="19" Background="#02000000">
+                            <Grid Tag="SpellMialye_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="19" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="28" Background="#02000000">
+                            <Grid Tag="SpellMialye_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="28" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="37" Background="#02000000">
+                            <Grid Tag="SpellMialye_5" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="37" Background="#02000000">
                                 <Image Source="Resources/Img/token_Sans_fond.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="46" Background="#02000000">
+                            <Grid Tag="SpellMialye_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="46" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="55" Background="#02000000">
+                            <Grid Tag="SpellMialye_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="55" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="64" Background="#02000000">
+                            <Grid Tag="SpellMialye_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="64" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="73" Background="#02000000">
+                            <Grid Tag="SpellMialye_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="73" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="82" Background="#02000000">
+                            <Grid Tag="SpellMialye_10" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="9" Canvas.Top="82" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                             <!-- Life Point mialye -->
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="1" Background="#02000000">
+                            <Grid Tag="LifeMialye_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="1" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="10" Background="#02000000">
+                            <Grid Tag="LifeMialye_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="10" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="19" Background="#02000000">
+                            <Grid Tag="LifeMialye_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="19" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="28" Background="#02000000">
+                            <Grid Tag="LifeMialye_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="28" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="37" Background="#02000000">
+                            <Grid Tag="LifeMialye_5" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="37" Background="#02000000">
                                 <Image Source="Resources/Img/token_Sans_fond.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="46" Background="#02000000">
+                            <Grid Tag="LifeMialye_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="46" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="55" Background="#02000000">
+                            <Grid Tag="LifeMialye_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="55" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="64" Background="#02000000">
+                            <Grid Tag="LifeMialye_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="64" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="73" Background="#02000000">
+                            <Grid Tag="LifeMialye_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="73" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMialye" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="82" Background="#02000000">
+                            <Grid Tag="LifeMialye_10" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="82" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                         </Canvas>
@@ -369,7 +434,7 @@
                 <!-- Card Jozan weapon -->
                 <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Tag="Weapon" x:Name="BorderImage1Jozan" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\arbalete_de_la_foi.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Tag="Weapon" x:Name="BorderImage1Jozan" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\arbalete_de_la_foi.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
@@ -383,7 +448,7 @@
                 <!-- Card Jozan spell -->
                 <Grid Tag="Spell" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Spell" Background="#7F006F8C"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Tag="Spell" x:Name="BorderImage3Jozan" Stretch="Uniform" Source="Resources\Cards\Base\Spell\restauration_supreme.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Tag="Spell" x:Name="BorderImage3Jozan" Stretch="Uniform" Source="Resources\Cards\Base\Spell\1\restauration_supreme.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
             </Grid>
@@ -441,67 +506,67 @@
                 <Viewbox Stretch="Fill">
                     <Grid>
                         <Image x:Name="JozanImage" Source="/Resources/Perso/Jozan.jpg" Margin="0,0,0,1"/>
-                        <Canvas>
+                        <Canvas x:Name="CanvasJozan">
                             <!-- Spell Point Jozan -->
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="1" Background="#02000000">
+                            <Grid Tag="SpellJozan_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="1" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="10" Background="#02000000">
+                            <Grid Tag="SpellJozan_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="10" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="19" Background="#02000000">
+                            <Grid Tag="SpellJozan_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="19" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="28" Background="#02000000">
+                            <Grid Tag="SpellJozan_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="28" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="37" Background="#02000000">
+                            <Grid Tag="SpellJozan_5" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="37" Background="#02000000">
                                 <Image Source="Resources/Img/token_Sans_fond.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="46" Background="#02000000">
+                            <Grid Tag="SpellJozan_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="46" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="55" Background="#02000000">
+                            <Grid Tag="SpellJozan_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="55" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="64" Background="#02000000">
+                            <Grid Tag="SpellJozan_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="64" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="73" Background="#02000000">
+                            <Grid Tag="SpellJozan_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="73" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="82" Background="#02000000">
+                            <Grid Tag="SpellJozan_10" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="8" Canvas.Top="82" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                             <!-- Life Point Jozan -->
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="1" Background="#02000000">
+                            <Grid Tag="LifeJozan_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="1" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="10" Background="#02000000">
+                            <Grid Tag="LifeJozan_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="10" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="19" Background="#02000000">
+                            <Grid Tag="LifeJozan_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="19" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="28" Background="#02000000">
+                            <Grid Tag="LifeJozan_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="28" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="37" Background="#02000000">
+                            <Grid Tag="LifeJozan_5" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="37" Background="#02000000">
                                 <Image Source="Resources/Img/token_Sans_fond.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="46" Background="#02000000">
+                            <Grid Tag="LifeJozan_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="46" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="55" Background="#02000000">
+                            <Grid Tag="LifeJozan_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="55" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="64" Background="#02000000">
+                            <Grid Tag="LifeJozan_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="64" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="73" Background="#02000000">
+                            <Grid Tag="LifeJozan_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="73" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeJozan" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="82" Background="#02000000">
+                            <Grid Tag="LifeJozan_10" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="82" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                         </Canvas>
@@ -524,7 +589,7 @@
                 <!-- Card Morkahn weapon -->
                 <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Tag="Weapon" x:Name="BorderImage1Morkahn" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\hache_du_maitre.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Tag="Weapon" x:Name="BorderImage1Morkahn" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\hache_du_maitre.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
@@ -588,54 +653,54 @@
                 <Viewbox Stretch="Fill">
                     <Grid>
                         <Image x:Name="MorkahnImage" Source="Resources/Perso/Morkahn.jpg" Margin="0,0,0,1"/>
-                        <Canvas>
+                        <Canvas x:Name="CanvasMorkhan">
                             <!-- Life Point Morkahn -->
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="14" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="14" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="81" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="81" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="150" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="150" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="218" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="218" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="285" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_5" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="285" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="355" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="873" Canvas.Top="355" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="14" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="14" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="81" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="81" Background="#02000000">
                                 <Image Source="Resources/Img/token_Sans_fond.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="150" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="150" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="218" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_10" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="218" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="285" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_11" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="285" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="355" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_12" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="355" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="425" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_13" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="425" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="495" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_14" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="495" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="565" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_15" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="565" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMorkahn" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="635" Background="#02000000">
+                            <Grid Tag="LifeMorkahn_16" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="802" Canvas.Top="635" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                         </Canvas>
@@ -658,7 +723,7 @@
                 <!-- Card Regdar weapon -->
                 <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Tag="Weapon" x:Name="BorderImage1Regdar" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\epee_large.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Tag="Weapon" x:Name="BorderImage1Regdar" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\epee_large.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
@@ -722,54 +787,54 @@
                 <Viewbox Stretch="Fill">
                     <Grid>
                         <Image x:Name="RegdarImage" Source="Resources/Perso/Regdar.jpg" Margin="0,0,0,1"/>
-                        <Canvas>
+                        <Canvas x:Name="CanvasRegdar">
                             <!-- Life Point Regdar -->
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="1" Background="#02000000">
+                            <Grid Tag="LifeRegdar_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="1" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="10" Background="#02000000">
+                            <Grid Tag="LifeRegdar_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="10" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="19" Background="#02000000">
+                            <Grid Tag="LifeRegdar_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="19" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="28" Background="#02000000">
+                            <Grid Tag="LifeRegdar_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="28" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="37" Background="#02000000">
+                            <Grid Tag="LifeRegdar_5" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="37" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="46" Background="#02000000">
+                            <Grid Tag="LifeRegdar_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="115" Canvas.Top="46" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="1" Background="#02000000">
+                            <Grid Tag="LifeRegdar_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="1" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="10" Background="#02000000">
+                            <Grid Tag="LifeRegdar_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="10" Background="#02000000">
                                 <Image Source="Resources/Img/token_Sans_fond.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="19" Background="#02000000">
+                            <Grid Tag="LifeRegdar_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="19" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="28" Background="#02000000">
+                            <Grid Tag="LifeRegdar_10" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="28" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="37" Background="#02000000">
+                            <Grid Tag="LifeRegdar_11" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="37" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="46" Background="#02000000">
+                            <Grid Tag="LifeRegdar_12" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="46" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="55" Background="#02000000">
+                            <Grid Tag="LifeRegdar_13" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="55" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="64" Background="#02000000">
+                            <Grid Tag="LifeRegdar_14" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="64" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="73" Background="#02000000">
+                            <Grid Tag="LifeRegdar_15" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="73" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeRegdar" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="82" Background="#02000000">
+                            <Grid Tag="LifeRegdar_16" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="105" Canvas.Top="82" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                         </Canvas>
@@ -792,7 +857,7 @@
                 <!-- Card Lidda weapon -->
                 <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Tag="Weapon" x:Name="BorderImage1Lidda" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\dague_de_lancer_equilibree.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Tag="Weapon" x:Name="BorderImage1Lidda" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\dague_de_lancer_equilibree.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
@@ -806,7 +871,7 @@
                 <!-- Card Lidda artefact -->
                 <Grid Tag="Artefact" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Tag="Artefact" x:Name="BorderImage3Lidda" Stretch="Uniform" Source="Resources\Cards\Base\Artefact\amulette_de_yondalla.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Tag="Artefact" x:Name="BorderImage3Lidda" Stretch="Uniform" Source="Resources\Cards\Base\Artefact\1\amulette_de_yondalla.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
             </Grid>
@@ -856,49 +921,49 @@
                 <Viewbox Stretch="Fill">
                     <Grid>
                         <Image x:Name="LiddaImage" Source="/Resources/Perso/Lidda.jpg" Margin="0,0,0,1"/>
-                        <Canvas>
+                        <Canvas x:Name="CanvasLidda">
                             <!-- Trap Point Lidda -->
-                            <Grid Tag="TrapLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="16" Height="16" Canvas.Left="73" Canvas.Top="2" Background="#66000000">
+                            <Grid Tag="TrapLidda_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="16" Height="16" Canvas.Left="73" Canvas.Top="2" Background="#66000000">
                                 <Image Source="Resources/Img/piege_oFf.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="TrapLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="16" Height="16" Canvas.Left="10" Canvas.Top="35" Background="#02000000">
+                            <Grid Tag="TrapLidda_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="16" Height="16" Canvas.Left="10" Canvas.Top="35" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="TrapLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="16" Height="16" Canvas.Left="10" Canvas.Top="53" Background="#02000000">
+                            <Grid Tag="TrapLidda_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="16" Height="16" Canvas.Left="10" Canvas.Top="53" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="TrapLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="16" Height="16" Canvas.Left="10" Canvas.Top="71" Background="#02000000">
+                            <Grid Tag="TrapLidda_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="16" Height="16" Canvas.Left="10" Canvas.Top="71" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                             <!-- Life Point Lidda -->
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="1" Background="#02000000">
+                            <Grid Tag="LifeLidda_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="1" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="10" Background="#02000000">
+                            <Grid Tag="LifeLidda_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="10" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="19" Background="#02000000">
+                            <Grid Tag="LifeLidda_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="19" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="28" Background="#02000000">
+                            <Grid Tag="LifeLidda_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="28" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="37" Background="#02000000">
+                            <Grid Tag="LifeLidda_5" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="37" Background="#02000000">
                                 <Image Source="Resources/Img/token_Sans_fond.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="46" Background="#02000000">
+                            <Grid Tag="LifeLidda_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="46" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="55" Background="#02000000">
+                            <Grid Tag="LifeLidda_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="55" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="64" Background="#02000000">
+                            <Grid Tag="LifeLidda_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="64" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="73" Background="#02000000">
+                            <Grid Tag="LifeLidda_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="73" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeLidda" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="82" Background="#02000000">
+                            <Grid Tag="LifeLidda_10" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="9" Height="9" Canvas.Left="122" Canvas.Top="82" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                         </Canvas>
@@ -922,7 +987,7 @@
                 <!-- Card Elwick weapon -->
                 <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Tag="Weapon" x:Name="BorderImage1Elwick" Stretch="Uniform" Source="Resources\Cards\Forbidden_forest\Weapon\staff_of_might.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Tag="Weapon" x:Name="BorderImage1Elwick" Stretch="Uniform" Source="Resources\Cards\Forbidden_forest\Weapon\1\staff_of_might.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
@@ -936,7 +1001,7 @@
                 <!-- Card Elwick artefact -->
                 <Grid Tag="Artefact" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
                     AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
-                    <Image Source="Resources\Cards\Forbidden_forest\Artefact\ring_of_ehlonna.png" Tag="Artefact" x:Name="BorderImag32Elwick" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                    <Image Source="Resources\Cards\Forbidden_forest\Artefact\1\ring_of_ehlonna.png" Tag="Artefact" x:Name="BorderImag32Elwick" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
@@ -1001,67 +1066,67 @@
                 <Viewbox Stretch="Fill">
                     <Grid>
                         <Image x:Name="ElwickImage" Source="/Resources/Perso/Elwick.jpg" Margin="0,0,0,1"/>
-                        <Canvas>
+                        <Canvas x:Name="CanvasElwick">
                             <!-- Spell Point Elwick -->
-                            <Grid Tag="SpelElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="15" Background="#02000000">
+                            <Grid Tag="SpelElwick_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="15" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="83" Background="#02000000">
+                            <Grid Tag="SpellElwick_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="83" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="150" Background="#02000000">
+                            <Grid Tag="SpellElwick_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="150" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="215" Background="#02000000">
+                            <Grid Tag="SpellElwick_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="215" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="285" Background="#02000000">
+                            <Grid Tag="SpellElwick_5" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="285" Background="#02000000">
                                 <Image Source="Resources/Img/token_Sans_fond.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="350" Background="#02000000">
+                            <Grid Tag="SpellElwick_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="350" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="420" Background="#02000000">
+                            <Grid Tag="SpellElwick_7 AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="420" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="488" Background="#02000000">
+                            <Grid Tag="SpellElwick_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="488" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="558" Background="#02000000">
+                            <Grid Tag="SpellElwick_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="558" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="627" Background="#02000000">
+                            <Grid Tag="SpellElwick_10" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="627" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                             <!-- Life Point Elwick -->
-                            <Grid Tag="LifeElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="14" Background="#02000000">
+                            <Grid Tag="LifeElwick_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="14" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="83" Background="#02000000">
+                            <Grid Tag="LifeElwick_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="83" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="150" Background="#02000000">
+                            <Grid Tag="LifeElwick_3" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="150" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="215" Background="#02000000">
+                            <Grid Tag="LifeElwick_4" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="215" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="285" Background="#02000000">
+                            <Grid Tag="LifeElwick_5" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="285" Background="#02000000">
                                 <Image Source="Resources/Img/token_Sans_fond.png" PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="350" Background="#02000000">
+                            <Grid Tag="LifeElwick_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="350" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="420" Background="#02000000">
+                            <Grid Tag="LifeElwick_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="420" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="488" Background="#02000000">
+                            <Grid Tag="LifeMElwick_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="488" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="558" Background="#02000000">
+                            <Grid Tag="LifeElwick_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="558" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeElwick" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="627" Background="#02000000">
+                            <Grid Tag="LifeElwick_10" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="627" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                         </Canvas>

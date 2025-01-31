@@ -11,12 +11,15 @@ namespace D_D_Parker.Model
         public bool IsMorkhanSelected { get; set; }
         public bool IsElwickSelected { get; set; }
 
-        //public Dictionary<string, Dictionary<string, List<Card>>> CardCategories { get; set; } = new();
-        //public List<Card> DiscardedCards { get; set; } = new();
+        // Ajout des cartes disponibles et des discardCards
+        public Dictionary<string, Dictionary<string, List<Card>>> CardCategories { get; set; } = new();
+        public List<Card> DiscardedCards { get; set; } = new();
 
-        // Sauvegarde des cartes de Mialye
-        public string MialyeWeaponImage { get; set; } = "";
-        public string MialyeArtefactImage { get; set; } = "";
-        public string MialyeSpellImage { get; set; } = "";
+        public List<String> SpellTokens { get; set; }
+        public List<String> LifeTokens { get; set; }
+        public List<String> TrapTokens { get; set; }
+
+        public string SaveName { get; set; }
+        public DateTime SaveDate { get; set; }
     }
 }

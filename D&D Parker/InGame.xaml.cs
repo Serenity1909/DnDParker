@@ -15,24 +15,27 @@ namespace D_D_Parker
     public partial class InGame : Window
     {
         public bool NewGame { get; private set; }
-
         public string SelectedGameMode { get; private set; }
         public bool IsHiverEternelSelected { get; private set; }
         public bool IsForetInterditeSelected { get; private set; }
-
         public bool IsMorkhanSelectedInGame { get; private set; }
         public bool IsElwickSelectedInGame { get; private set; }
+        public int Level { get; private set; }
 
         private CardController cardController = new CardController();
 
         private MediaPlayer mediaPlayer = new MediaPlayer();
 
-        private Dictionary<string, Dictionary<string, List<Card>>> cardCategories = new Dictionary<string, Dictionary<string, List<Card>>>(); // Dictionnaire des cartes disponible en jeu
-        private Dictionary<string, Dictionary<string, List<Card>>> GameAllCards = new Dictionary<string, Dictionary<string, List<Card>>>(); // Dictionnaire de toute les carte
+        private Dictionary<string, Dictionary<string, List<Card>>> cardCategories = new Dictionary<string, Dictionary<string, List<Card>>>(); // Dictionary of available in-game cards
+        private Dictionary<string, Dictionary<string, List<Card>>> GameAllCards = new Dictionary<string, Dictionary<string, List<Card>>>(); // Dictionary of all cards
         private DateTime lastClickTime = DateTime.MinValue;
         private const int DoubleClickThreshold = 500;
 
         private List<Card> discardedCards = new List<Card>();
+
+        private List<String> spellTokens;
+        private List<String> lifeTokens;
+        private List<String> trapTokens;
 
         private Point _mousePosition;
         private bool _isDragging = false;
@@ -40,9 +43,11 @@ namespace D_D_Parker
 
         private Window cardWindow;
 
-        public InGame(bool newGame, string selectedGameMode, bool isHiverEternelSelected, bool isForetInterditeSelected, bool isMorkhanSelected, bool isElwickSelected)
+        public InGame(bool newGame, string selectedGameMode, bool isHiverEternelSelected, bool isForetInterditeSelected, bool isMorkhanSelected, bool isElwickSelected, int level)
         {
             InitializeComponent();
+
+            var loadGame = new Config();
 
             NewGame = newGame;
 
@@ -54,8 +59,10 @@ namespace D_D_Parker
             IsMorkhanSelectedInGame = isMorkhanSelected;
             IsElwickSelectedInGame = isElwickSelected;
 
+            Level = level;
 
-            (cardCategories, GameAllCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame); // Charger les cartes disponibles
+
+            (cardCategories, GameAllCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level); // Charger les cartes disponibles
 
             if (!IsMorkhanSelectedInGame)
             {
@@ -72,13 +79,13 @@ namespace D_D_Parker
 
             mediaPlayer.Open(new Uri(@"Resources/Music/InGameMusic.mp3", UriKind.Relative));
             mediaPlayer.Play();
+            Level = level;
         }
 
         // CARD GESTION ---------------------------------------------------------------------------------------
-        // Pour chaque Border, utilisez la méthode générique
+        // For each Border, use the generic method
         private void Border_RightClick_Weapon(object sender, MouseButtonEventArgs e)
         {
-            // Créer une liste des types de cartes
             var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
             var levelCards = new List<string> { "1", "2", "3", "Special"};
@@ -88,7 +95,6 @@ namespace D_D_Parker
 
         private void Border_RightClick_Spell(object sender, MouseButtonEventArgs e)
         {
-            // Créer une liste des types de cartes
             var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
             var levelCards = new List<string> { "1", "2", "3", "Special"};
@@ -98,7 +104,6 @@ namespace D_D_Parker
 
         private void Border_RightClick_Artefact(object sender, MouseButtonEventArgs e)
         {
-            // Créer une liste des types de cartes
             var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
             var levelCards = new List<string> { "1", "2", "3", "Special"};
@@ -108,7 +113,6 @@ namespace D_D_Parker
 
         private void Border_RightClick_Bagpack(object sender, MouseButtonEventArgs e)
         {
-            // Créer une liste des types de cartes
             var cardTypes = new List<string> { "Weapon", "Spell", "Artefact", "Potion"};
             var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
@@ -118,10 +122,9 @@ namespace D_D_Parker
             cardController.Border_RightClick(sender, e, cardTypesMenu, cardTypes, new List<string> { "1", "2", "3", "Special" }, cardCategories, GameAllCards);
         }
 
-        // Add new card
+        // Add new card (chest button)
         private void ShowRandomCard(object sender, RoutedEventArgs e)
         {
-            // Sélectionner une carte aléatoire
             Random rand = new Random();
             var ShowRandomCardallCards = new List<Card>();
 
@@ -141,7 +144,7 @@ namespace D_D_Parker
 
             Card randomCard = ShowRandomCardallCards[rand.Next(ShowRandomCardallCards.Count)];
 
-            // Création de la fenêtre popup
+            // Creation of the popup window
             cardWindow = new Window
             {
                 Width = 300,
@@ -154,7 +157,6 @@ namespace D_D_Parker
                 WindowStyle = WindowStyle.None
             };
 
-            // Création de l'image de la carte
             Image cardImage = new Image
             {
                 Source = new BitmapImage(new Uri(randomCard.ImagePath)),
@@ -164,10 +166,10 @@ namespace D_D_Parker
                 Margin = new Thickness(0, 60, 0, 0)
             };
 
-            // Appliquer une rotation de 90° vers la droite à la fenêtre
+            // Apply a 90° rotation to the window to the right
             RotateTransform rotateTransform = new RotateTransform(90);
 
-            // Appliquer cette rotation à l'image de la carte
+            // Apply this rotation to the card image
             cardImage.RenderTransform = rotateTransform;
             cardImage.RenderTransformOrigin = new Point(0.5, 0.5);
 
@@ -213,22 +215,6 @@ namespace D_D_Parker
 
             // Afficher la fenêtre
             cardWindow.ShowDialog();
-        }
-
-        private void RemoveCardFromCategories(Card card)
-        {
-            foreach (var mainCategory in cardCategories.Keys.ToList()) // Utiliser ToList pour éviter la modification en cours d'itération
-            {
-                foreach (var subCategory in cardCategories[mainCategory].Keys.ToList())
-                {
-                    if (cardCategories[mainCategory][subCategory].Contains(card))
-                    {
-                        cardCategories[mainCategory][subCategory].Remove(card);
-
-                        return;
-                    }
-                }
-            }
         }
 
         // Recover card from discard pile
@@ -453,10 +439,11 @@ namespace D_D_Parker
                 else
                 {
                     // Associer une carte avec l'image source
-                    var cardToRemove = GetCardFromCategory(draggedCategory, draggedImageSource);
+                    var cardToRemove = DragDropController.GetCardFromCategory(draggedCategory, draggedImageSource, cardCategories);
                     if (cardToRemove != null)
                     {
-                        RemoveCardFromCategories(cardToRemove);
+                        var removeCardCategories = new DragDropController();
+                        removeCardCategories.RemoveCardFromCategories(cardToRemove, cardCategories);
                         cardWindow.Close();
                     }
                 }
@@ -489,23 +476,6 @@ namespace D_D_Parker
                 draggedImage.Source = tempSource;
                 draggedImage.Tag = tempCategory;
             }
-        }
-
-        // Méthode pour obtenir la carte à partir de la catégorie et de l'image source
-        private Card GetCardFromCategory(string category, BitmapImage imageSource)
-        {
-            foreach (var mainCategory in cardCategories.Values)
-            {
-                foreach (var subCategory in mainCategory.Values)
-                {
-                    var card = subCategory.FirstOrDefault(c => c.ImageSource != null && c.ImageSource.UriSource == imageSource.UriSource);
-                    if (card != null)
-                    {
-                        return card;
-                    }
-                }
-            }
-            return null;
         }
 
         private void ClearImage_Click(object sender, RoutedEventArgs e)
@@ -637,12 +607,6 @@ namespace D_D_Parker
                 return;
             }
 
-            // Vérifier si les Tag des Grids source et cible sont identiques
-            if (draggedGrid.Tag.ToString() != targetGrid.Tag.ToString())
-            {
-                return;
-            }
-
             var targetImage = targetGrid.Children.OfType<Image>().FirstOrDefault();
 
             if (targetImage == null) // Si aucun contrôle Image n'existe encore
@@ -651,9 +615,9 @@ namespace D_D_Parker
                 targetGrid.Children.Add(targetImage);
             }
 
-            // Vérifier que le Tag de la grille source et de la grille cible sont identiques ou sont égaux à "Bagpack"
+            // Vérifier que le Tag de la grille source et de la grille cible sont identiques
             if (targetImage.Source == null &&
-                (draggedGrid.Tag.ToString() == targetGrid.Tag.ToString() || draggedGrid.Tag.ToString() == "Bagpack"))
+                (draggedGrid.Tag.ToString().Substring(0, 9) == targetGrid.Tag.ToString().Substring(0, 9)))
             {
                 // Déplacer l'image vers la nouvelle grille
                 targetImage.Source = draggedImage.Source;
@@ -672,100 +636,41 @@ namespace D_D_Parker
         }
 
         // SETTING ----------------------------------------------------------------------------------------------------
-        // Ouvre un menu déroulant avec des options
-        private void SettingsButton_Click(object sender, RoutedEventArgs e)
-        {
-            var contextMenu = new ContextMenu();
-
-            // Option Sauvegarde
-            var saveGameMenuItem = new MenuItem { Header = "Sauvegarder la partie", Background = new SolidColorBrush(Colors.Gray), Foreground = Brushes.White };
-            saveGameMenuItem.Click += SaveGameMenuItem_Click;
-            contextMenu.Items.Add(saveGameMenuItem);
-
-            // Option Volume
-            var volumeMenuItem = new MenuItem { Header = "Volume", Background = new SolidColorBrush(Colors.Gray), Foreground = Brushes.White };
-            volumeMenuItem.Click += VolumeMenuItem_Click;
-            contextMenu.Items.Add(volumeMenuItem);
-
-            // Option Mode Plein Écran
-            var fullscreenMenuItem = new MenuItem { Header = "Plein écran", Background = new SolidColorBrush(Colors.Gray), Foreground = Brushes.White };
-            fullscreenMenuItem.Click += FullscreenMenuItem_Click;
-            contextMenu.Items.Add(fullscreenMenuItem);
-
-            // Personnalisation du ContextMenu
-            contextMenu.Background = new SolidColorBrush(Colors.Black);
-            contextMenu.Foreground = Brushes.White;
-            contextMenu.PlacementTarget = sender as Button;
-            contextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
-
-            contextMenu.IsOpen = true;
-        }
-
         private void SaveGameMenuItem_Click(object sender, RoutedEventArgs e)
         {
-            string saveFilePath = "savegame.json";
+            // Récupérer les jetons pour Mialye et Jozan pour les sorts et les vies
+            var spellTokensMialye = TokenController.GetTokensFromGrids(CanvasMialye, "SpellMialye_");
+            var spellTokensJozan = TokenController.GetTokensFromGrids(CanvasJozan, "SpellJozan_");
+            var spellTokensElwick = TokenController.GetTokensFromGrids(CanvasElwick, "SpellElwick_");
 
-            var saveData = new GameSaveData
-            {
-                IsMorkhanSelected = IsMorkhanSelectedInGame,
-                IsElwickSelected = IsElwickSelectedInGame,
+            var lifeTokensMialye = TokenController.GetTokensFromGrids(CanvasMialye, "LifeMialye_");
+            var lifeTokensJozan = TokenController.GetTokensFromGrids(CanvasJozan, "LifeJozan_");
+            var lifeTokensMorkhan = TokenController.GetTokensFromGrids(CanvasMorkhan, "LifeMorkhan_");
+            var lifeTokensRegdar = TokenController.GetTokensFromGrids(CanvasRegdar, "LifeRegdar_");
+            var lifeTokensLidda = TokenController.GetTokensFromGrids(CanvasLidda, "LifeLidda_");
+            var lifeTokensElwick = TokenController.GetTokensFromGrids(CanvasElwick, "LifeElwick_");
 
-                //CardCategories = cardCategories,
-                //DiscardedCards = discardedCards,
+            var trapTokensLidda = TokenController.GetTokensFromGrids(CanvasLidda, "TrapLidda_");
 
-                MialyeWeaponImage = BorderImage1Mialye.Source is BitmapImage bi1 ? bi1.UriSource.ToString() : "",
-                MialyeArtefactImage = BorderImage2Mialye.Source is BitmapImage bi2 ? bi2.UriSource.ToString() : "",
-                MialyeSpellImage = BorderImage3Mialye.Source is BitmapImage bi3 ? bi3.UriSource.ToString() : ""
-            };
+            // Combiner les jetons de Mialye et Jozan pour les sorts et les vies
+            spellTokens = spellTokensMialye
+                .Concat(spellTokensJozan)
+                .Concat(spellTokensElwick)
+                .ToList();
 
-            try
-            {
-                string json = JsonSerializer.Serialize(saveData, new JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText(saveFilePath, json);
+            lifeTokens = lifeTokensMialye
+                .Concat(lifeTokensJozan)
+                .Concat(lifeTokensMorkhan)
+                .Concat(lifeTokensRegdar)
+                .Concat(lifeTokensLidda)
+                .Concat(lifeTokensElwick)
+                .ToList();
+            trapTokens = trapTokensLidda;
 
-                MessageBox.Show("Partie sauvegardée avec succès !", "Sauvegarde", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Erreur lors de la sauvegarde : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+            var saveGame = new Config();
+           saveGame.SaveGame(IsMorkhanSelectedInGame, IsElwickSelectedInGame, cardCategories, discardedCards, spellTokens, lifeTokens, trapTokens);
         }
 
-        private void LoadGame()
-        {
-            string saveFilePath = "savegame.json";
-            if (File.Exists(saveFilePath))
-            {
-                try
-                {
-                    string json = File.ReadAllText(saveFilePath);
-                    var saveData = JsonSerializer.Deserialize<GameSaveData>(json);
-
-                    // Restaurer les données
-                    IsMorkhanSelectedInGame = saveData?.IsMorkhanSelected ?? false;
-                    IsElwickSelectedInGame = saveData?.IsElwickSelected ?? false;
-
-                    //cardCategories = saveData?.CardCategories ?? new Dictionary<string, Dictionary<string, List<Card>>>();
-                    //discardedCards = saveData?.DiscardedCards ?? new List<Card>();
-
-                    // Restaurer les cartes de Mialye
-                    if (!string.IsNullOrEmpty(saveData?.MialyeWeaponImage))
-                        BorderImage1Mialye.Source = new BitmapImage(new Uri(saveData.MialyeWeaponImage, UriKind.RelativeOrAbsolute));
-
-                    if (!string.IsNullOrEmpty(saveData?.MialyeArtefactImage))
-                        BorderImage2Mialye.Source = new BitmapImage(new Uri(saveData.MialyeArtefactImage, UriKind.RelativeOrAbsolute));
-
-                    if (!string.IsNullOrEmpty(saveData?.MialyeSpellImage))
-                        BorderImage3Mialye.Source = new BitmapImage(new Uri(saveData.MialyeSpellImage, UriKind.RelativeOrAbsolute));
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Erreur lors du chargement de la sauvegarde : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
-        }
-
-        // Modifier le volume de la musique
         private void VolumeMenuItem_Click(object sender, RoutedEventArgs e)
         {
             var volumeSlider = new Slider
@@ -789,7 +694,6 @@ namespace D_D_Parker
             volumeMenu.IsOpen = true;
         }
 
-        // Passer en plein écran ou sortir du mode plein écran
         private void FullscreenMenuItem_Click(object sender, RoutedEventArgs e)
         {
             if (WindowState == WindowState.Normal || WindowState == WindowState.Maximized && WindowStyle == WindowStyle.SingleBorderWindow)
@@ -804,11 +708,40 @@ namespace D_D_Parker
             }
         }
 
+        private void MainWindow_Click(object sender, RoutedEventArgs e)
+        {
+            mediaPlayer.Stop();
+
+            var mainWindow = new MainWindow();
+            mainWindow.Show();
+            this.Close();
+        }
+
+        private void ExitGame_Click(object sender, RoutedEventArgs e)
+        {
+            mediaPlayer.Stop();
+            this.Close();
+        }
+
         // OTHER -------------------------------------------------------------------------------------------------------
         // Close pop up card
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             ImagePopup.Visibility = Visibility.Collapsed;
+        }
+
+        private void MdChooseLevel(object sender, RoutedEventArgs e)
+        {
+            if (sender is MenuItem menuItem)
+            {
+                string header = menuItem.Header.ToString(); // Récupère le texte du MenuItem
+                if (int.TryParse(header.Replace("Level ", ""), out int level))
+                {
+                    Level = level;
+                    NewGame = false;
+                    (cardCategories, GameAllCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level);
+                }
+            }
         }
     }
 }

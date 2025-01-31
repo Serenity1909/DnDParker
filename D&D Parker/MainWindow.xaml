@@ -1,9 +1,9 @@
 ﻿<Window x:Class="D_D_Parker.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="D et D Parker" Height="800" Width="1000" Background="#FF981111"
+        Title="D et D Parker" Height="800" Width="1000" Background="Black"
         SizeChanged="OnWindowSizeChanged"
-        Loaded="Window_Loaded" MinWidth="500" MinHeight="800" Icon="Resources/Img/Icon.ico">
+        MinWidth="500" MinHeight="800" Icon="Resources/Img/Icon.ico">
 
     <Window.Resources>
         <!-- Animation de fondu (Fade-In) et de translation pour l'image -->
@@ -36,7 +36,7 @@
     <Grid>
         <!-- Fond vidéo -->
         <MediaElement Name="BackgroundVideo"
-                      Source="Resources/Video/Mainbackground.mp4"
+                      Source="Resources/Video/LauncherVideo.mp4"
                       LoadedBehavior="Manual"
                       UnloadedBehavior="Stop"
                       Stretch="Fill"
@@ -167,6 +167,24 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
                     <Button Content="Démarrer" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,10,0,10" Click="Button_Click" Style="{StaticResource CustomButtonStyle}" Opacity="0.8"/>
                     <Button Content="Annuler" Margin="10,0,0,10" VerticalAlignment="Bottom" HorizontalAlignment="Left" Click="Button_Click_2" Style="{StaticResource CustomButtonStyle}" Opacity="0.8"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- Popup Option -->
+        <Grid x:Name="OptionPopup">
+            <StackPanel Background="#CC313131" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,200,0,0">
+                <TextBlock Text="Option" Foreground="White" FontSize="45" FontFamily="Blackadder ITC" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="10" />
+                <TextBlock Text="Mode d'affichage" Foreground="White" FontSize="30" FontFamily="Blackadder ITC" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="10,10,150,10" />
+                <ComboBox x:Name="DisplayModeComboBox" Width="150" Margin="0,0,150,0" Foreground="Black" FontSize="20" FontFamily="Blackadder ITC">
+                    <ComboBoxItem Content="Fenêtré" FontSize="20" FontFamily="Blackadder ITC"/>
+                    <ComboBoxItem Content="Plein écran" FontSize="20" FontFamily="Blackadder ITC"/>
+                    <ComboBoxItem Content="Plein écran fenêtré" FontSize="20" FontFamily="Blackadder ITC"/>
+                </ComboBox>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button Content="OK" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" Click="ApplyAndCloseOptionPopup_Click"/>
+                    <Button Content="Appliquer" Click="ApplyOptionPopup_Click" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,10,-1,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8"/>
+                    <Button x:Name="CloseOption" Content="Fermer" Click="CloseOptionPopup_Click" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" AutomationProperties.Name="CloseOption"/>
                 </StackPanel>
             </StackPanel>
         </Grid>

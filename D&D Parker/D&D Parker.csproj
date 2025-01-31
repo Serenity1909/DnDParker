@@ -271,6 +271,30 @@
     <None Remove="Resources\Cards\Base\Weapon\Special\serviteur_insoumis_de_kord.png" />
     <None Remove="Resources\Cards\Base\Weapon\vrile du tourment.png" />
     <None Remove="Resources\Cards\Base\Weapon\vrile_du_tourment.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Artefact\3\band_of_betryal.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Artefact\3\boots_of_the_winterlands.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Artefact\3\bracers_of_lightness.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Artefact\3\ring_of_chameleon_power.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Artefact\3\thiefs_ladder.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Artefact\3\winged_boots.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Artefact\Special\dragon_heart_amulet.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Artefact\Special\robe_of_reflection.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Potion\Special\potion_of_placid_light.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Spell\3\frost_bite.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Spell\3\ice_beasts bane.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Spell\3\ice_shards.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Spell\3\ice_spider.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Spell\3\ice_tornado.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Spell\Special\group_levitation.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Weapon\2\barbarian_battleaxe.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Weapon\2\resolution_crossbow.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Weapon\2\the_ascender.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Weapon\3\barred_throwing_net.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Weapon\3\blade_of_cold_fire.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Weapon\3\crossbow_of_vengeance.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Weapon\3\frost_brand.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Weapon\3\the_skull_cruchers.png" />
+    <None Remove="Resources\Cards\Eternal_winter\Weapon\Special\sword_of_light.png" />
     <None Remove="Resources\Cards\Forbidden_forest\Artefact\1\bracers_of_archery.png" />
     <None Remove="Resources\Cards\Forbidden_forest\Artefact\1\bracers_of_speed.png" />
     <None Remove="Resources\Cards\Forbidden_forest\Artefact\1\bracers_of_thrusting.png" />
@@ -342,6 +366,7 @@
     <None Remove="Resources\fond_ecran_InGame.jpg" />
     <None Remove="Resources\Icon.ico" />
     <None Remove="Resources\Img\chest.png" />
+    <None Remove="Resources\Img\elwick_logo.png" />
     <None Remove="Resources\Img\piege_off.png" />
     <None Remove="Resources\Img\piege_on.png" />
     <None Remove="Resources\Img\token_Sans_fond.png" />
@@ -357,6 +382,7 @@
     <None Remove="Resources\Perso\Mialye.jpg" />
     <None Remove="Resources\Perso\Morkahn.jpg" />
     <None Remove="Resources\Perso\Regdar.jpg" />
+    <None Remove="Resources\Video\LauncherVideo.mp4" />
   </ItemGroup>
 
   <ItemGroup>
@@ -624,6 +650,78 @@
     <Content Include="Resources\Cards\Base\Weapon\Special\serviteur_insoumis_de_kord.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Artefact\3\band_of_betryal.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Artefact\3\boots_of_the_winterlands.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Artefact\3\bracers_of_lightness.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Artefact\3\ring_of_chameleon_power.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Artefact\3\thiefs_ladder.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Artefact\3\winged_boots.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Artefact\Special\dragon_heart_amulet.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Artefact\Special\robe_of_reflection.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Potion\Special\potion_of_placid_light.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Spell\3\frost_bite.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Spell\3\ice_beasts bane.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Spell\3\ice_shards.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Spell\3\ice_spider.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Spell\3\ice_tornado.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Spell\Special\group_levitation.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Weapon\2\barbarian_battleaxe.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Weapon\2\resolution_crossbow.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Weapon\2\the_ascender.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Weapon\3\barred_throwing_net.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Weapon\3\blade_of_cold_fire.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Weapon\3\crossbow_of_vengeance.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Weapon\3\frost_brand.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Weapon\3\the_skull_cruchers.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Cards\Eternal_winter\Weapon\Special\sword_of_light.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\Cards\Forbidden_forest\Artefact\1\bracers_of_archery.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -729,6 +827,9 @@
     <Content Include="Resources\Img\DD_Title.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Resources\Img\elwick_logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\Img\fond_ecran_InGame.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -762,6 +863,9 @@
     <Content Include="Resources\Perso\Morkahn.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Resources\Video\LauncherVideo.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\Video\MainBackground.mp4">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -783,10 +887,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Resources\Cards\Eternal_winter\Artefact\" />
-    <Folder Include="Resources\Cards\Eternal_winter\Potion\" />
-    <Folder Include="Resources\Cards\Eternal_winter\Spell\" />
-    <Folder Include="Resources\Cards\Eternal_winter\Weapon\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Artefact\1\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Artefact\2\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Potion\1\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Potion\2\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Potion\3\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Spell\1\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Spell\2\" />
+    <Folder Include="Resources\Cards\Eternal_winter\Weapon\1\" />
   </ItemGroup>
 
 </Project>

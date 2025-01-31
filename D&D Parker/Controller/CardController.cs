@@ -17,12 +17,13 @@ namespace D_D_Parker.Controller
         private Dictionary<string, Dictionary<string, List<Card>>> cardCategories = new();
         private Dictionary<string, Dictionary<string, List<Card>>> GameAllCards = new();
 
-        // Charger les cartes disponibles dans la liste
+        // Load the available cards into the list
         public (Dictionary<string, Dictionary<string, List<Card>>>, Dictionary<string, Dictionary<string, List<Card>>>) LoadAvailableCards(
             string selectedGameMode,
             bool isHiverEternelSelected,
             bool isForetInterditeSelected,
-            bool newGame)
+            bool newGame,
+            int levelLoaded)
         {
             string[] mainCategories = { "Base", "Eternal_winter", "Forbidden_forest" };
             string[] levelCards = { "1", "2", "3", "Special" };
@@ -79,13 +80,10 @@ namespace D_D_Parker.Controller
                 cardCategories[mainCategory] = subCategoryDict;
                 GameAllCards[mainCategory] = gameAllSubCategoryDict;
             }
-
-            MessageBox.Show($"Total categories loaded: {GameAllCards.Count}");
-
             return (cardCategories, GameAllCards);
         }
 
-        // Gestionnaire générique de clic droit
+        // Generic right-click handler
         public void Border_RightClick(object sender, MouseButtonEventArgs e, List<string> mainCategory, List<string> subCategories, List<string> levelCards, Dictionary<string, Dictionary<string, List<Card>>> cardCategories,
              Dictionary<string, Dictionary<string, List<Card>>> GameAllCards)
         {
@@ -113,8 +111,6 @@ namespace D_D_Parker.Controller
                     }
                 }
             }
-
-            //MessageBox.Show($"Total cards found: {Border_RightClickallCards.Count}");
 
             listBox.ItemsSource = Border_RightClickallCards;
 

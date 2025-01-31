@@ -3,6 +3,7 @@ using Microsoft.Win32;
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
@@ -12,52 +13,75 @@ namespace D_D_Parker
     {
         private MediaPlayer mediaPlayer = new MediaPlayer();
 
+        // Pour éviter plusieurs changements de vidéo
+        private bool isMainBackgroundActive = false;
+
         public MainWindow()
         {
             InitializeComponent();
 
             this.SizeChanged += OnWindowSizeChanged;
 
-            // Lire un son à l'ouverture de la fenêtre
-            mediaPlayer.Open(new Uri(@"Resources/Music/MainMusic.mp3", UriKind.Relative));
-            mediaPlayer.Play();
-            BackgroundVideo.Play();
+            this.MouseDown += BackgroundVideo_MouseDown;
+
+            WindowState = WindowState.Maximized;
+            WindowStyle = WindowStyle.None;
 
             ConfirmationPopup.Visibility = Visibility.Collapsed;
             SettingNewGame.Visibility = Visibility.Collapsed;
+            OptionPopup.Visibility = Visibility.Collapsed;
+
+            BackgroundVideo.Play();
         }
 
-        // Cette méthode est appelée au chargement de la fenêtre
-        private void Window_Loaded(object sender, RoutedEventArgs e)
+        private void BackgroundVideo_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            // Utilisation d'un DispatcherTimer pour ajouter un léger délai avant de commencer l'animation
-            var timer = new System.Windows.Threading.DispatcherTimer();
+            ActiverFonctionnalité();
+        }
 
-            timer.Interval = TimeSpan.FromMilliseconds(2000);  // Petit délai de 1000ms
-            timer.Tick += (s, args) =>
+        private void ActiverFonctionnalité()
+        {
+            if (!isMainBackgroundActive)
             {
-                timer.Stop();  // Arrêter le timer après le premier tick
+                isMainBackgroundActive = true;
+                BackgroundVideo.Source = new Uri("Resources/Video/MainBackground.mp4", UriKind.Relative);
+                BackgroundVideo.Play();
 
-                // Récupérer le Storyboard pour l'image
-                var imageFadeInStoryboard = (Storyboard)this.Resources["ImageFadeInStoryboard"];
+                // Lire un son à l'ouverture de la fenêtre
+                mediaPlayer.Open(new Uri(@"Resources/Music/MainMusic.mp3", UriKind.Relative));
+                mediaPlayer.Play();
+                BackgroundVideo.Play();
 
-                // Démarrer l'animation pour l'image
-                imageFadeInStoryboard.Begin(TitleImg);
+                // Utilisation d'un DispatcherTimer pour ajouter un léger délai avant de commencer l'animation
+                var timer = new System.Windows.Threading.DispatcherTimer();
 
-                // Récupérer le Storyboard
-                var fadeInStoryboard = (Storyboard)this.Resources["FadeInStoryboard"];
+                timer.Interval = TimeSpan.FromMilliseconds(1000);  // Petit délai de 1000ms
+                timer.Tick += (s, args) =>
+                {
+                    timer.Stop();  // Arrêter le timer après le premier tick
 
-                // Démarrer l'animation pour chaque bouton
-                fadeInStoryboard.Begin(NewGame);
-                fadeInStoryboard.Begin(LoadGame);
-                fadeInStoryboard.Begin(Option);
-                fadeInStoryboard.Begin(Exit);
-            };
-            timer.Start();  // Démarrer le timer
+                    // Récupérer le Storyboard pour l'image
+                    var imageFadeInStoryboard = (Storyboard)this.Resources["ImageFadeInStoryboard"];
+
+                    // Démarrer l'animation pour l'image
+                    imageFadeInStoryboard.Begin(TitleImg);
+
+                    // Récupérer le Storyboard
+                    var fadeInStoryboard = (Storyboard)this.Resources["FadeInStoryboard"];
+
+                    // Démarrer l'animation pour chaque bouton
+                    fadeInStoryboard.Begin(NewGame);
+                    fadeInStoryboard.Begin(LoadGame);
+                    fadeInStoryboard.Begin(Option);
+                    fadeInStoryboard.Begin(Exit);
+                };
+                timer.Start();  // Démarrer le timer
+            }
         }
 
         private void BackgroundVideo_MediaEnded(object sender, EventArgs e)
         {
+            ActiverFonctionnalité();
             // Redémarrer la vidéo lorsque celle-ci se termine
             BackgroundVideo.Position = TimeSpan.Zero;
             BackgroundVideo.Play();  // Relancer la lecture
@@ -136,18 +160,31 @@ namespace D_D_Parker
             }
         }
 
-        // EXIT BUTTON
-        private void Button_Click_1(object sender, RoutedEventArgs e)
-        {
-            Application.Current.Shutdown();
-        }
-
+        // NEW GAME ---------------------------------------------------------------------------------------------------
         private void NewGame_Click_1(object sender, RoutedEventArgs e)
         {
             PlayClickSound();
             // Afficher la boîte de confirmation
             SettingNewGame.Visibility = Visibility.Visible;
             mainButton.Visibility = Visibility.Collapsed;
+        }
+
+        // init settings new game
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            PlayClickSound();
+
+            ConfirmationPopup.Visibility = Visibility.Visible;
+            SettingNewGame.Visibility = Visibility.Collapsed;
+        }
+
+        // cancel settings new game
+        private void Button_Click_2(object sender, RoutedEventArgs e)
+        {
+            PlayClickSound();
+
+            SettingNewGame.Visibility = Visibility.Collapsed;
+            mainButton.Visibility = Visibility.Visible;
         }
 
         private void ConfirmNewGame_Click(object sender, RoutedEventArgs e)
@@ -173,7 +210,7 @@ namespace D_D_Parker
             // Lancer la nouvelle partie
             mediaPlayer.Stop();
             BackgroundVideo.Stop();
-            var newGameWindow = new InGame(newGame, selectedGameMode, isHiverEternelSelected, isForetInterditeSelected, isMorkhanSelected, isElwickSelected);
+            var newGameWindow = new InGame(newGame, selectedGameMode, isHiverEternelSelected, isForetInterditeSelected, isMorkhanSelected, isElwickSelected, 1);
             newGameWindow.Show();
             this.Close();
         }
@@ -192,23 +229,78 @@ namespace D_D_Parker
             PlayClickSound();
         }
 
+        // LOAD GAME ---------------------------------------------------------------------------------------------------
+        private void LoadGame_Click_1(object sender, RoutedEventArgs e)
+        {
+            PlayClickSound();
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Fichiers de sauvegarde (*.sav)|*.sav";
+            if (openFileDialog.ShowDialog() == true)
+            {
+                string filePath = openFileDialog.FileName;
+                var mediaPlayerBeginGame = new MediaPlayer();
+                mediaPlayerBeginGame.Open(new Uri(@"Resources/Music/beginGame.mp3", UriKind.Relative));
+                mediaPlayerBeginGame.Play();
+                mediaPlayer.Stop();
+                BackgroundVideo.Stop();
+                //var newGameWindow = new InGame(false, filePath);
+                //newGameWindow.Show();
+                this.Close();
+            }
+        }
+
+        // OPTION ---------------------------------------------------------------------------------------------------
         private void Option_Click(object sender, RoutedEventArgs e)
         {
             PlayClickSound();
+            OptionPopup.Visibility = Visibility.Visible;
+            mainButton.Visibility = Visibility.Collapsed;
         }
 
-        // init settings new game
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void CloseOptionPopup_Click(object sender, RoutedEventArgs e)
         {
-            ConfirmationPopup.Visibility = Visibility.Visible;
-            SettingNewGame.Visibility = Visibility.Collapsed;
-        }
-
-        // cancel settings new game
-        private void Button_Click_2(object sender, RoutedEventArgs e)
-        {
-            SettingNewGame.Visibility = Visibility.Collapsed;
+            PlayClickSound();
+            OptionPopup.Visibility = Visibility.Collapsed;
             mainButton.Visibility = Visibility.Visible;
+        }
+
+        private void ApplyOptionPopup_Click(object sender, RoutedEventArgs e)
+        {
+            PlayClickSound();
+            ApplyChanges();
+        }
+
+        private void ApplyAndCloseOptionPopup_Click(object sender, RoutedEventArgs e)
+        {
+            PlayClickSound();
+            ApplyChanges();
+            OptionPopup.Visibility = Visibility.Collapsed;
+        }
+
+        private void ApplyChanges()
+        {
+            string selectedMode = (DisplayModeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString();
+            if (selectedMode == "Fenêtré")
+            {
+                this.WindowState = WindowState.Normal;
+                this.WindowStyle = WindowStyle.SingleBorderWindow;
+            }
+            else if (selectedMode == "Plein écran")
+            {
+                this.WindowState = WindowState.Maximized;
+                this.WindowStyle = WindowStyle.None;
+            }
+            else if (selectedMode == "Plein écran fenêtré")
+            {
+                this.WindowState = WindowState.Maximized;
+                this.WindowStyle = WindowStyle.SingleBorderWindow;
+            }
+        }
+
+        // EXIT BUTTON ---------------------------------------------------------------------------------------------------
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
         }
     }
 }
