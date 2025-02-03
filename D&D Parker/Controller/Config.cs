@@ -8,7 +8,7 @@ namespace D_D_Parker.Controller
 {
     internal class Config
     {
-        public void SaveGame(bool isMorkhanSelected, bool isElwickSelected, Dictionary<string, Dictionary<string, List<Card>>> cardCategories, List<Card> discardedCards, List<String> spellTokens, List<String> lifeTokens, List<String> trapTokens)
+        public void SaveGame(bool isMorkhanSelected, bool isElwickSelected, Dictionary<string, Dictionary<string, List<Card>>> cardCategories, List<Card> discardedCards, List<String> spellTokens, List<String> lifeTokens, List<String> trapTokens, Dictionary<string, string> characterCards)
         {
             // Définir le dossier de sauvegarde
             string saveDirectory = "Save";
@@ -54,6 +54,7 @@ namespace D_D_Parker.Controller
 
                 CardCategories = cardCategories,
                 DiscardedCards = discardedCards,
+                CharacterCards = characterCards,
 
                 SpellTokens = spellTokens,
                 LifeTokens = lifeTokens,

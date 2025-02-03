@@ -14,6 +14,7 @@ namespace D_D_Parker.Model
         // Ajout des cartes disponibles et des discardCards
         public Dictionary<string, Dictionary<string, List<Card>>> CardCategories { get; set; } = new();
         public List<Card> DiscardedCards { get; set; } = new();
+        public Dictionary<string, string> CharacterCards { get; set; } = new();
 
         public List<String> SpellTokens { get; set; }
         public List<String> LifeTokens { get; set; }

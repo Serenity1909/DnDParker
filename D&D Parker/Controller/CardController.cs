@@ -71,7 +71,9 @@ namespace D_D_Parker.Controller
                     }
                     else
                     {
-                        selectedCardsList = new List<Card>(gameAllCardsList);
+                        selectedCardsList = gameAllCardsList
+                        .Where(c => int.TryParse(c.Level, out int cardLevel) && cardLevel <= levelLoaded)
+                        .ToList();
                     }
 
                     subCategoryDict[subCategory] = selectedCardsList;
@@ -171,6 +173,42 @@ namespace D_D_Parker.Controller
             contextMenu.Items.Add(stackPanel);
             contextMenu.PlacementTarget = sender as UIElement;
             contextMenu.IsOpen = true;
+        }
+
+        public static Dictionary<string, string> GetCharacterCards(string characterName, Grid cardGrid, Grid bagpackGrid)
+        {
+            var cards = new Dictionary<string, string>();
+
+            // Récupérer les cartes principales (Weapon, Artefact, Spell)
+            foreach (var child in cardGrid.Children)
+            {
+                if (child is Grid grid)
+                {
+                    var image = grid.Children.OfType<Image>().FirstOrDefault();
+                    string itemType = grid.Tag?.ToString(); // "Weapon", "Artefact", "Spell"
+
+                    if (!string.IsNullOrEmpty(itemType))
+                    {
+                        string key = $"{characterName}_{itemType}";
+                        cards[key] = image?.Source?.ToString() ?? "";
+                    }
+                }
+            }
+
+            // Récupérer les objets du sac à dos (Bagpack)
+            int index = 1;
+            foreach (var child in bagpackGrid.Children)
+            {
+                if (child is Grid grid)
+                {
+                    var image = grid.Children.OfType<Image>().FirstOrDefault();
+                    string key = $"{characterName}_Bagpack_{index}";
+                    cards[key] = image?.Source?.ToString() ?? "";
+                    index++;
+                }
+            }
+
+            return cards;
         }
     }
 }

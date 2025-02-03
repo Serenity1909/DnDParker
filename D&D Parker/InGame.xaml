@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:D_D_Parker"
+        xmlns:local="clr-namespace:D_D_Parker.Controller"
         mc:Ignorable="d"
         Title="D et D Parker Game" Height="700" Width="1500" Icon="Resources/Img/Icon.ico"
         WindowState="Maximized" MinHeight="550" MinWidth="1000"
@@ -230,6 +230,37 @@
             </Button>
         </Grid>
 
+        <!-- Password Validated popup -->
+        <Grid Grid.Column="1" x:Name="PasswordPopup" Panel.ZIndex="5">
+            <StackPanel Background="#CC313131" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
+                <TextBlock Text="Saisie du mot de passe du MD" Foreground="White" FontSize="45" FontFamily="Blackadder ITC" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="10" />
+
+                <TextBlock Text="Mot de passe" Foreground="White" FontSize="30" FontFamily="Blackadder ITC" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="10,10,0,10" />
+                <PasswordBox x:Name="PasswordBox" local:PasswordHelper.Attach="True" local:PasswordHelper.Password="{Binding Password, Mode=TwoWay}" Width="200" Margin="0,0,0,0" Foreground="Black" FontSize="20" FontFamily="Blackadder ITC" />
+
+                <TextBlock Text="Confirmer le mot de passe" Foreground="White" FontSize="30" FontFamily="Blackadder ITC" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="10,10,0,10" />
+                <PasswordBox x:Name="ConfirmPasswordBox" local:PasswordHelper.Attach="True" local:PasswordHelper.Password="{Binding ConfirmPassword, Mode=TwoWay}" Width="200" Margin="0,0,0,0" Foreground="Black" FontSize="20" FontFamily="Blackadder ITC" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Button Content="Valider" Click="ValidatePassword" Margin="0,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" VerticalAlignment="Center" />
+                    <Button x:Name="ClosePasswordPopup" Content="Quitter" Click="ExitGame_Click" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- Check password Popup -->
+        <Grid Grid.Column="1" x:Name="CheckPasswordPopup" Panel.ZIndex="5">
+            <StackPanel Background="#CC313131" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
+                <TextBlock Text="Mot de passe" Foreground="White" FontSize="30" FontFamily="Blackadder ITC" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="10,10,0,10" />
+                <PasswordBox x:Name="CheckPasswordBox" Width="200" Margin="0,0,0,0" Foreground="Black" FontSize="20" FontFamily="Blackadder ITC" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Button Content="Valider" Click="CheckPasswordAsync" Margin="0,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" VerticalAlignment="Center" />
+                    <Button Content="Quitter" Click="ExitCheckPassword_Click" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
         <!-- Main grid -->
         <Grid Grid.Column="1" Margin="0,2,0,5">
             <Grid.RowDefinitions>
@@ -265,7 +296,7 @@
             </Grid>
 
             <!-- Cards mialye -->
-            <Grid Grid.Row="0" Grid.Column="0" Margin="0,0,0,5">
+            <Grid x:Name="CardMialye" Grid.Row="0" Grid.Column="0" Margin="0,0,0,5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -298,7 +329,7 @@
                 </Grid>
             </Grid>
             <!-- Bagpack mialye -->
-            <Grid Grid.Row="0" Grid.Column="2">
+            <Grid x:Name="BagpackMialye" Grid.Row="0" Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
@@ -420,7 +451,7 @@
             </Grid>
 
             <!-- Cards Jozan -->
-            <Grid Grid.Row="1" Grid.Column="0" Margin="0,0,0,5">
+            <Grid  x:Name="CardJozan" Grid.Row="1" Grid.Column="0" Margin="0,0,0,5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -453,7 +484,7 @@
                 </Grid>
             </Grid>
             <!-- Bagpack Jozan -->
-            <Grid Grid.Row="1" Grid.Column="2">
+            <Grid  x:Name="BagpackJozan" Grid.Row="1" Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
@@ -575,7 +606,7 @@
             </Grid>
 
             <!-- Cards Morkahn -->
-            <Grid x:Name="CardsMorkhan" Grid.Row="2" Grid.Column="0" Margin="0,0,0,5">
+            <Grid x:Name="CardMorkhan" Grid.Row="2" Grid.Column="0" Margin="0,0,0,5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -709,7 +740,7 @@
             </Grid>
 
             <!-- Cards Regdar -->
-            <Grid Grid.Row="0" Grid.Column="3" Margin="0,0,0,5">
+            <Grid  x:Name="CardRegdar" Grid.Row="0" Grid.Column="3" Margin="0,0,0,5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -742,7 +773,7 @@
                 </Grid>
             </Grid>
             <!-- Bagpack Regdar -->
-            <Grid Grid.Row="0" Grid.Column="5">
+            <Grid  x:Name="BagpackRegdar" Grid.Row="0" Grid.Column="5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
@@ -843,7 +874,7 @@
             </Grid>
 
             <!-- Cards Lidda -->
-            <Grid Grid.Row="1" Grid.Column="3" Margin="0,0,0,5">
+            <Grid  x:Name="CardLidda" Grid.Row="1" Grid.Column="3" Margin="0,0,0,5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -876,7 +907,7 @@
                 </Grid>
             </Grid>
             <!-- Bagpack Lidda -->
-            <Grid Grid.Row="1" Grid.Column="5">
+            <Grid  x:Name="BagpackLidda" Grid.Row="1" Grid.Column="5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
@@ -972,7 +1003,7 @@
             </Grid>
 
             <!-- Cards Elwick -->
-            <Grid x:Name="CardsElwick" Grid.Row="2" Grid.Column="3" Margin="0,0,0,5">
+            <Grid x:Name="CardElwick" Grid.Row="2" Grid.Column="3" Margin="0,0,0,5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -1086,7 +1117,7 @@
                             <Grid Tag="SpellElwick_6" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="350" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="SpellElwick_7 AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="420" Background="#02000000">
+                            <Grid Tag="SpellElwick_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="420" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                             <Grid Tag="SpellElwick_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="488" Background="#02000000">

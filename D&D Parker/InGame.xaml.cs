@@ -14,6 +14,7 @@ namespace D_D_Parker
 {
     public partial class InGame : Window
     {
+        public PasswordViewModel ViewModel { get; set; }
         public bool NewGame { get; private set; }
         public string SelectedGameMode { get; private set; }
         public bool IsHiverEternelSelected { get; private set; }
@@ -28,10 +29,10 @@ namespace D_D_Parker
 
         private Dictionary<string, Dictionary<string, List<Card>>> cardCategories = new Dictionary<string, Dictionary<string, List<Card>>>(); // Dictionary of available in-game cards
         private Dictionary<string, Dictionary<string, List<Card>>> GameAllCards = new Dictionary<string, Dictionary<string, List<Card>>>(); // Dictionary of all cards
+        private List<Card> discardedCards = new List<Card>();
+
         private DateTime lastClickTime = DateTime.MinValue;
         private const int DoubleClickThreshold = 500;
-
-        private List<Card> discardedCards = new List<Card>();
 
         private List<String> spellTokens;
         private List<String> lifeTokens;
@@ -40,6 +41,9 @@ namespace D_D_Parker
         private Point _mousePosition;
         private bool _isDragging = false;
         private Image _draggedImage = null;
+
+        private string passwordMd = "";
+        private Action pendingAction;
 
         private Window cardWindow;
 
@@ -61,18 +65,20 @@ namespace D_D_Parker
 
             Level = level;
 
-
             (cardCategories, GameAllCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level); // Charger les cartes disponibles
+
+            CheckPasswordPopup.Visibility = Visibility.Collapsed;
+
 
             if (!IsMorkhanSelectedInGame)
             {
-                CardsMorkhan.Visibility = Visibility.Collapsed;
+                CardMorkhan.Visibility = Visibility.Collapsed;
                 BagpackMorkhan.Visibility = Visibility.Collapsed;
                 PaperMorkhan.Visibility = Visibility.Collapsed;
             }
             if (!IsElwickSelectedInGame)
             {
-                CardsElwick.Visibility = Visibility.Collapsed;
+                CardElwick.Visibility = Visibility.Collapsed;
                 BagpackElwick.Visibility = Visibility.Collapsed;
                 PaperElwick.Visibility = Visibility.Collapsed;
             }
@@ -220,82 +226,85 @@ namespace D_D_Parker
         // Recover card from discard pile
         private void DiscardPile_Click(object sender, RoutedEventArgs e)
         {
-            // Créer un menu contextuel
-            var contextMenu = new ContextMenu { Width = 260 };
-
-            // Créer une TextBox pour la recherche
-            var searchBox = new TextBox { Margin = new Thickness(5), Width = 200 };
-
-            // Créer une ListBox pour afficher les cartes défaussées
-            var listBox = new ListBox { HorizontalAlignment = HorizontalAlignment.Stretch, Height = 300, Width = 200 };
-
-            // Assigner la liste de cartes défaussées comme source
-            listBox.ItemsSource = discardedCards;
-
-            // Définir le modèle de données pour afficher l'image
-            var itemTemplate = new DataTemplate(typeof(Card));
-
-            // Créer une Image pour chaque carte dans la ListBox
-            var imageFactory = new FrameworkElementFactory(typeof(Image));
-            imageFactory.SetBinding(Image.SourceProperty, new Binding("ImageSource"));
-            imageFactory.SetValue(FrameworkElement.WidthProperty, 150.0);
-            imageFactory.SetValue(FrameworkElement.HeightProperty, 100.0);
-
-            // Créer un StackPanel pour contenir l'image
-            var stackPanelFactory = new FrameworkElementFactory(typeof(StackPanel));
-            stackPanelFactory.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal);
-            stackPanelFactory.AppendChild(imageFactory);
-
-            // Assigner le StackPanel comme contenu du DataTemplate
-            itemTemplate.VisualTree = stackPanelFactory;
-            listBox.ItemTemplate = itemTemplate;
-
-            // Définir un événement de sélection d'une carte
-            listBox.SelectionChanged += (s, args) =>
+            ShowCheckPasswordPopup(() =>
             {
-                if (listBox.SelectedItem is Card selectedCard)
+                // Créer un menu contextuel
+                var contextMenu = new ContextMenu { Width = 260 };
+
+                // Créer une TextBox pour la recherche
+                var searchBox = new TextBox { Margin = new Thickness(5), Width = 200 };
+
+                // Créer une ListBox pour afficher les cartes défaussées
+                var listBox = new ListBox { HorizontalAlignment = HorizontalAlignment.Stretch, Height = 300, Width = 200 };
+
+                // Assigner la liste de cartes défaussées comme source
+                listBox.ItemsSource = discardedCards;
+
+                // Définir le modèle de données pour afficher l'image
+                var itemTemplate = new DataTemplate(typeof(Card));
+
+                // Créer une Image pour chaque carte dans la ListBox
+                var imageFactory = new FrameworkElementFactory(typeof(Image));
+                imageFactory.SetBinding(Image.SourceProperty, new Binding("ImageSource"));
+                imageFactory.SetValue(FrameworkElement.WidthProperty, 150.0);
+                imageFactory.SetValue(FrameworkElement.HeightProperty, 100.0);
+
+                // Créer un StackPanel pour contenir l'image
+                var stackPanelFactory = new FrameworkElementFactory(typeof(StackPanel));
+                stackPanelFactory.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal);
+                stackPanelFactory.AppendChild(imageFactory);
+
+                // Assigner le StackPanel comme contenu du DataTemplate
+                itemTemplate.VisualTree = stackPanelFactory;
+                listBox.ItemTemplate = itemTemplate;
+
+                // Définir un événement de sélection d'une carte
+                listBox.SelectionChanged += (s, args) =>
                 {
-                    // Démarrer le drag & drop
-                    DataObject data = new DataObject();
-
-                    // Créez une instance Image basée sur l'ImageSource de la carte
-                    Image selectedImage = new Image
+                    if (listBox.SelectedItem is Card selectedCard)
                     {
-                        Source = selectedCard.ImageSource, // Assurez-vous que selectedCard.ImageSource est bien une BitmapImage
-                        Width = 150,  // Vous pouvez ajuster la taille comme vous voulez
-                        Height = 100,
-                        Tag = "DiscardPile"
-                    };
+                        // Démarrer le drag & drop
+                        DataObject data = new DataObject();
 
-                    // Ajoutez les données au DataObject
-                    data.SetData(typeof(BitmapImage), selectedCard.ImageSource);
-                    data.SetData(typeof(Image), selectedImage);  // Ajoutez l'instance Image
-                    data.SetData(typeof(string), selectedCard.Category);
+                        // Créez une instance Image basée sur l'ImageSource de la carte
+                        Image selectedImage = new Image
+                        {
+                            Source = selectedCard.ImageSource, // Assurez-vous que selectedCard.ImageSource est bien une BitmapImage
+                            Width = 150,  // Vous pouvez ajuster la taille comme vous voulez
+                            Height = 100,
+                            Tag = "DiscardPile"
+                        };
 
-                    DragDrop.DoDragDrop(listBox, data, DragDropEffects.Move);
+                        // Ajoutez les données au DataObject
+                        data.SetData(typeof(BitmapImage), selectedCard.ImageSource);
+                        data.SetData(typeof(Image), selectedImage);  // Ajoutez l'instance Image
+                        data.SetData(typeof(string), selectedCard.Category);
 
-                    // Fermer le menu contextuel après l'opération de drag & drop
-                    contextMenu.IsOpen = false;
-                }
-            };
+                        DragDrop.DoDragDrop(listBox, data, DragDropEffects.Move);
 
-            // Ajouter un événement de recherche
-            searchBox.TextChanged += (s, args) =>
-            {
-                var searchText = searchBox.Text.ToLower();
-                var filteredCards = discardedCards.Where(c => c.Name.ToLower().Contains(searchText)).ToList();
-                listBox.ItemsSource = filteredCards;
-            };
+                        // Fermer le menu contextuel après l'opération de drag & drop
+                        contextMenu.IsOpen = false;
+                    }
+                };
 
-            // Ajouter les éléments au menu contextuel
-            var stackPanel = new StackPanel();
-            stackPanel.Children.Add(searchBox);
-            stackPanel.Children.Add(listBox);
-            contextMenu.Items.Add(stackPanel);
+                // Ajouter un événement de recherche
+                searchBox.TextChanged += (s, args) =>
+                {
+                    var searchText = searchBox.Text.ToLower();
+                    var filteredCards = discardedCards.Where(c => c.Name.ToLower().Contains(searchText)).ToList();
+                    listBox.ItemsSource = filteredCards;
+                };
 
-            // Afficher le menu contextuel
-            contextMenu.PlacementTarget = sender as UIElement;
-            contextMenu.IsOpen = true;
+                // Ajouter les éléments au menu contextuel
+                var stackPanel = new StackPanel();
+                stackPanel.Children.Add(searchBox);
+                stackPanel.Children.Add(listBox);
+                contextMenu.Items.Add(stackPanel);
+
+                // Afficher le menu contextuel
+                contextMenu.PlacementTarget = sender as UIElement;
+                contextMenu.IsOpen = true;
+            });
         }
 
         // DRAG AND DROP CARD -------------------------------------------------------------------------------------
@@ -645,7 +654,7 @@ namespace D_D_Parker
 
             var lifeTokensMialye = TokenController.GetTokensFromGrids(CanvasMialye, "LifeMialye_");
             var lifeTokensJozan = TokenController.GetTokensFromGrids(CanvasJozan, "LifeJozan_");
-            var lifeTokensMorkhan = TokenController.GetTokensFromGrids(CanvasMorkhan, "LifeMorkhan_");
+            var lifeTokensMorkhan = TokenController.GetTokensFromGrids(CanvasMorkhan, "LifeMorkahn_");
             var lifeTokensRegdar = TokenController.GetTokensFromGrids(CanvasRegdar, "LifeRegdar_");
             var lifeTokensLidda = TokenController.GetTokensFromGrids(CanvasLidda, "LifeLidda_");
             var lifeTokensElwick = TokenController.GetTokensFromGrids(CanvasElwick, "LifeElwick_");
@@ -663,12 +672,33 @@ namespace D_D_Parker
                 .Concat(lifeTokensMorkhan)
                 .Concat(lifeTokensRegdar)
                 .Concat(lifeTokensLidda)
-                .Concat(lifeTokensElwick)
+                .Concat(lifeTokensElwick)   
                 .ToList();
             trapTokens = trapTokensLidda;
 
+            var characterCards = new Dictionary<string, string>();
+
+            var characters = new List<(string Name, Grid CardGrid, Grid BagpackGrid)>
+            {
+                ("Mialye", CardMialye, BagpackMialye),
+                ("Jozan", CardJozan, BagpackJozan),
+                ("Regdar", CardRegdar, BagpackRegdar),
+                ("Lidda", CardLidda, BagpackLidda),
+                ("Elwick", CardElwick, BagpackElwick),
+                ("Morkhan", CardMorkhan, BagpackMorkhan)
+            };
+
+            foreach (var (name, cardGrid, bagpackGrid) in characters)
+            {
+                var characterData = CardController.GetCharacterCards(name, cardGrid, bagpackGrid);
+                foreach (var entry in characterData)
+                {
+                    characterCards[entry.Key] = entry.Value;
+                }
+            }
+
             var saveGame = new Config();
-           saveGame.SaveGame(IsMorkhanSelectedInGame, IsElwickSelectedInGame, cardCategories, discardedCards, spellTokens, lifeTokens, trapTokens);
+           saveGame.SaveGame(IsMorkhanSelectedInGame, IsElwickSelectedInGame, cardCategories, discardedCards, spellTokens, lifeTokens, trapTokens, characterCards);
         }
 
         private void VolumeMenuItem_Click(object sender, RoutedEventArgs e)
@@ -732,16 +762,70 @@ namespace D_D_Parker
 
         private void MdChooseLevel(object sender, RoutedEventArgs e)
         {
-            if (sender is MenuItem menuItem)
+            ShowCheckPasswordPopup(() =>
             {
-                string header = menuItem.Header.ToString(); // Récupère le texte du MenuItem
-                if (int.TryParse(header.Replace("Level ", ""), out int level))
+                    if (sender is MenuItem menuItem)
                 {
-                    Level = level;
-                    NewGame = false;
-                    (cardCategories, GameAllCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level);
+                    string header = menuItem.Header.ToString(); // Récupère le texte du MenuItem
+                    if (int.TryParse(header.Replace("Level ", ""), out int level))
+                    {
+                        Level = level;
+                        NewGame = false;
+                        (cardCategories, GameAllCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level);
+                    }
+                }
+            });
+        }
+
+        private void ValidatePassword(object sender, RoutedEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(PasswordBox.Password) && !string.IsNullOrWhiteSpace(ConfirmPasswordBox.Password))
+            {
+                if (PasswordBox.Password == ConfirmPasswordBox.Password)
+                {
+                    PasswordPopup.Visibility = Visibility.Collapsed;
+                    passwordMd = PasswordBox.Password;
+                }
+                else
+                {
+                    MessageBox.Show("Les mots de passe ne correspondent pas.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
+            else
+            {
+                MessageBox.Show("Les champs ne peuvent pas être vides.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void CheckPasswordAsync(object sender, RoutedEventArgs e)
+        {
+            if (CheckPasswordBox.Password == passwordMd)
+            {
+                CheckPasswordPopup.Visibility = Visibility.Collapsed; // Ferme la popup
+                CheckPasswordBox.Password = ""; // Reset le champ
+
+                // Exécute l'action prévue
+                pendingAction?.Invoke();
+            }
+            else
+            {
+                MessageBox.Show("Mot de passe incorrect.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void ShowCheckPasswordPopup(Action actionOnSuccess)
+        {
+            CheckPasswordPopup.Visibility = Visibility.Visible;
+
+            // Stocke l'action à exécuter si le mot de passe est correct
+            pendingAction = actionOnSuccess;
+        }
+
+        private void ExitCheckPassword_Click(object sender, RoutedEventArgs e)
+        {
+            CheckPasswordPopup.Visibility = Visibility.Collapsed;
+            CheckPasswordBox.Password = ""; // Reset le champ
+            pendingAction = null;
         }
     }
 }
