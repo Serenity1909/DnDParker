@@ -43,5 +43,28 @@
             </Setter>
         </Style>
 
+        <!-- Context Menu -->
+        <Style TargetType="ContextMenu">
+            <Setter Property="Background" Value="#CC313131"/>
+            <!-- Même couleur de fond -->
+            <Setter Property="Foreground" Value="White"/>
+            <!-- Texte en blanc -->
+            <Setter Property="FontSize" Value="30"/>
+            <!-- Taille de police similaire -->
+            <Setter Property="FontFamily" Value="Blackadder ITC"/>
+            <!-- Police Blackadder ITC -->
+        </Style>
+
+        <Style TargetType="MenuItem">
+            <Setter Property="Background" Value="Gray"/>
+            <!-- Fond des éléments -->
+            <Setter Property="Foreground" Value="White"/>
+            <!-- Texte blanc -->
+            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="FontFamily" Value="Blackadder ITC"/>
+            <Setter Property="Padding" Value="10"/>
+            <!-- Espacement -->
+        </Style>
+
     </Application.Resources>
 </Application>

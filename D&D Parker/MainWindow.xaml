@@ -64,6 +64,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
+            <!-- New Game -->
             <Button x:Name="NewGame" Content="Nouvelle partie"
             Style="{StaticResource CustomButtonStyle}"
             Grid.Row="1" Grid.ColumnSpan="3"
@@ -72,10 +73,10 @@
             Click="NewGame_Click_1">
                 <Button.RenderTransform>
                     <TranslateTransform Y="100"/>
-                    <!-- Position initiale en bas -->
                 </Button.RenderTransform>
             </Button>
 
+            <!-- Load Game -->
             <Button x:Name="LoadGame" Content="Charger partie"
             Style="{StaticResource CustomButtonStyle}"
             Grid.Row="2" Grid.ColumnSpan="3"
@@ -86,6 +87,7 @@
                 </Button.RenderTransform>
             </Button>
 
+            <!-- Option -->
             <Button x:Name="Option" Content="Option" Style="{StaticResource CustomButtonStyle}"
             Grid.Row="3" Grid.ColumnSpan="3"
             HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -95,6 +97,7 @@
                 </Button.RenderTransform>
             </Button>
 
+            <!-- Exit -->
             <Button x:Name="Exit" Content="Quitter" Style="{StaticResource CustomButtonStyle}"
             Grid.Row="4" Grid.ColumnSpan="3"
             HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -188,5 +191,66 @@
                 </StackPanel>
             </StackPanel>
         </Grid>
+
+        <!-- Popup Load Game -->
+        <Grid x:Name="LoadGamePopup">
+            <StackPanel Background="#CC313131" HorizontalAlignment="Center" VerticalAlignment="Center" MaxHeight="400" Margin="0,200,0,0">
+                <TextBlock Text="Mes sauvegardes" Foreground="White" FontSize="45" FontFamily="Blackadder ITC" 
+                   TextWrapping="Wrap" HorizontalAlignment="Center" Margin="100,0,100,0" />
+
+                <!-- ListBox avec une hauteur max et scroll automatique -->
+                <ListBox x:Name="SaveListBox" Background="#FF2D2D2D" Foreground="White"
+                 BorderBrush="#FF313131" BorderThickness="2"
+                 MouseDoubleClick="SaveListBox_DoubleClick"
+                 HorizontalContentAlignment="Stretch"
+                 MaxHeight="250" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 Margin="30,0,30,0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#44222222" Padding="10" Margin="5" CornerRadius="5"
+                            BorderBrush="#FF5A5A5A" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="💾 " FontSize="20" Margin="5,0,10,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding SaveName}" Foreground="White" FontFamily="Blackadder ITC" FontSize="30"/>
+                                        <TextBlock Text="{Binding SaveDate, StringFormat='dd/MM/yyyy HH:mm'}" 
+                                           FontSize="14" Foreground="LightGray"/>
+                                    </StackPanel>
+                                    <!-- Bouton de suppression -->
+                                    <Button Content="🗑" FontSize="18" Cursor="Hand"
+                                    Background="Transparent" Foreground="Red" Margin="150,0,0,0"
+                                    BorderThickness="0" Padding="5" HorizontalAlignment="Right"
+                                    Click="ShowDeleteConfirmation"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Button x:Name="CloseLoadGame" Content="Fermer" Click="CloseLoadGamePopup_Click" 
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom" 
+                    Margin="10,10,0,10" Style="{StaticResource CustomButtonStyle}" 
+                    Opacity="0.8" AutomationProperties.Name="CloseOption"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- Popup de confirmation de suppression -->
+        <Grid x:Name="ConfirmDeletePopup"
+            Background="#CC313131" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel Background="#44222222">
+                <TextBlock Text="Supprimer cette sauvegarde ?" FontSize="30" Foreground="LightGray" FontFamily="Blackadder ITC" Opacity="0.8"
+                   HorizontalAlignment="Center" Margin="30,10,30,10"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Oui" Click="ConfirmDelete_Click"
+                    Style="{StaticResource CustomButtonStyle}" Opacity="0.8"/>
+                    <Button Content="Non" Click="CancelDelete_Click"
+                    Style="{StaticResource CustomButtonStyle}" Opacity="0.8" Margin="20,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+
     </Grid>
 </Window>

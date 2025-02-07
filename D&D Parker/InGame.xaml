@@ -120,8 +120,8 @@
             </Button>
 
             <!-- MD Button -->
-            <Button Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="45" Height="45"
-         Margin="0,2,0,0" BorderThickness="2" BorderBrush="Black" Background="Transparent">
+            <Button x:Name="ButtonMD" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="45" Height="45"
+         Margin="0,2,0,0" BorderThickness="2" BorderBrush="Black" Background="Transparent" Click="Button_LeftClick">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
                         <Grid>
@@ -165,16 +165,41 @@
                 </Button.Template>
 
                 <Button.ContextMenu>
-                    <ContextMenu Background="Black" Foreground="White">
-                        <MenuItem Header="Level 1" Background="Gray" Foreground="White" Click="MdChooseLevel"/>
-                        <MenuItem Header="Level 2" Background="Gray" Foreground="White" Click="MdChooseLevel"/>
-                        <MenuItem Header="Level 3" Background="Gray" Foreground="White" Click="MdChooseLevel"/>
+                    <ContextMenu>
+                        <!-- Bouton Level avec un sous-menu -->
+                        <MenuItem Header="Level">
+                            <MenuItem Header="Level 1" Click="MdChooseLevel"/>
+                            <MenuItem Header="Level 2" Click="MdChooseLevel"/>
+                            <MenuItem Header="Level 3" Click="MdChooseLevel"/>
+                        </MenuItem>
+
+                        <MenuItem Header="Extensions">
+                            <MenuItem Header="Forêt interdite">
+                                    <CheckBox x:Name="chkForetInterdite" Content="Activer" IsChecked="False" Checked="ToggleExtension" Unchecked="ToggleExtension"/>
+                            </MenuItem>
+                            <MenuItem Header="Hiver éternel">
+                                    <CheckBox x:Name="chkHiverEternel" Content="Activer" IsChecked="False" Checked="ToggleExtension" Unchecked="ToggleExtension"/>
+                            </MenuItem>
+                        </MenuItem>
+
+                        <MenuItem Header="Personnage">
+                            <MenuItem Header="Elwick">
+                                <CheckBox x:Name="chkElwick" Content="Activer" IsChecked="False" Checked="ToggleCharacter" Unchecked="ToggleCharacter"/>
+                            </MenuItem>
+                            <MenuItem Header="Morkahn">
+                                <CheckBox x:Name="chkMorkhan" Content="Activer" IsChecked="False" Checked="ToggleCharacter" Unchecked="ToggleCharacter"/>
+                            </MenuItem>
+                        </MenuItem>
+
+                        <!-- Bouton Discard Cards -->
+                        <MenuItem Header="Discard Cards" Click="RestoreDiscardedCards"/>
                     </ContextMenu>
                 </Button.ContextMenu>
+
             </Button>
 
             <!-- Setting Button -->
-            <Button Grid.Row="3" HorizontalAlignment="Center" Width="45" Height="45"
+            <Button Grid.Row="3" HorizontalAlignment="Center" Width="45" Height="45" Click="Button_LeftClick"
                  Margin="0,2,0,0" BorderThickness="2" BorderBrush="Black" Background="Transparent" VerticalAlignment="Bottom">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
@@ -219,12 +244,12 @@
                 </Button.Template>
 
                 <Button.ContextMenu>
-                    <ContextMenu Background="Black" Foreground="White">
-                        <MenuItem Header="Sauvegarder la partie" Background="Gray" Foreground="White" Click="SaveGameMenuItem_Click"/>
-                        <MenuItem Header="Volume" Background="Gray" Foreground="White" Click="VolumeMenuItem_Click"/>
-                        <MenuItem Header="Plein écran" Background="Gray" Foreground="White" Click="FullscreenMenuItem_Click"/>
-                        <MenuItem Header="Menu principal" Background="Gray" Foreground="White" Click="MainWindow_Click"/>
-                        <MenuItem Header="Quitter" Background="Gray" Foreground="White" Click="ExitGame_Click"/>
+                    <ContextMenu>
+                        <MenuItem Header="Sauvegarder la partie" Click="SaveGameMenuItem_Click"/>
+                        <MenuItem Header="Volume" Click="VolumeMenuItem_Click"/>
+                        <MenuItem Header="Plein écran" Click="FullscreenMenuItem_Click"/>
+                        <MenuItem Header="Menu principal" Click="MainWindow_Click"/>
+                        <MenuItem Header="Quitter" Click="ExitGame_Click"/>
                     </ContextMenu>
                 </Button.ContextMenu>
             </Button>

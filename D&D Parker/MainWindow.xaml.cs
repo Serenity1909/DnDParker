@@ -7,12 +7,22 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
+using D_D_Parker.Controller;
+using D_D_Parker.Model;
+using System.IO;
+using System.Text.Json;
+
 namespace D_D_Parker
 {
     public partial class MainWindow : Window
     {
         private MediaPlayer mediaPlayer = new MediaPlayer();
 
+        private Dictionary<string, Dictionary<string, List<Card>>> cardCategories = new Dictionary<string, Dictionary<string, List<Card>>>();
+        private List<Card> discardedCards = new List<Card>();
+
+        private string _saveToDelete;
+        
         // Pour éviter plusieurs changements de vidéo
         private bool isMainBackgroundActive = false;
 
@@ -30,6 +40,8 @@ namespace D_D_Parker
             ConfirmationPopup.Visibility = Visibility.Collapsed;
             SettingNewGame.Visibility = Visibility.Collapsed;
             OptionPopup.Visibility = Visibility.Collapsed;
+            LoadGamePopup.Visibility = Visibility.Collapsed;
+            ConfirmDeletePopup.Visibility = Visibility.Collapsed;
 
             BackgroundVideo.Play();
         }
@@ -210,7 +222,7 @@ namespace D_D_Parker
             // Lancer la nouvelle partie
             mediaPlayer.Stop();
             BackgroundVideo.Stop();
-            var newGameWindow = new InGame(newGame, selectedGameMode, isHiverEternelSelected, isForetInterditeSelected, isMorkhanSelected, isElwickSelected, 1);
+            var newGameWindow = new InGame(newGame, selectedGameMode, isHiverEternelSelected, isForetInterditeSelected, isMorkhanSelected, isElwickSelected, 1, cardCategories, discardedCards);
             newGameWindow.Show();
             this.Close();
         }
@@ -224,29 +236,136 @@ namespace D_D_Parker
             SettingNewGame.Visibility = Visibility.Visible;
         }
 
+        // LOAD GAME ---------------------------------------------------------------------------------------------------
         private void LoadGame_Click(object sender, RoutedEventArgs e)
         {
             PlayClickSound();
+            LoadSaveGames();
+            LoadGamePopup.Visibility = Visibility.Visible;
+            mainButton.Visibility = Visibility.Collapsed;
         }
 
-        // LOAD GAME ---------------------------------------------------------------------------------------------------
-        private void LoadGame_Click_1(object sender, RoutedEventArgs e)
+        private void LoadSaveGames()
+        {
+            string saveDirectory = "Save";
+
+            // Vérifie si le dossier de sauvegarde existe
+            if (!Directory.Exists(saveDirectory))
+            {
+                Directory.CreateDirectory(saveDirectory);
+            }
+
+            // Liste pour stocker les sauvegardes
+            var saveList = new List<GameSaveData>();
+
+            // Récupérer tous les fichiers de sauvegarde
+            string[] saveFiles = Directory.GetFiles(saveDirectory, "save_*.json");
+
+            foreach (string filePath in saveFiles)
+            {
+                try
+                {
+                    string json = File.ReadAllText(filePath);
+                    var saveData = JsonSerializer.Deserialize<GameSaveData>(json);
+
+                    if (saveData != null)
+                    {
+                        saveList.Add(saveData);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Erreur lors de la lecture de {filePath} : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+
+            // Liaison de la liste à la ListBox
+            SaveListBox.ItemsSource = saveList;
+        }
+
+        // Double-click sur une sauvegarde pour charger
+        private void SaveListBox_DoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (SaveListBox.SelectedItem is GameSaveData saveData)
+            {
+                bool success = Config.LoadGame(saveData.SaveName,
+                    //ok
+                 out bool isMorkhan,
+                 //ok
+                 out bool isElwick,
+
+                 out var cardCats,
+                 out var discards,
+                 out var spells,
+                 out var lives,
+                 out var traps,
+                 out var charCards,
+                 //ok
+                 out int lvl,
+                 //ok
+                 out bool hiver,
+                 //ok
+                 out bool foret,
+                 //ok
+                 out string selectedMode);
+
+                if (success)
+                {
+                    bool newGame = false;
+
+                    // Lancer la nouvelle partie
+                    mediaPlayer.Stop();
+                    BackgroundVideo.Stop();
+                    var newGameWindow = new InGame(newGame, selectedMode, hiver, foret, isMorkhan, isElwick, lvl, cardCats, discards);
+                    newGameWindow.Show();
+                    this.Close();
+                }
+            }
+        }
+
+        private void CloseLoadGamePopup_Click(object sender, RoutedEventArgs e)
         {
             PlayClickSound();
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.Filter = "Fichiers de sauvegarde (*.sav)|*.sav";
-            if (openFileDialog.ShowDialog() == true)
+            mainButton.Visibility = Visibility.Visible;
+            LoadGamePopup.Visibility = Visibility.Collapsed;
+        }
+       
+        private void ShowDeleteConfirmation(object sender, RoutedEventArgs e)
+        {
+            // Récupérer le bouton qui a été cliqué
+            Button button = sender as Button;
+            if (button != null)
             {
-                string filePath = openFileDialog.FileName;
-                var mediaPlayerBeginGame = new MediaPlayer();
-                mediaPlayerBeginGame.Open(new Uri(@"Resources/Music/beginGame.mp3", UriKind.Relative));
-                mediaPlayerBeginGame.Play();
-                mediaPlayer.Stop();
-                BackgroundVideo.Stop();
-                //var newGameWindow = new InGame(false, filePath);
-                //newGameWindow.Show();
-                this.Close();
+                // Trouver l'élément ListBoxItem parent
+                var listItem = button.DataContext as GameSaveData; // Assurez-vous que le DataContext est une instance de SaveGameData
+                if (listItem != null)
+                {
+                    // Stocker le nom de la sauvegarde à supprimer
+                    _saveToDelete = listItem.SaveName;
+                    // Afficher la fenêtre de confirmation de suppression
+                    ConfirmDeletePopup.Visibility = Visibility.Visible;
+                }
             }
+        }
+
+        private void ConfirmDelete_Click(object sender, RoutedEventArgs e)
+        {
+            if (!string.IsNullOrEmpty(_saveToDelete))
+            {
+                string filePath = Path.Combine("Save", $"save_{_saveToDelete}.json");
+                if (File.Exists(filePath))
+                {
+                    File.Delete(filePath);
+                }
+            }
+
+            ConfirmDeletePopup.Visibility = Visibility.Collapsed;
+            LoadSaveGames(); // Rafraîchir la liste
+        }
+
+        private void CancelDelete_Click(object sender, RoutedEventArgs e)
+        {
+            ConfirmDeletePopup.Visibility = Visibility.Collapsed;
         }
 
         // OPTION ---------------------------------------------------------------------------------------------------
@@ -275,6 +394,7 @@ namespace D_D_Parker
             PlayClickSound();
             ApplyChanges();
             OptionPopup.Visibility = Visibility.Collapsed;
+            mainButton.Visibility = Visibility.Visible;
         }
 
         private void ApplyChanges()

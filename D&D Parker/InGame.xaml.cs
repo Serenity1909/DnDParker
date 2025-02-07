@@ -22,6 +22,8 @@ namespace D_D_Parker
         public bool IsMorkhanSelectedInGame { get; private set; }
         public bool IsElwickSelectedInGame { get; private set; }
         public int Level { get; private set; }
+        public Dictionary<string, Dictionary<string, List<Card>>> CardCat { get; private set; }
+        public List<Card> Discard { get; private set; }
 
         private CardController cardController = new CardController();
 
@@ -47,7 +49,15 @@ namespace D_D_Parker
 
         private Window cardWindow;
 
-        public InGame(bool newGame, string selectedGameMode, bool isHiverEternelSelected, bool isForetInterditeSelected, bool isMorkhanSelected, bool isElwickSelected, int level)
+        public InGame(bool newGame,
+            string selectedGameMode,
+            bool isHiverEternelSelected,
+            bool isForetInterditeSelected,
+            bool isMorkhanSelected,
+            bool isElwickSelected,
+            int level,
+            Dictionary<string, Dictionary<string, List<Card>>> cardCat,
+            List<Card> discard)
         {
             InitializeComponent();
 
@@ -63,12 +73,20 @@ namespace D_D_Parker
             IsMorkhanSelectedInGame = isMorkhanSelected;
             IsElwickSelectedInGame = isElwickSelected;
 
+            CardCat = cardCat;
+            Discard = discard;
+
             Level = level;
 
-            (cardCategories, GameAllCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level); // Charger les cartes disponibles
+            (cardCategories, GameAllCards, discardedCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level, discardedCards, CardCat, Discard); // Charger les cartes disponibles
 
             CheckPasswordPopup.Visibility = Visibility.Collapsed;
 
+            // Initialiser l'état des cases à cocher dans MD Button en fonction des variables
+            chkForetInterdite.IsChecked = IsForetInterditeSelected;
+            chkHiverEternel.IsChecked = IsHiverEternelSelected;
+            chkElwick.IsChecked = IsElwickSelectedInGame;
+            chkMorkhan.IsChecked = IsMorkhanSelectedInGame;
 
             if (!IsMorkhanSelectedInGame)
             {
@@ -306,6 +324,140 @@ namespace D_D_Parker
                 contextMenu.IsOpen = true;
             });
         }
+
+        private void RestoreDiscardedCards(object sender, RoutedEventArgs e)
+        {
+            foreach (var card in discardedCards)
+            {
+                // Vérifier si la catégorie existe, sinon l'initialiser
+                if (!cardCategories.ContainsKey(card.Category))
+                {
+                    cardCategories[card.Category] = new Dictionary<string, List<Card>>();
+                }
+
+                // Vérifier si le niveau existe dans la catégorie, sinon l'initialiser
+                if (!cardCategories[card.Category].ContainsKey(card.Level))
+                {
+                    cardCategories[card.Category][card.Level] = new List<Card>();
+                }
+
+                // Ajouter la carte seulement si elle n'est pas déjà présente
+                if (!cardCategories[card.Category][card.Level].Any(c => c.Name == card.Name))
+                {
+                    cardCategories[card.Category][card.Level].Add(card);
+                }
+            }
+
+            // Vider discardedCards après la restauration
+            discardedCards.Clear();
+        }
+
+        private void ToggleExtension(object sender, RoutedEventArgs e)
+        {
+            if (sender is CheckBox checkBox)
+            {
+                string extension = checkBox.Name switch
+                {
+                    "chkForetInterdite" => "Forbidden_forest",
+                    "chkHiverEternel" => "Eternal_winter",
+                    _ => null
+                };
+
+                if (extension == null) return;
+
+                if (checkBox.IsChecked == true)
+                {
+                    AddExtensionCards(extension);
+                    // Mettre à jour les propriétés booléennes en fonction de l'extension sélectionnée
+                    if (checkBox.Name == "chkHiverEternel")
+                        IsHiverEternelSelected = true;
+                    else if (checkBox.Name == "chkForetInterdite")
+                        IsForetInterditeSelected = true;
+                }
+                else
+                {
+                    RemoveExtensionCards(extension);
+                    // Mettre à jour les propriétés booléennes en fonction de l'extension sélectionnée
+                    if (checkBox.Name == "chkHiverEternel")
+                        IsHiverEternelSelected = false;
+                    else if (checkBox.Name == "chkForetInterdite")
+                        IsForetInterditeSelected = false;
+                }
+            }
+        }
+
+        private void AddExtensionCards(string extension)
+        {
+            string[] subCategories = { "Weapon", "Spell", "Artefact", "Potion" };
+            string[] allLevels = { "1", "2", "3", "Special" };
+
+            foreach (var subCategory in subCategories)
+            {
+                foreach (var level in allLevels) // Parcourt tous les niveaux, y compris "Special"
+                {
+                    string folderPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Cards", extension, subCategory, level);
+
+                    if (Directory.Exists(folderPath))
+                    {
+                        string[] imageFiles = Directory.GetFiles(folderPath, "*.png");
+                        foreach (string file in imageFiles)
+                        {
+                            string fileName = Path.GetFileNameWithoutExtension(file);
+                            Card card = new(fileName, file, subCategory, level);
+                            if (level != "Special")
+                            {
+                                if(int.Parse(level) <= Level)
+                                {
+                                    // Ajouter la carte dans cardCategories (avec le niveau)
+                                    if (!cardCategories.ContainsKey(extension))
+                                    {
+                                        cardCategories[extension] = new Dictionary<string, List<Card>>();
+                                    }
+                                    if (!cardCategories[extension].ContainsKey(subCategory))
+                                    {
+                                        cardCategories[extension][subCategory] = new List<Card>();
+                                    }
+
+                                    if (!cardCategories[extension][subCategory].Any(c => c.Name == card.Name))
+                                    {
+                                        cardCategories[extension][subCategory].Add(card);
+                                    }
+
+                                }
+                            }
+                            // Ajouter la carte dans GameAllCards (sans tenir compte du niveau actuel)
+                            if (!GameAllCards.ContainsKey(extension))
+                            {
+                                GameAllCards[extension] = new Dictionary<string, List<Card>>();
+                            }
+                            if (!GameAllCards[extension].ContainsKey(subCategory))
+                            {
+                                GameAllCards[extension][subCategory] = new List<Card>();
+                            }
+
+                            // Ajouter toutes les cartes (y compris celles avec le niveau "Special")
+                            if (!GameAllCards[extension][subCategory].Any(c => c.Name == card.Name))
+                            {
+                                GameAllCards[extension][subCategory].Add(card);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        private void RemoveExtensionCards(string extension)
+        {
+            if (cardCategories.ContainsKey(extension))
+            {
+                cardCategories.Remove(extension);
+            }
+            if (GameAllCards.ContainsKey(extension))
+            {
+                GameAllCards.Remove(extension);
+            }
+        }
+
 
         // DRAG AND DROP CARD -------------------------------------------------------------------------------------
         private void Image_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -698,7 +850,17 @@ namespace D_D_Parker
             }
 
             var saveGame = new Config();
-           saveGame.SaveGame(IsMorkhanSelectedInGame, IsElwickSelectedInGame, cardCategories, discardedCards, spellTokens, lifeTokens, trapTokens, characterCards);
+           saveGame.SaveGame(
+               IsMorkhanSelectedInGame,
+               IsElwickSelectedInGame,
+               cardCategories, discardedCards,
+               spellTokens, lifeTokens,
+               trapTokens,
+               characterCards,
+               Level,
+               IsHiverEternelSelected,
+               IsForetInterditeSelected,
+               SelectedGameMode);
         }
 
         private void VolumeMenuItem_Click(object sender, RoutedEventArgs e)
@@ -753,28 +915,20 @@ namespace D_D_Parker
             this.Close();
         }
 
-        // OTHER -------------------------------------------------------------------------------------------------------
-        // Close pop up card
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            ImagePopup.Visibility = Visibility.Collapsed;
-        }
-
+        // MD SETTING ----------------------------------------------------------------------------------------------------
         private void MdChooseLevel(object sender, RoutedEventArgs e)
         {
-            ShowCheckPasswordPopup(() =>
+            if (sender is MenuItem menuItem)
             {
-                    if (sender is MenuItem menuItem)
+                string header = menuItem.Header.ToString(); // Récupère le texte du MenuItem
+                if (int.TryParse(header.Replace("Level ", ""), out int level))
                 {
-                    string header = menuItem.Header.ToString(); // Récupère le texte du MenuItem
-                    if (int.TryParse(header.Replace("Level ", ""), out int level))
-                    {
-                        Level = level;
-                        NewGame = false;
-                        (cardCategories, GameAllCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level);
-                    }
+                    Level = level;
+                    NewGame = false;
+                    (cardCategories, GameAllCards, discardedCards) = cardController.LoadAvailableCards(
+                        SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level, discardedCards, CardCat, Discard);
                 }
-            });
+            }
         }
 
         private void ValidatePassword(object sender, RoutedEventArgs e)
@@ -826,6 +980,62 @@ namespace D_D_Parker
             CheckPasswordPopup.Visibility = Visibility.Collapsed;
             CheckPasswordBox.Password = ""; // Reset le champ
             pendingAction = null;
+        }
+
+        private void ToggleCharacter(object sender, RoutedEventArgs e)
+        {
+            // Vérifier l'état des cases à cocher et ajuster la visibilité
+            if (chkElwick.IsChecked == true)
+            {
+                CardElwick.Visibility = Visibility.Visible;
+                BagpackElwick.Visibility = Visibility.Visible;
+                PaperElwick.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                CardElwick.Visibility = Visibility.Collapsed;
+                BagpackElwick.Visibility = Visibility.Collapsed;
+                PaperElwick.Visibility = Visibility.Collapsed;
+            }
+
+            if (chkMorkhan.IsChecked == true)
+            {
+                CardMorkhan.Visibility = Visibility.Visible;
+                BagpackMorkhan.Visibility = Visibility.Visible;
+                PaperMorkhan.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                CardMorkhan.Visibility = Visibility.Collapsed;
+                BagpackMorkhan.Visibility = Visibility.Collapsed;
+                PaperMorkhan.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        // OTHER -------------------------------------------------------------------------------------------------------
+        // Close pop up card
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            ImagePopup.Visibility = Visibility.Collapsed;
+        }
+
+        private void Button_LeftClick(object sender, RoutedEventArgs e)
+        {
+            Button btn = sender as Button;
+            if (btn?.Name == "ButtonMD" && btn?.ContextMenu != null)
+            {
+                ShowCheckPasswordPopup(() =>
+                {
+                    // Une fois que la vérification est terminée, ouvrir le ContextMenu
+                    btn.ContextMenu.PlacementTarget = btn;
+                    btn.ContextMenu.IsOpen = true;
+                });
+            }
+            else
+            {
+                btn.ContextMenu.PlacementTarget = btn;
+                btn.ContextMenu.IsOpen = true;
+            }
         }
     }
 }

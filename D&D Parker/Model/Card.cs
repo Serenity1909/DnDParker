@@ -4,7 +4,7 @@ using System.Windows.Media.Imaging;
 
 namespace D_D_Parker.Model
 {
-    internal class Card
+    public class Card
     {
         public string Name { get; set; }
         public string ImagePath { get; private set; }

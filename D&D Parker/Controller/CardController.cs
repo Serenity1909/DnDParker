@@ -18,12 +18,15 @@ namespace D_D_Parker.Controller
         private Dictionary<string, Dictionary<string, List<Card>>> GameAllCards = new();
 
         // Load the available cards into the list
-        public (Dictionary<string, Dictionary<string, List<Card>>>, Dictionary<string, Dictionary<string, List<Card>>>) LoadAvailableCards(
+        public (Dictionary<string, Dictionary<string, List<Card>>>, Dictionary<string, Dictionary<string, List<Card>>>, List<Card>) LoadAvailableCards(
             string selectedGameMode,
             bool isHiverEternelSelected,
             bool isForetInterditeSelected,
             bool newGame,
-            int levelLoaded)
+            int levelLoaded,
+            List<Card> discardedCards,
+            Dictionary<string, Dictionary<string, List<Card>>> cardCat,
+            List<Card> discard)
         {
             string[] mainCategories = { "Base", "Eternal_winter", "Forbidden_forest" };
             string[] levelCards = { "1", "2", "3", "Special" };
@@ -75,6 +78,7 @@ namespace D_D_Parker.Controller
                         .Where(c => int.TryParse(c.Level, out int cardLevel) && cardLevel <= levelLoaded)
                         .ToList();
                     }
+                    selectedCardsList = selectedCardsList.Where(c => !discardedCards.Any(dc => dc.Name == c.Name)).ToList();
 
                     subCategoryDict[subCategory] = selectedCardsList;
                 }
@@ -82,7 +86,52 @@ namespace D_D_Parker.Controller
                 cardCategories[mainCategory] = subCategoryDict;
                 GameAllCards[mainCategory] = gameAllSubCategoryDict;
             }
-            return (cardCategories, GameAllCards);
+
+            if (!newGame && cardCat != null)
+            {
+                // 🔹 Réinitialiser cardCategories pour éviter toute donnée précédente
+                cardCategories.Clear();
+
+                // Ajouter les cartes de cardCat dans cardCategories
+                foreach (var mainCategory in cardCat)
+                {
+                    if (!cardCategories.ContainsKey(mainCategory.Key))
+                    {
+                        cardCategories[mainCategory.Key] = new Dictionary<string, List<Card>>();
+                    }
+
+                    foreach (var subCategory in mainCategory.Value)
+                    {
+                        if (!cardCategories[mainCategory.Key].ContainsKey(subCategory.Key))
+                        {
+                            cardCategories[mainCategory.Key][subCategory.Key] = new List<Card>();
+                        }
+
+                        foreach (var card in subCategory.Value)
+                        {
+                            if (!cardCategories[mainCategory.Key][subCategory.Key].Any(c => c.Name == card.Name))
+                            {
+                                cardCategories[mainCategory.Key][subCategory.Key].Add(card);
+                            }
+                        }
+                    }
+                }
+
+                // Ajouter les cartes de discard dans discardedCards
+                if (discard != null)
+                {
+                    discardedCards.Clear();
+
+                    foreach (var card in discard)
+                    {
+                        if (!discardedCards.Any(c => c.Name == card.Name))
+                        {
+                            discardedCards.Add(card);
+                        }
+                    }
+                }
+            }
+            return (cardCategories, GameAllCards, discardedCards);
         }
 
         // Generic right-click handler

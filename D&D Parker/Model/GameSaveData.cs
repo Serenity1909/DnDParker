@@ -10,10 +10,15 @@ namespace D_D_Parker.Model
     {
         public bool IsMorkhanSelected { get; set; }
         public bool IsElwickSelected { get; set; }
+        public bool IsHiverEternelSelected { get; set; }
+        public bool IsForetInterditeSelected { get; set; }
+        public string SelectedMode { get; set; }
+        public int Level { get; set; }
 
         // Ajout des cartes disponibles et des discardCards
         public Dictionary<string, Dictionary<string, List<Card>>> CardCategories { get; set; } = new();
         public List<Card> DiscardedCards { get; set; } = new();
+        // Ajout des cartes des personnages
         public Dictionary<string, string> CharacterCards { get; set; } = new();
 
         public List<String> SpellTokens { get; set; }

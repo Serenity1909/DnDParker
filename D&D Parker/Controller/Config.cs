@@ -8,7 +8,19 @@ namespace D_D_Parker.Controller
 {
     internal class Config
     {
-        public void SaveGame(bool isMorkhanSelected, bool isElwickSelected, Dictionary<string, Dictionary<string, List<Card>>> cardCategories, List<Card> discardedCards, List<String> spellTokens, List<String> lifeTokens, List<String> trapTokens, Dictionary<string, string> characterCards)
+        public void SaveGame(
+            bool isMorkhanSelected,
+            bool isElwickSelected,
+            Dictionary<string, Dictionary<string, List<Card>>> cardCategories,
+            List<Card> discardedCards,
+            List<String> spellTokens,
+            List<String> lifeTokens,
+            List<String> trapTokens,
+            Dictionary<string, string> characterCards,
+            int level,
+            bool isHiverEternelSelected,
+            bool isForetInterditeSelected,
+            string selectedMode)
         {
             // Définir le dossier de sauvegarde
             string saveDirectory = "Save";
@@ -52,6 +64,13 @@ namespace D_D_Parker.Controller
                 IsMorkhanSelected = isMorkhanSelected,
                 IsElwickSelected = isElwickSelected,
 
+                IsHiverEternelSelected = isHiverEternelSelected,
+                IsForetInterditeSelected = isForetInterditeSelected,
+
+                SelectedMode = selectedMode,
+
+                Level = level,
+
                 CardCategories = cardCategories,
                 DiscardedCards = discardedCards,
                 CharacterCards = characterCards,
@@ -78,25 +97,79 @@ namespace D_D_Parker.Controller
             }
         }
 
-        public void LoadGame(bool isMorkhanSelected, bool isElwickSelected)
+        public static bool LoadGame(string saveName,
+            out bool isMorkhanSelected,
+            out bool isElwickSelected,
+            out Dictionary<string, Dictionary<string, List<Card>>> cardCategories,
+            out List<Card> discardedCards,
+            out List<string> spellTokens,
+            out List<string> lifeTokens,
+            out List<string> trapTokens,
+            out Dictionary<string, string> characterCards,
+            out int level,
+            out bool isHiverEternelSelected,
+            out bool isForetInterditeSelected,
+            out string selectedMode)
         {
-            string saveFilePath = "savegame.json";
-            if (File.Exists(saveFilePath))
-            {
-                try
-                {
-                    string json = File.ReadAllText(saveFilePath);
-                    var saveData = JsonSerializer.Deserialize<GameSaveData>(json);
+            // Initialiser les valeurs par défaut
+            isMorkhanSelected = false;
+            isElwickSelected = false;
+            cardCategories = new Dictionary<string, Dictionary<string, List<Card>>>();
+            discardedCards = new List<Card>();
+            spellTokens = new List<string>();
+            lifeTokens = new List<string>();
+            trapTokens = new List<string>();
+            characterCards = new Dictionary<string, string>();
+            level = 1;
+            selectedMode = "";
+            isHiverEternelSelected = false;
+            isForetInterditeSelected = false;
 
-                    // Recover data
-                    isMorkhanSelected = saveData?.IsMorkhanSelected ?? false;
-                    isElwickSelected = saveData?.IsElwickSelected ?? false;
-                }
-                catch (Exception ex)
+            string saveDirectory = "Save";
+            string saveFilePath = Path.Combine(saveDirectory, $"save_{saveName}.json");
+
+            if (!File.Exists(saveFilePath))
+            {
+                MessageBox.Show("Aucune sauvegarde trouvée avec ce nom.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
+
+            try
+            {
+                // Lecture et désérialisation du fichier JSON
+                string json = File.ReadAllText(saveFilePath);
+                GameSaveData saveData = JsonSerializer.Deserialize<GameSaveData>(json);
+
+                if (saveData == null)
                 {
-                    MessageBox.Show($"Erreur lors du chargement de la sauvegarde : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Erreur lors du chargement de la sauvegarde.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return false;
                 }
+
+                // Affectation des valeurs aux variables de sortie
+                isMorkhanSelected = saveData.IsMorkhanSelected;
+                isElwickSelected = saveData.IsElwickSelected;
+                isHiverEternelSelected = saveData.IsHiverEternelSelected;
+                isForetInterditeSelected = saveData.IsForetInterditeSelected;
+                level = saveData.Level;
+                cardCategories = saveData.CardCategories;
+                discardedCards = saveData.DiscardedCards;
+                spellTokens = saveData.SpellTokens;
+                lifeTokens = saveData.LifeTokens;
+                trapTokens = saveData.TrapTokens;
+                characterCards = saveData.CharacterCards;
+                selectedMode = saveData.SelectedMode;
+
+                MessageBox.Show($"Partie chargée avec succès depuis : {saveFilePath}", "Chargement réussi", MessageBoxButton.OK, MessageBoxImage.Information);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur lors du chargement : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
             }
         }
+
+
     }
 }
