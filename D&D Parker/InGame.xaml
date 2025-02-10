@@ -643,22 +643,22 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Card Morkahn weapon -->
-                <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon1" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage1Morkahn" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\hache_du_maitre.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Morkahn weapon -->
-                <Grid Tag="Weapon" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
-      AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
+                <Grid Tag="Weapon2" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                    AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage2Morkahn" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Morkahn artefact -->
                 <Grid Tag="Artefact" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
-      AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
+                    AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage3Morkahn" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
@@ -777,14 +777,14 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Card Regdar weapon -->
-                <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon1" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage1Regdar" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\epee_large.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Regdar weapon -->
-                <Grid Tag="Weapon" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon2" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage2Regdar" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -918,14 +918,14 @@
                 </Grid>
 
                 <!-- Card Lidda artefact -->
-                <Grid Tag="Artefact" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact1" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage2Lidda" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Lidda artefact -->
-                <Grid Tag="Artefact" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact2" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage3Lidda" Stretch="Uniform" Source="Resources\Cards\Base\Artefact\1\amulette_de_yondalla.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -1048,14 +1048,14 @@
                 </Grid>
 
                 <!-- Card Elwick artefact -->
-                <Grid Tag="Artefact" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact1" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage2Elwick" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Elwick artefact -->
-                <Grid Tag="Artefact" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact2" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
                     AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Source="Resources\Cards\Forbidden_forest\Artefact\1\ring_of_ehlonna.png" Tag="Artefact" x:Name="BorderImag32Elwick" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -1124,7 +1124,7 @@
                         <Image x:Name="ElwickImage" Source="/Resources/Perso/Elwick.jpg" Margin="0,0,0,1"/>
                         <Canvas x:Name="CanvasElwick">
                             <!-- Spell Point Elwick -->
-                            <Grid Tag="SpelElwick_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="15" Background="#02000000">
+                            <Grid Tag="SpellElwick_1" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="15" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                             <Grid Tag="SpellElwick_2" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="61" Canvas.Top="83" Background="#02000000">
@@ -1176,7 +1176,7 @@
                             <Grid Tag="LifeElwick_7" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="420" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
-                            <Grid Tag="LifeMElwick_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="488" Background="#02000000">
+                            <Grid Tag="LifeElwick_8" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="488" Background="#02000000">
                                 <Image PreviewMouseLeftButtonDown="Image_PreviewMouseLeftButtonDown"/>
                             </Grid>
                             <Grid Tag="LifeElwick_9" AllowDrop="True" Drop="Grid_Drop_Token" DragOver="Grid_DragOver_Token" Width="70" Height="70" Canvas.Left="902" Canvas.Top="558" Background="#02000000">

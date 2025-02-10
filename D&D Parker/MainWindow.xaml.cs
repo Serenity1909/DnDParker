@@ -222,7 +222,7 @@ namespace D_D_Parker
             // Lancer la nouvelle partie
             mediaPlayer.Stop();
             BackgroundVideo.Stop();
-            var newGameWindow = new InGame(newGame, selectedGameMode, isHiverEternelSelected, isForetInterditeSelected, isMorkhanSelected, isElwickSelected, 1, cardCategories, discardedCards);
+            var newGameWindow = new InGame(newGame, selectedGameMode, isHiverEternelSelected, isForetInterditeSelected, isMorkhanSelected, isElwickSelected, 1, cardCategories, discardedCards, null, null, null, null);
             newGameWindow.Show();
             this.Close();
         }
@@ -289,25 +289,18 @@ namespace D_D_Parker
             if (SaveListBox.SelectedItem is GameSaveData saveData)
             {
                 bool success = Config.LoadGame(saveData.SaveName,
-                    //ok
-                 out bool isMorkhan,
-                 //ok
-                 out bool isElwick,
-
-                 out var cardCats,
-                 out var discards,
-                 out var spells,
-                 out var lives,
-                 out var traps,
-                 out var charCards,
-                 //ok
-                 out int lvl,
-                 //ok
-                 out bool hiver,
-                 //ok
-                 out bool foret,
-                 //ok
-                 out string selectedMode);
+                 out bool isMorkhan, //ok
+                 out bool isElwick, //ok
+                 out var cardCats, //ok
+                 out var discards, //ok
+                 out var spells, //ok
+                 out var lives, //ok
+                 out var traps, //ok
+                 out var charCards, //ok
+                 out int lvl, //ok
+                 out bool hiver, //ok
+                 out bool foret, //ok
+                 out string selectedMode); //ok
 
                 if (success)
                 {
@@ -316,7 +309,7 @@ namespace D_D_Parker
                     // Lancer la nouvelle partie
                     mediaPlayer.Stop();
                     BackgroundVideo.Stop();
-                    var newGameWindow = new InGame(newGame, selectedMode, hiver, foret, isMorkhan, isElwick, lvl, cardCats, discards);
+                    var newGameWindow = new InGame(newGame, selectedMode, hiver, foret, isMorkhan, isElwick, lvl, cardCats, discards, lives, spells, charCards, traps);
                     newGameWindow.Show();
                     this.Close();
                 }

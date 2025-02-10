@@ -160,7 +160,6 @@ namespace D_D_Parker.Controller
                 characterCards = saveData.CharacterCards;
                 selectedMode = saveData.SelectedMode;
 
-                MessageBox.Show($"Partie chargée avec succès depuis : {saveFilePath}", "Chargement réussi", MessageBoxButton.OK, MessageBoxImage.Information);
                 return true;
             }
             catch (Exception ex)
@@ -169,7 +168,5 @@ namespace D_D_Parker.Controller
                 return false;
             }
         }
-
-
     }
 }

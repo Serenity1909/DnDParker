@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 
 using D_D_Parker.Model;
 using D_D_Parker.Controller;
+using System.Diagnostics;
 
 namespace D_D_Parker
 {
@@ -24,6 +25,10 @@ namespace D_D_Parker
         public int Level { get; private set; }
         public Dictionary<string, Dictionary<string, List<Card>>> CardCat { get; private set; }
         public List<Card> Discard { get; private set; }
+        public Dictionary<string, string> CharacterCards { get; private set; }
+        public List<String> LifeTokens { get; private set; }
+        public List<String> SpellTokens { get; private set; }
+        public List<String> TrapTokens { get; private set; }
 
         private CardController cardController = new CardController();
 
@@ -36,8 +41,6 @@ namespace D_D_Parker
         private DateTime lastClickTime = DateTime.MinValue;
         private const int DoubleClickThreshold = 500;
 
-        private List<String> spellTokens;
-        private List<String> lifeTokens;
         private List<String> trapTokens;
 
         private Point _mousePosition;
@@ -57,26 +60,35 @@ namespace D_D_Parker
             bool isElwickSelected,
             int level,
             Dictionary<string, Dictionary<string, List<Card>>> cardCat,
-            List<Card> discard)
+            List<Card> discard,
+            List<String> lifeTokensLoad,
+            List<string> spellTokensLoad,
+            Dictionary<string, string> characterCards,
+            List<String> trapTokensLoad)
         {
             InitializeComponent();
 
-            var loadGame = new Config();
-
             NewGame = newGame;
-
             SelectedGameMode = selectedGameMode;
-
             IsHiverEternelSelected = isHiverEternelSelected;
             IsForetInterditeSelected = isForetInterditeSelected;
-
             IsMorkhanSelectedInGame = isMorkhanSelected;
             IsElwickSelectedInGame = isElwickSelected;
-
             CardCat = cardCat;
             Discard = discard;
-
+            CharacterCards = characterCards;
             Level = level;
+            LifeTokens = lifeTokensLoad;
+            SpellTokens = spellTokensLoad;
+            TrapTokens = trapTokensLoad;
+
+            if (!newGame)
+            {
+                LoadTokens(LifeTokens, "Life");
+                LoadTokens(SpellTokens, "Spell");
+                LoadTokens(TrapTokens, "Trap");
+                LoadCharacterCards();
+            }
 
             (cardCategories, GameAllCards, discardedCards) = cardController.LoadAvailableCards(SelectedGameMode, IsHiverEternelSelected, IsForetInterditeSelected, NewGame, Level, discardedCards, CardCat, Discard); // Charger les cartes disponibles
 
@@ -110,40 +122,54 @@ namespace D_D_Parker
         // For each Border, use the generic method
         private void Border_RightClick_Weapon(object sender, MouseButtonEventArgs e)
         {
-            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
+            ShowCheckPasswordPopup(() =>
+            {
+                var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
-            var levelCards = new List<string> { "1", "2", "3", "Special"};
+                var levelCards = new List<string> { "1", "2", "3", "Special"};
 
-            cardController.Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Weapon"}, new  List<string> {"1","2", "3", "Special"}, cardCategories, GameAllCards);
+                cardController.Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Weapon"}, new  List<string> {"1","2", "3", "Special"},
+                    cardCategories, GameAllCards);
+            });
         }
 
         private void Border_RightClick_Spell(object sender, MouseButtonEventArgs e)
         {
-            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
+            ShowCheckPasswordPopup(() =>
+            {
+                var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
-            var levelCards = new List<string> { "1", "2", "3", "Special"};
+                var levelCards = new List<string> { "1", "2", "3", "Special"};
 
-            cardController.Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Spell" }, new List<string> { "1", "2", "3", "Special"}, cardCategories, GameAllCards);
+                cardController.Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Spell" }, new List<string> { "1", "2", "3", "Special"},
+                    cardCategories, GameAllCards);
+            });
         }
 
         private void Border_RightClick_Artefact(object sender, MouseButtonEventArgs e)
         {
-            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
+            ShowCheckPasswordPopup(() =>
+            {
+                var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
-            var levelCards = new List<string> { "1", "2", "3", "Special"};
+                var levelCards = new List<string> { "1", "2", "3", "Special"};
 
-            cardController.Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Artefact"}, new List<string> { "1", "2", "3", "Special"}, cardCategories, GameAllCards);
+                cardController.Border_RightClick(sender, e, cardTypesMenu, new List<string> { "Artefact"}, new List<string> { "1", "2", "3", "Special"},
+                    cardCategories, GameAllCards);
+            });
         }
 
         private void Border_RightClick_Bagpack(object sender, MouseButtonEventArgs e)
         {
-            var cardTypes = new List<string> { "Weapon", "Spell", "Artefact", "Potion"};
-            var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
+            ShowCheckPasswordPopup(() =>
+            {
+                var cardTypes = new List<string> { "Weapon", "Spell", "Artefact", "Potion"};
+                var cardTypesMenu = new List<string> { "Base", "Forbidden_forest", "Eternal_winter"};
 
-            var levelCards = new List<string> { "1", "2", "3", "Special"};
+                var levelCards = new List<string> { "1", "2", "3", "Special"};
 
-            // Passer la liste complète à la méthode Border_RightClick
-            cardController.Border_RightClick(sender, e, cardTypesMenu, cardTypes, new List<string> { "1", "2", "3", "Special" }, cardCategories, GameAllCards);
+                cardController.Border_RightClick(sender, e, cardTypesMenu, cardTypes, new List<string> { "1", "2", "3", "Special" }, cardCategories, GameAllCards);
+            });
         }
 
         // Add new card (chest button)
@@ -524,7 +550,15 @@ namespace D_D_Parker
                         DataObject data = new DataObject();
                         data.SetData(typeof(BitmapImage), bitmapImage);
                         data.SetData(typeof(Image), imageControl); // Stocker l'Image
-                        data.SetData(typeof(string), imageControl.Tag); // Stocker la catégorie
+                        if (imageControl.Tag != null)
+                        {
+                            data.SetData(typeof(string), imageControl.Tag);
+                        }
+                        else
+                        {
+                            // Gérer l'erreur si Tag est null
+                            Console.WriteLine("Tag is null for image: " + imageControl.Name);
+                        }
 
                         DragDrop.DoDragDrop(imageControl, data, DragDropEffects.Move);
                     }
@@ -539,6 +573,9 @@ namespace D_D_Parker
 
             string targetCategory = targetGrid.Tag as string;
             string draggedCategory = e.Data.GetData(typeof(string)) as string;
+            // Vérification pour éviter les null
+            targetCategory = targetCategory != null ? new string(targetCategory.Where(char.IsLetter).ToArray()) : "";
+            draggedCategory = draggedCategory != null ? new string(draggedCategory.Where(char.IsLetter).ToArray()) : "";
 
             // Autoriser le drop uniquement si la catégorie correspond ou si c'est un bagpack
             if (targetCategory == "Bagpack" || targetCategory == draggedCategory)
@@ -564,6 +601,10 @@ namespace D_D_Parker
             }
 
             string targetCategory = targetGrid.Tag as string;
+
+            // Vérification pour éviter les null
+            targetCategory = targetCategory != null ? new string(targetCategory.Where(char.IsLetter).ToArray()) : "";
+            draggedCategory = draggedCategory != null ? new string(draggedCategory.Where(char.IsLetter).ToArray()) : "";
 
             // Vérifier si la catégorie correspond (ou si c'est un Bagpack)
             if (targetCategory != "Bagpack" && targetCategory != draggedCategory)
@@ -625,6 +666,10 @@ namespace D_D_Parker
                     return;
 
                 string sourceCategory = sourceGrid.Tag as string;
+
+                // Vérification pour éviter les null
+                sourceCategory = sourceCategory != null ? new string(sourceCategory.Where(char.IsLetter).ToArray()) : "";
+                tempCategory = tempCategory != null ? new string(tempCategory.Where(char.IsLetter).ToArray()) : "";
 
                 // Vérifier si l'ancienne carte peut retourner dans son emplacement d'origine
                 if (sourceCategory != "Bagpack" && sourceCategory != tempCategory)
@@ -814,12 +859,12 @@ namespace D_D_Parker
             var trapTokensLidda = TokenController.GetTokensFromGrids(CanvasLidda, "TrapLidda_");
 
             // Combiner les jetons de Mialye et Jozan pour les sorts et les vies
-            spellTokens = spellTokensMialye
+            SpellTokens = spellTokensMialye
                 .Concat(spellTokensJozan)
                 .Concat(spellTokensElwick)
                 .ToList();
 
-            lifeTokens = lifeTokensMialye
+            LifeTokens = lifeTokensMialye
                 .Concat(lifeTokensJozan)
                 .Concat(lifeTokensMorkhan)
                 .Concat(lifeTokensRegdar)
@@ -830,7 +875,8 @@ namespace D_D_Parker
 
             var characterCards = new Dictionary<string, string>();
 
-            var characters = new List<(string Name, Grid CardGrid, Grid BagpackGrid)>
+            // Récupérer les images des cartes des personnages
+            var characters = new List<(string, Grid, Grid)>
             {
                 ("Mialye", CardMialye, BagpackMialye),
                 ("Jozan", CardJozan, BagpackJozan),
@@ -842,10 +888,21 @@ namespace D_D_Parker
 
             foreach (var (name, cardGrid, bagpackGrid) in characters)
             {
-                var characterData = CardController.GetCharacterCards(name, cardGrid, bagpackGrid);
-                foreach (var entry in characterData)
+                foreach (var grid in new List<Grid> { cardGrid, bagpackGrid })
                 {
-                    characterCards[entry.Key] = entry.Value;
+                    foreach (var child in grid.Children)
+                    {
+                        if (child is Grid subGrid)
+                        {
+                            foreach (var subChild in subGrid.Children)
+                            {
+                                if (subChild is Image img && !string.IsNullOrEmpty(img.Source?.ToString()))
+                                {
+                                    characterCards[img.Name] = img.Source.ToString();
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -854,7 +911,7 @@ namespace D_D_Parker
                IsMorkhanSelectedInGame,
                IsElwickSelectedInGame,
                cardCategories, discardedCards,
-               spellTokens, lifeTokens,
+               SpellTokens, LifeTokens,
                trapTokens,
                characterCards,
                Level,
@@ -1009,6 +1066,116 @@ namespace D_D_Parker
                 CardMorkhan.Visibility = Visibility.Collapsed;
                 BagpackMorkhan.Visibility = Visibility.Collapsed;
                 PaperMorkhan.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        // LOAD GAME ----------------------------------------------------------------------------------------------------
+        public void LoadTokens(List<string> tokens, string tokenType)
+        {
+            // Liste des Canvas contenant les jetons
+            var canvases = new List<Canvas> { CanvasMialye, CanvasJozan, CanvasMorkhan, CanvasRegdar, CanvasLidda, CanvasElwick };
+
+            // Supprimer toutes les images des Grid correspondant au type de jeton (Life ou Spell)
+            foreach (var canvas in canvases)
+            {
+                foreach (var child in canvas.Children)
+                {
+                    if (child is Grid grid && grid.Tag is string tag && tag.StartsWith(tokenType))
+                    {
+                        // Trouver toutes les images dans le Grid et réinitialiser leur source
+                        foreach (var image in grid.Children.OfType<Image>())
+                        {
+                            image.Source = null; // Supprime la source de l'image sans supprimer l'image elle-même
+                        }
+                    }
+                }
+            }
+
+            // Ajouter les jetons selon la sauvegarde
+            foreach (string tokenTag in tokens)
+            {
+                // Chercher dans tous les Canvas le Grid correspondant
+                Grid grid = null;
+                foreach (var canvas in canvases)
+                {
+                    grid = canvas.Children.OfType<Grid>().FirstOrDefault(g => g.Tag as string == tokenTag);
+                    if (grid != null) break; // Dès qu'on trouve, on arrête la recherche
+                }
+
+                if (grid != null)
+                {
+                    // Vérifier si le jeton appartient à Morkhan ou Elwick pour ajuster la taille
+                    bool isBigToken = tokenTag.Contains("Morkahn") || tokenTag.Contains("Elwick");
+                    string imageSource = tokenType == "Trap"
+                        ? "Resources/Img/piege_off.png"
+                        : "Resources/Img/token_Sans_fond.png";
+
+                    Image tokenImage = new Image
+                    {
+                        Source = new BitmapImage(new Uri(imageSource, UriKind.Relative)),
+                        Width = isBigToken ? 70 : 9,
+                        Height = isBigToken ? 70 : 9
+                    };
+
+                    // Ajouter l'événement pour le drag & drop
+                    tokenImage.PreviewMouseLeftButtonDown += Image_PreviewMouseLeftButtonDown;
+
+                    grid.Children.Add(tokenImage); // Ajouter l'image du jeton
+                }
+            }
+        }
+        public void LoadCharacterCards()
+        {
+            if (CharacterCards == null || CharacterCards.Count == 0)
+                return;
+
+            var characters = new List<(string, Grid, Grid)>
+            {
+                ("Mialye", CardMialye, BagpackMialye),
+                ("Jozan", CardJozan, BagpackJozan),
+                ("Regdar", CardRegdar, BagpackRegdar),
+                ("Lidda", CardLidda, BagpackLidda),
+                ("Elwick", CardElwick, BagpackElwick),
+                ("Morkhan", CardMorkhan, BagpackMorkhan)
+            };
+
+            foreach (var (name, cardGrid, bagpackGrid) in characters)
+            {
+                foreach (var grid in new List<Grid> { cardGrid, bagpackGrid })
+                {
+                    foreach (var child in grid.Children)
+                    {
+                        if (child is Grid subGrid)
+                        {
+                            foreach (var subChild in subGrid.Children)
+                            {
+                                if (subChild is Image img && CharacterCards.ContainsKey(img.Name))
+                                {
+                                    img.Source = new BitmapImage(new Uri(CharacterCards[img.Name], UriKind.RelativeOrAbsolute));
+                                    if (bagpackGrid.Children.Contains(subGrid))
+                                    {
+                                        var imagePath = CharacterCards[img.Name]; // Le chemin complet de l'image
+
+                                        // Assurez-vous que le chemin contient "Resources\Cards"
+                                        if (imagePath.Contains("Resources/Cards"))
+                                        {
+                                            // Extraire la portion du chemin après "Resources\Cards"
+                                            var basePath = "Resources/Cards/";
+                                            var relativePath = imagePath.Substring(imagePath.IndexOf(basePath) + basePath.Length);
+
+                                            // Séparer le chemin par les antislashs et récupérer le deuxième dernier élément
+                                            var pathParts = relativePath.Split('/');
+                                            var category = pathParts.Length >= 2 ? pathParts[pathParts.Length - 3] : "";
+
+                                            // Définir le Tag avec le mot extrait (la catégorie)
+                                            img.Tag = category;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
 
