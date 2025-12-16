@@ -1,9 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.10.35027.167
+# Visual Studio Version 18
+VisualStudioVersion = 18.1.11304.174
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "D&D Parker", "D&D Parker\D&D Parker.csproj", "{CCF7A27E-0D1A-4B9A-A5C7-5DA3959B2803}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnDParker.Server", "DnDParker.Server\DnDParker.Server.csproj", "{6F15BE55-BD40-4C13-B99A-98F209EC6C1D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnDParker.Core", "DnDParker.Core\DnDParker.Core.csproj", "{7C232FBC-334A-5CCC-DCBF-9EEC0E723546}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DnDParker.Shared", "DnDParker.Shared\DnDParker.Shared.csproj", "{A87EC32D-A8C2-92A5-2703-7F8562D6FB33}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,10 +15,18 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{CCF7A27E-0D1A-4B9A-A5C7-5DA3959B2803}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{CCF7A27E-0D1A-4B9A-A5C7-5DA3959B2803}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{CCF7A27E-0D1A-4B9A-A5C7-5DA3959B2803}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{CCF7A27E-0D1A-4B9A-A5C7-5DA3959B2803}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F15BE55-BD40-4C13-B99A-98F209EC6C1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F15BE55-BD40-4C13-B99A-98F209EC6C1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F15BE55-BD40-4C13-B99A-98F209EC6C1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F15BE55-BD40-4C13-B99A-98F209EC6C1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C232FBC-334A-5CCC-DCBF-9EEC0E723546}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C232FBC-334A-5CCC-DCBF-9EEC0E723546}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C232FBC-334A-5CCC-DCBF-9EEC0E723546}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C232FBC-334A-5CCC-DCBF-9EEC0E723546}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A87EC32D-A8C2-92A5-2703-7F8562D6FB33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A87EC32D-A8C2-92A5-2703-7F8562D6FB33}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A87EC32D-A8C2-92A5-2703-7F8562D6FB33}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A87EC32D-A8C2-92A5-2703-7F8562D6FB33}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
