@@ -363,5 +363,5 @@ MigrationBackup/
 FodyWeavers.xsd
 
 # Ajout du dossier Resources à ignorer
-D&D Parker/Resources/
-D&D Parker/D&D Parker/Resources/
+DnDParker.Core/Resources/
+DnDParker/DnDParker.Core/Resources/
