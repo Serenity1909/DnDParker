@@ -139,22 +139,40 @@ namespace DnDParker.Server.Controllers
         }
 
         [HttpPost("{gameId}/start")]
-        public async Task<IActionResult> StartGame(Guid gameId)
+        public async Task<IActionResult> StartGame(Guid gameId,[FromBody] GameConfig config)
         {
             var game = await _context.Games
+                .Include(g => g.Config)
                 .FirstOrDefaultAsync(g => g.GameId == gameId);
 
             if (game == null)
                 return NotFound("Partie introuvable.");
 
             if (game.Status != "Waiting")
-                return BadRequest("La partie a déjà commencé ou est terminée.");
+                return BadRequest("La partie a déjà commencé.");
+
+            // 🔗 Lier la config à la partie
+            config.GameId = gameId;
+
+            _context.GameConfigs.Add(config);
 
             game.Status = "InProgress";
 
             await _context.SaveChangesAsync();
 
-            return Ok();
+            return Ok(config);
+        }
+
+        [HttpGet("{gameId}/config")]
+        public async Task<IActionResult> GetGameConfig(Guid gameId)
+        {
+            var config = await _context.GameConfigs
+                .FirstOrDefaultAsync(c => c.GameId == gameId);
+
+            if (config == null)
+                return NotFound();
+
+            return Ok(config);
         }
     }
 

@@ -12,5 +12,6 @@ public class AppDbContext : DbContext
 
     public DbSet<Game> Games => Set<Game>();
     public DbSet<GamePlayer> GamePlayers { get; set; }
+    public DbSet<GameConfig> GameConfigs { get; set; }
     public DbSet<Item> Items => Set<Item>();
 }

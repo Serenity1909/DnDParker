@@ -316,11 +316,21 @@ namespace DnDParker.Core
 
             WaitingPlayersPopup.Visibility = Visibility.Collapsed;
 
+            var config = new GameConfig
+            {
+                GameMode = (GameModeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString(),
+                HiverEternel = HiverEternelCheckBox.IsChecked == true,
+                ForetInterdite = ForetInterditeCheckBox.IsChecked == true,
+                Morkhan = MorkhanCheckBox.IsChecked == true,
+                Elwick = ElwickCheckBox.IsChecked == true,
+                Level = 1
+            };
+
             try
             {
-                var response = await _httpClient.PostAsync(
+                var response = await _httpClient.PostAsJsonAsync(
                     $"api/games/{_gameId}/start",
-                    null
+                    config
                 );
 
                 if (!response.IsSuccessStatusCode)
@@ -335,26 +345,11 @@ namespace DnDParker.Core
                 return;
             }
 
-            bool newGame = true;
+            LaunchInGameFromConfig(isHost: true, config);
 
             mediaPlayer.Stop();
             BackgroundVideo.Stop();
 
-            var newGameWindow = new InGame(
-                newGame,
-                (GameModeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString(),
-                HiverEternelCheckBox.IsChecked == true,
-                ForetInterditeCheckBox.IsChecked == true,
-                MorkhanCheckBox.IsChecked == true,
-                ElwickCheckBox.IsChecked == true,
-                1,
-                cardCategories,
-                discardedCards,
-                null, null, null, null,
-                _gameId
-            );
-
-            newGameWindow.Show();
             this.Close();
         }
 
@@ -485,11 +480,12 @@ namespace DnDParker.Core
                 if (success)
                 {
                     bool newGame = false;
+                    bool isHost = false;
 
                     // Lancer la nouvelle partie
                     mediaPlayer.Stop();
                     BackgroundVideo.Stop();
-                    var newGameWindow = new InGame(newGame, selectedMode, hiver, foret, isMorkhan, isElwick, lvl, cardCats, discards, lives, spells, charCards, traps, _gameId);
+                    var newGameWindow = new InGame(newGame, selectedMode, hiver, foret, isMorkhan, isElwick, lvl, cardCats, discards, lives, spells, charCards, traps, _gameId, isHost);
                     newGameWindow.Show();
                     this.Close();
                 }
@@ -743,13 +739,16 @@ namespace DnDParker.Core
 
                     if (game?.Status == "InProgress")
                     {
+                        var config = await _httpClient
+                            .GetFromJsonAsync<GameConfig>($"api/games/{gameId}/config");
+
                         Dispatcher.Invoke(() =>
                         {
-                            LaunchInGame(isHost: false);
+                            LaunchInGameFromConfig(isHost: false, config);
                         });
+
                         return;
                     }
-
                     await Task.Delay(2000, token);
                 }
             }
@@ -768,7 +767,7 @@ namespace DnDParker.Core
             }
         }
 
-        private void LaunchInGame(bool isHost)
+        private void LaunchInGameFromConfig(bool isHost, GameConfig config)
         {
             _waitingPlayersCts?.Cancel();
             _waitingGameStatusCts?.Cancel();
@@ -777,17 +776,18 @@ namespace DnDParker.Core
             BackgroundVideo.Stop();
 
             var inGameWindow = new InGame(
-                isHost,
-                (GameModeComboBox.SelectedItem as ComboBoxItem)?.Content.ToString(),
-                HiverEternelCheckBox.IsChecked == true,
-                ForetInterditeCheckBox.IsChecked == true,
-                MorkhanCheckBox.IsChecked == true,
-                ElwickCheckBox.IsChecked == true,
-                1,
+                true,
+                config.GameMode,
+                config.HiverEternel,
+                config.ForetInterdite,
+                config.Morkhan,
+                config.Elwick,
+                config.Level,
                 cardCategories,
                 discardedCards,
                 null, null, null, null,
-                _gameId
+                _gameId,
+                isHost
             );
 
             inGameWindow.Show();

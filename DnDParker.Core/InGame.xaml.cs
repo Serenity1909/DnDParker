@@ -74,7 +74,8 @@ namespace DnDParker.Core
             List<string> spellTokensLoad,
             Dictionary<string, string> characterCards,
             List<String> trapTokensLoad,
-            Guid gameId)
+            Guid gameId,
+            bool isHost)
         {
             InitializeComponent();
 

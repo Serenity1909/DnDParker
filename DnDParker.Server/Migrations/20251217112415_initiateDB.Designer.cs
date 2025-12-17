@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DnDParker.Server.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251215203341_AddGamePlayers1")]
-    partial class AddGamePlayers1
+    [Migration("20251217112415_initiateDB")]
+    partial class initiateDB
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -38,6 +38,10 @@ namespace DnDParker.Server.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("HostName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("MaxPlayers")
                         .HasColumnType("integer");
 
@@ -48,6 +52,44 @@ namespace DnDParker.Server.Migrations
                     b.HasKey("GameId");
 
                     b.ToTable("Games");
+                });
+
+            modelBuilder.Entity("DnDParker.Shared.Models.GameConfig", b =>
+                {
+                    b.Property<int>("GameConfigId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("GameConfigId"));
+
+                    b.Property<bool>("Elwick")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("ForetInterdite")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("GameId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("GameMode")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("HiverEternel")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Morkhan")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("GameConfigId");
+
+                    b.HasIndex("GameId")
+                        .IsUnique();
+
+                    b.ToTable("GameConfig");
                 });
 
             modelBuilder.Entity("DnDParker.Shared.Models.GamePlayer", b =>
@@ -91,6 +133,20 @@ namespace DnDParker.Server.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Items");
+                });
+
+            modelBuilder.Entity("DnDParker.Shared.Models.GameConfig", b =>
+                {
+                    b.HasOne("DnDParker.Shared.Models.Game", null)
+                        .WithOne("Config")
+                        .HasForeignKey("DnDParker.Shared.Models.GameConfig", "GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("DnDParker.Shared.Models.Game", b =>
+                {
+                    b.Navigation("Config");
                 });
 #pragma warning restore 612, 618
         }
