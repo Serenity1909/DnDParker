@@ -79,15 +79,78 @@ namespace DnDParker.Core
         {
             InitializeComponent();
 
+            _httpClient = new HttpClient
+            {
+                BaseAddress = new Uri("http://localhost:5141/")
+            };
+
             DataContext = this;
             _gameId = gameId;
 
-            _signalR = new SignalRService("http://169.168.0.21:5141"); // URL API
-            _signalR.ItemAdded += OnItemAdded;
-            _signalR.ItemUpdated += OnItemUpdated;
-            _signalR.ItemDeleted += OnItemDeleted;
+            Loaded += async (_, __) =>
+            {
+                _signalR = new SignalRService(
+                    $"http://localhost:5141/gamehub?gameId={_gameId}"
+                );
 
-            _signalR.StartAsync();
+                // ✅ HANDLER AVANT StartAsync
+                _signalR.OnTokenMoved((player, tokenType, fromTag, toTag) =>
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        Debug.WriteLine($"[CLIENT] TokenMoved reçu {fromTag} -> {toTag}");
+
+                        var fromGrid = FindGridByTag(fromTag);
+                        var toGrid = FindGridByTag(toTag);
+                        if (fromGrid == null || toGrid == null)
+                            return;
+
+                        var draggedImage = fromGrid.Children.OfType<Image>().FirstOrDefault();
+                        if (draggedImage?.Source == null)
+                            return;
+
+                        var targetImage = toGrid.Children.OfType<Image>().FirstOrDefault();
+                        if (targetImage == null)
+                        {
+                            targetImage = new Image { Stretch = Stretch.UniformToFill };
+                            toGrid.Children.Add(targetImage);
+                        }
+
+                        targetImage.Source = draggedImage.Source;
+                        draggedImage.Source = null;
+
+                        List<string> tokenList = tokenType switch
+                        {
+                            "Life" => LifeTokens,
+                            "Spell" => SpellTokens,
+                            "Trap" => TrapTokens,
+                            _ => null
+                        };
+
+                        if (tokenList != null)
+                        {
+                            tokenList.Remove(fromTag);
+                            tokenList.Add(toTag);
+                        }
+                    });
+                });
+
+                // ✅ ENSUITE SEULEMENT
+                await _signalR.StartAsync();
+
+                if (!isHost)
+                {
+                    passwordMd = await _signalR.GetMdPasswordAsync(_gameId);
+                }
+            };
+
+
+            PasswordPopup.Visibility = isHost
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            CheckPasswordPopup.Visibility = Visibility.Collapsed;
+      
             // Charger les items initiaux
             LoadItemsAsync();
 
@@ -141,12 +204,48 @@ namespace DnDParker.Core
             Level = level;
         }
 
+        private Grid? FindGridByTag(string tag)
+        {
+            return FindVisualChild<Grid>(this, g => g.Tag?.ToString() == tag);
+        }
+
+        private T? FindVisualChild<T>(DependencyObject parent, Func<T, bool> predicate)
+        where T : DependencyObject
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+
+                if (child is T typedChild && predicate(typedChild))
+                    return typedChild;
+
+                var result = FindVisualChild(child, predicate);
+                if (result != null)
+                    return result;
+            }
+            return null;
+        }
+
+        private async Task InitSignalRAsync(bool isHost)
+        {
+            _signalR = new SignalRService(
+                 $"http://localhost:5141/gamehub?gameId={_gameId}"
+             );
+
+            await _signalR.StartAsync();
+
+            if (!isHost)
+            {
+                passwordMd = await _signalR.GetMdPasswordAsync(_gameId);
+            }
+        }
+
 
         private async void LoadItemsAsync()
         {
             try
             {
-                var items = await _httpClient.GetFromJsonAsync<List<Item>>("http://169.168.0.21:5141/api/items");
+                var items = await _httpClient.GetFromJsonAsync<List<Item>>("api/items");
                 if (items != null)
                 {
                     foreach (var item in items)
@@ -157,34 +256,6 @@ namespace DnDParker.Core
             {
                 MessageBox.Show($"Erreur lors du chargement des items : {ex.Message}");
             }
-        }
-
-        private void OnItemAdded(Item item)
-        {
-            Application.Current.Dispatcher.Invoke(() => Items.Add(item));
-        }
-
-        private void OnItemUpdated(Item item)
-        {
-            Application.Current.Dispatcher.Invoke(() =>
-            {
-                var existing = Items.FirstOrDefault(x => x.Id == item.Id);
-                if (existing != null)
-                {
-                    existing.Name = item.Name;
-                    existing.Value = item.Value;
-                }
-            });
-        }
-
-        private void OnItemDeleted(int id)
-        {
-            Application.Current.Dispatcher.Invoke(() =>
-            {
-                var existing = Items.FirstOrDefault(x => x.Id == id);
-                if (existing != null)
-                    Items.Remove(existing);
-            });
         }
 
         // CARD GESTION ---------------------------------------------------------------------------------------
@@ -863,44 +934,63 @@ namespace DnDParker.Core
                 }
             }
 
-        private void Grid_Drop_Token(object sender, DragEventArgs e)
+        private async void Grid_Drop_Token(object sender, DragEventArgs e)
         {
             var draggedImage = e.Data.GetData(typeof(Image)) as Image;
             var targetGrid = sender as Grid;
 
             if (draggedImage == null || targetGrid == null)
-            {
                 return;
-            }
 
-            // Vérifier si le parent de draggedImage est bien un Grid
             var draggedGrid = VisualTreeHelper.GetParent(draggedImage) as Grid;
-
-            // Si draggedGrid est null, sortir de la méthode
             if (draggedGrid == null)
-            {
                 return;
-            }
 
+            // Vérifier que les tags des grilles correspondent sur les 9 premiers caractères
+            if (targetGrid.Children.OfType<Image>().FirstOrDefault()?.Source != null ||
+                draggedGrid.Tag.ToString().Substring(0, 9) != targetGrid.Tag.ToString().Substring(0, 9))
+                return;
+
+            // --- Déplacer visuellement ---
             var targetImage = targetGrid.Children.OfType<Image>().FirstOrDefault();
-
-            if (targetImage == null) // Si aucun contrôle Image n'existe encore
+            if (targetImage == null)
             {
                 targetImage = new Image { Stretch = Stretch.UniformToFill };
                 targetGrid.Children.Add(targetImage);
             }
 
-            // Vérifier que le Tag de la grille source et de la grille cible sont identiques
-            if (targetImage.Source == null &&
-                (draggedGrid.Tag.ToString().Substring(0, 9) == targetGrid.Tag.ToString().Substring(0, 9)))
-            {
-                // Déplacer l'image vers la nouvelle grille
-                targetImage.Source = draggedImage.Source;
+            targetImage.Source = draggedImage.Source;
+            draggedImage.Source = null;
 
-                // Supprimer l'image de la grille source
-                draggedImage.Source = null;
+            // --- Mettre à jour l'état interne ---
+            string tagDragged = draggedGrid.Tag.ToString();
+            string tagTarget = targetGrid.Tag.ToString();
+
+            // Type de token : Life / Spell / Trap
+            string tokenType = tagDragged.Split('_')[0];
+
+            List<string> tokenList = tokenType switch
+            {
+                "Life" => LifeTokens,
+                "Spell" => SpellTokens,
+                "Trap" => TrapTokens,
+                _ => null
+            };
+
+            if (tokenList != null)
+            {
+                // Retirer l'ancien tag et ajouter le nouveau
+                tokenList.Remove(tagDragged);
+                tokenList.Add(tagTarget);
             }
+
+            // --- Identifier le joueur ---
+            string player = tagDragged.Substring(tokenType.Length, tagDragged.IndexOf('_') - tokenType.Length);
+
+            // --- Envoyer le mouvement via SignalR ---
+            await _signalR.SendTokenMove(_gameId, player, tokenType, tagDragged, tagTarget);
         }
+
 
 
         private void Grid_DragOver_Token(object sender, DragEventArgs e)
@@ -1059,46 +1149,87 @@ namespace DnDParker.Core
 
         private void ValidatePassword(object sender, RoutedEventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(PasswordBox.Password) && !string.IsNullOrWhiteSpace(ConfirmPasswordBox.Password))
+            // ✅ 1. Lire IMMEDIATEMENT
+            string password = PasswordBox?.Password;
+            string confirm = ConfirmPasswordBox?.Password;
+
+            // 🔒 Sécurité null
+            if (PasswordBox == null || ConfirmPasswordBox == null)
+                return;
+
+            if (string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(confirm))
             {
-                if (PasswordBox.Password == ConfirmPasswordBox.Password)
-                {
-                    PasswordPopup.Visibility = Visibility.Collapsed;
-                    passwordMd = PasswordBox.Password;
-                }
-                else
-                {
-                    MessageBox.Show("Les mots de passe ne correspondent pas.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show(
+                    "Les champs ne peuvent pas être vides.",
+                    "Erreur",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
             }
-            else
+
+            if (password != confirm)
             {
-                MessageBox.Show("Les champs ne peuvent pas être vides.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "Les mots de passe ne correspondent pas.",
+                    "Erreur",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return;
             }
+
+            // ✅ 2. Stockage
+            passwordMd = password;
+
+            // ✅ 3. Nettoyage AVANT disparition
+            PasswordBox.Clear();
+            ConfirmPasswordBox.Clear();
+
+            // ✅ 4. ENSUITE seulement on cache
+            PasswordPopup.Visibility = Visibility.Collapsed;
         }
 
-        private void CheckPasswordAsync(object sender, RoutedEventArgs e)
+        private void CheckPassword(object sender, RoutedEventArgs e)
         {
-            if (CheckPasswordBox.Password == passwordMd)
-            {
-                CheckPasswordPopup.Visibility = Visibility.Collapsed; // Ferme la popup
-                CheckPasswordBox.Password = ""; // Reset le champ
+            if (CheckPasswordBox == null)
+                return;
 
-                // Exécute l'action prévue
+            var entered = CheckPasswordBox.Password;
+
+            if (entered == passwordMd)
+            {
+                CheckPasswordBox.Clear();
+                CheckPasswordPopup.Visibility = Visibility.Collapsed;
                 pendingAction?.Invoke();
             }
             else
             {
-                MessageBox.Show("Mot de passe incorrect.", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    "Mot de passe incorrect.",
+                    "Erreur",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
+        }
+
+        private void PasswordBox_Loaded(object sender, RoutedEventArgs e)
+        {
+            var pb = sender as PasswordBox;
+            pb.Clear();
+        }
+
+        private void ConfirmPasswordBox_Loaded(object sender, RoutedEventArgs e)
+        {
+            var pb = sender as PasswordBox;
+            pb.Clear();
         }
 
         private void ShowCheckPasswordPopup(Action actionOnSuccess)
         {
-            CheckPasswordPopup.Visibility = Visibility.Visible;
-
-            // Stocke l'action à exécuter si le mot de passe est correct
-            pendingAction = actionOnSuccess;
+            Dispatcher.Invoke(() =>
+            {
+                pendingAction = actionOnSuccess;
+                CheckPasswordPopup.Visibility = Visibility.Visible;
+            });
         }
 
         private void ExitCheckPassword_Click(object sender, RoutedEventArgs e)

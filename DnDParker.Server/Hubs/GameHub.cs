@@ -1,35 +1,52 @@
 ﻿using DnDParker.Shared.Models;
 using Microsoft.AspNetCore.SignalR;
+using System.Diagnostics;
+
 
 namespace DnDParker.Server.Hubs;
 
 public class GameHub : Hub
 {
-    // Quand un joueur rejoint une partie
-    public async Task JoinGame(string gameId)
+
+    private static readonly Dictionary<Guid, string> _mdPasswords = new();
+
+    public async Task SetMdPassword(Guid gameId, string password)
     {
-        await Groups.AddToGroupAsync(Context.ConnectionId, gameId);
+        _mdPasswords[gameId] = password;
+        await Clients.Group(gameId.ToString())
+            .SendAsync("MdPasswordSet");
     }
 
-    // Quand un joueur quitte une partie
-    public async Task LeaveGame(string gameId)
+    public Task<string?> GetMdPassword(Guid gameId)
     {
-        await Groups.RemoveFromGroupAsync(Context.ConnectionId, gameId);
+        _mdPasswords.TryGetValue(gameId, out var password);
+        return Task.FromResult(password);
     }
 
-    // Exemples : ajouter / mettre à jour / supprimer un item pour une partie
-    public async Task AddItem(string gameId, Item item)
+    public override async Task OnConnectedAsync()
     {
-        await Clients.Group(gameId).SendAsync("ItemAdded", item);
+        var gameId = Context.GetHttpContext()?.Request.Query["gameId"];
+        Debug.WriteLine($"Connected {Context.ConnectionId} gameId={gameId}");
+
+    if (Guid.TryParse(gameId, out var gid))
+    {
+        await Groups.AddToGroupAsync(Context.ConnectionId, gid.ToString());
+        Debug.WriteLine($"Ajouté au groupe {gid}");
+    }
+    else
+    {
+            Debug.WriteLine("⚠️ gameId invalide ou absent");
     }
 
-    public async Task UpdateItem(string gameId, Item item)
-    {
-        await Clients.Group(gameId).SendAsync("ItemUpdated", item);
+    await base.OnConnectedAsync();
     }
 
-    public async Task DeleteItem(string gameId, int itemId)
+    public async Task TokenMoved(Guid gameId, string player, string tokenType, string fromTag, string toTag)
     {
-        await Clients.Group(gameId).SendAsync("ItemDeleted", itemId);
+        Debug.WriteLine($"TokenMoved reçu | gameId={gameId} | {fromTag} -> {toTag}");
+
+        // Envoyer le mouvement à tous les autres joueurs du même groupe
+        await Clients.OthersInGroup(gameId.ToString())
+            .SendAsync("TokenMoved", player, tokenType, fromTag, toTag);
     }
 }

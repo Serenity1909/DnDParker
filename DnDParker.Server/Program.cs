@@ -40,6 +40,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 // Hub SignalR
-app.MapHub<GameHub>("/hub");
+app.MapHub<GameHub>("/gamehub");
 
 app.Run();

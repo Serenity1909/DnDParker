@@ -260,12 +260,31 @@
             <StackPanel Background="#CC313131" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0">
                 <TextBlock Text="Saisie du mot de passe du MD" Foreground="White" FontSize="45" FontFamily="Blackadder ITC" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="10" />
 
-                <TextBlock Text="Mot de passe" Foreground="White" FontSize="30" FontFamily="Blackadder ITC" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="10,10,0,10" />
-                <PasswordBox x:Name="PasswordBox" local:PasswordHelper.Attach="True" local:PasswordHelper.Password="{Binding Password, Mode=TwoWay}" Width="200" Margin="0,0,0,0" Foreground="Black" FontSize="20" FontFamily="Blackadder ITC" />
+                <TextBlock Text="Mot de passe"
+           Foreground="White"
+           FontSize="30"
+           FontFamily="Blackadder ITC"
+           HorizontalAlignment="Center"
+           Margin="10,10,0,10"/>
 
-                <TextBlock Text="Confirmer le mot de passe" Foreground="White" FontSize="30" FontFamily="Blackadder ITC" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="10,10,0,10" />
-                <PasswordBox x:Name="ConfirmPasswordBox" local:PasswordHelper.Attach="True" local:PasswordHelper.Password="{Binding ConfirmPassword, Mode=TwoWay}" Width="200" Margin="0,0,0,0" Foreground="Black" FontSize="20" FontFamily="Blackadder ITC" />
+            <PasswordBox x:Name="PasswordBox"
+                Width="200"
+                FontSize="20"
+                FontFamily="Blackadder ITC"
+                Loaded="PasswordBox_Loaded"/>
 
+                <TextBlock Text="Confirmer le mot de passe"
+           Foreground="White"
+           FontSize="30"
+           FontFamily="Blackadder ITC"
+           HorizontalAlignment="Center"
+           Margin="10,10,0,10"/>
+
+                <PasswordBox x:Name="ConfirmPasswordBox"
+             Width="200"
+             FontSize="20"
+             FontFamily="Blackadder ITC"
+             Loaded="ConfirmPasswordBox_Loaded"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
                     <Button Content="Valider" Click="ValidatePassword" Margin="0,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" VerticalAlignment="Center" />
                     <Button x:Name="ClosePasswordPopup" Content="Quitter" Click="ExitGame_Click" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" />
@@ -280,7 +299,7 @@
                 <PasswordBox x:Name="CheckPasswordBox" Width="200" Margin="0,0,0,0" Foreground="Black" FontSize="20" FontFamily="Blackadder ITC" />
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
-                    <Button Content="Valider" Click="CheckPasswordAsync" Margin="0,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" VerticalAlignment="Center" />
+                    <Button Content="Valider" Click="CheckPassword" Margin="0,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" VerticalAlignment="Center" />
                     <Button Content="Quitter" Click="ExitCheckPassword_Click" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,10,0,10" Style="{StaticResource CustomButtonStyle}" Opacity="0.8" />
                 </StackPanel>
             </StackPanel>
