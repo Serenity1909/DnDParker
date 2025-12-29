@@ -352,21 +352,21 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Card Mialye weapon -->
-                <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon_Mialye" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage1Mialye" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\arc_court_des_anciens.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Mialye artefact -->
-                <Grid Tag="Artefact" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact_Mialye" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage2Mialye" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Mialye spell -->
-                <Grid Tag="Spell" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Spell" Background="#7F006F8C"
+                <Grid Tag="Spell_Mialye" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Spell" Background="#7F006F8C"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Spell" x:Name="BorderImage3Mialye" Stretch="Uniform" Source="Resources\Cards\Base\Spell\1\projectile_magique.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -387,35 +387,35 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Item 1 -->
-                <Grid Tag="Bagpack" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackMialye_1" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage1Mialye" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 2 -->
-                <Grid Tag="Bagpack" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackMialye_2" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage2Mialye" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 3 -->
-                <Grid Tag="Bagpack" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackMialye_3" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage3Mialye" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 4 -->
-                <Grid Tag="Bagpack" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackMialye_4" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage4Mialye" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 5 -->
-                <Grid Tag="Bagpack" Grid.Row="4" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackMialye_5" Grid.Row="4" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage5Mialye" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -507,21 +507,21 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Card Jozan weapon -->
-                <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon_Jozan" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage1Jozan" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\arbalete_de_la_foi.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Jozan artefact -->
-                <Grid Tag="Artefact" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact_Jozan" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage2Jozan" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Jozan spell -->
-                <Grid Tag="Spell" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Spell" Background="#7F006F8C"
+                <Grid Tag="Spell_Jozan" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Spell" Background="#7F006F8C"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Spell" x:Name="BorderImage3Jozan" Stretch="Uniform" Source="Resources\Cards\Base\Spell\1\restauration_supreme.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -542,35 +542,35 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Item 1 -->
-                <Grid Tag="Bagpack" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackJozan_1" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage1Jozan" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 2 -->
-                <Grid Tag="Bagpack" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackJozan_2" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage2Jozan" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 3 -->
-                <Grid Tag="Bagpack" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackJozan_3" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage3Jozan" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 4 -->
-                <Grid Tag="Bagpack" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackJozan_4" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage4Jozan" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 5 -->
-                <Grid Tag="Bagpack" Grid.Row="4" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackJozan_5" Grid.Row="4" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage5Jozan" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -662,21 +662,21 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Card Morkahn weapon -->
-                <Grid Tag="Weapon1" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon1_Morkhan" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage1Morkahn" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\hache_du_maitre.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Morkahn weapon -->
-                <Grid Tag="Weapon2" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon2_Morkhan" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                     AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage2Morkahn" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Morkahn artefact -->
-                <Grid Tag="Artefact" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact_Morkhan" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
                     AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage3Morkahn" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -696,28 +696,28 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Item 1 -->
-                <Grid Tag="Bagpack" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackMorkhan_1" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage1Morkahn" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 2 -->
-                <Grid Tag="Bagpack" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackMorkhan_2" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage2Morkahn" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 3 -->
-                <Grid Tag="Bagpack" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackMorkhan_3" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage3Morkahn" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 4 -->
-                <Grid Tag="Bagpack" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackMorkhan_4" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage4Morkahn" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -796,21 +796,21 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Card Regdar weapon -->
-                <Grid Tag="Weapon1" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon1_Regdar" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                       AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage1Regdar" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\epee_large.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Regdar weapon -->
-                <Grid Tag="Weapon2" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon2_Regdar" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage2Regdar" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Regdar artefact -->
-                <Grid Tag="Artefact" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact_Regdar" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage3Regdar" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -830,28 +830,28 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Item 1 -->
-                <Grid Tag="Bagpack" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackRegdar_1" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage1Regdar" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 2 -->
-                <Grid Tag="Bagpack" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackRegdar_2" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage2Regdar" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 3 -->
-                <Grid Tag="Bagpack" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackRegdar_3" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage3Regdar" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 4 -->
-                <Grid Tag="Bagpack" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackRegdar_4" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
                         AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage4Regdar" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -930,21 +930,21 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Card Lidda weapon -->
-                <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon_Lidda" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage1Lidda" Stretch="Uniform" Source="Resources\Cards\Base\Weapon\1\dague_de_lancer_equilibree.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Lidda artefact -->
-                <Grid Tag="Artefact1" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact1_Lidda" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage2Lidda" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Lidda artefact -->
-                <Grid Tag="Artefact2" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact2_Lidda" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage3Lidda" Stretch="Uniform" Source="Resources\Cards\Base\Artefact\1\amulette_de_yondalla.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -964,28 +964,28 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Item 1 -->
-                <Grid Tag="Bagpack" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackLidda_1" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage1Lidda" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 2 -->
-                <Grid Tag="Bagpack" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackLidda_2" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage2Lidda" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 3 -->
-                <Grid Tag="Bagpack" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackLidda_3" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage3Lidda" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 4 -->
-                <Grid Tag="Bagpack" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackLidda_4" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage4Lidda" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -1060,28 +1060,28 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Card Elwick weapon -->
-                <Grid Tag="Weapon" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
+                <Grid Tag="Weapon_Elwick" Grid.Row="0" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Weapon" Background="#7F9A4600"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Weapon" x:Name="BorderImage1Elwick" Stretch="Uniform" Source="Resources\Cards\Forbidden_forest\Weapon\1\staff_of_might.png" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Elwick artefact -->
-                <Grid Tag="Artefact1" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact1_Elwick" Grid.Row="1" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Artefact" x:Name="BorderImage2Elwick" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Elwick artefact -->
-                <Grid Tag="Artefact2" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
+                <Grid Tag="Artefact2_Elwick" Grid.Row="2" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Artefact" Background="#7FFFAF00"
                     AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Source="Resources\Cards\Forbidden_forest\Artefact\1\ring_of_ehlonna.png" Tag="Artefact" x:Name="BorderImag32Elwick" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Card Elwick spell -->
-                <Grid Tag="Spell" Grid.Row="3" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Spell" Background="#7F006F8C"
+                <Grid Tag="Spell_Elwick" Grid.Row="3" Grid.Column="0" PreviewMouseRightButtonUp="Border_RightClick_Spell" Background="#7F006F8C"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image Tag="Spell" x:Name="BorderImage4Elwick" Stretch="Uniform" PreviewMouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="30" Height="30" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="24" FontFamily="Blackadder ITC" FontWeight="Bold"/>
@@ -1102,35 +1102,35 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Item 1 -->
-                <Grid Tag="Bagpack" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackElwick_1" Grid.Row="0" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage1Elwick" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 2 -->
-                <Grid Tag="Bagpack" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackElwick_2" Grid.Row="1" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage2Elwick" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 3 -->
-                <Grid Tag="Bagpack" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackElwick_3" Grid.Row="2" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage3Elwick" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 4 -->
-                <Grid Tag="Bagpack" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackElwick_4" Grid.Row="3" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage4Elwick" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>
                 </Grid>
 
                 <!-- Item 5 -->
-                <Grid Tag="Bagpack" Grid.Row="4" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
+                <Grid Tag="BagpackElwick_" Grid.Row="4" Grid.Column="0" MouseRightButtonUp="Border_RightClick_Bagpack" Background="#7F000000"
               AllowDrop="True" DragOver="Grid_DragOver" Drop="Grid_Drop">
                     <Image x:Name="BagpackImage5Elwick" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
                     <Button Click="ClearImage_Click" HorizontalAlignment="Left" VerticalAlignment="Top" Width="20" Height="20" Background="Transparent" BorderBrush="Transparent" Content="X" Foreground="Red" FontSize="16" FontFamily="Blackadder ITC" FontWeight="Bold"/>

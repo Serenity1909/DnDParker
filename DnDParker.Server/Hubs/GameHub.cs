@@ -7,22 +7,6 @@ namespace DnDParker.Server.Hubs;
 
 public class GameHub : Hub
 {
-
-    private static readonly Dictionary<Guid, string> _mdPasswords = new();
-
-    public async Task SetMdPassword(Guid gameId, string password)
-    {
-        _mdPasswords[gameId] = password;
-        await Clients.Group(gameId.ToString())
-            .SendAsync("MdPasswordSet");
-    }
-
-    public Task<string?> GetMdPassword(Guid gameId)
-    {
-        _mdPasswords.TryGetValue(gameId, out var password);
-        return Task.FromResult(password);
-    }
-
     public override async Task OnConnectedAsync()
     {
         var gameId = Context.GetHttpContext()?.Request.Query["gameId"];
@@ -48,5 +32,14 @@ public class GameHub : Hub
         // Envoyer le mouvement à tous les autres joueurs du même groupe
         await Clients.OthersInGroup(gameId.ToString())
             .SendAsync("TokenMoved", player, tokenType, fromTag, toTag);
+    }
+
+    public async Task CardMoved(Guid gameId, string cardType, string cardImagePath, string fromTag, string toTag)
+    {
+        Debug.WriteLine($"CardMoved | {fromTag} -> {toTag}");
+
+        await Clients.OthersInGroup(gameId.ToString())
+            .SendAsync(
+                "CardMoved", cardType, cardImagePath, fromTag, toTag);
     }
 }

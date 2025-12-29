@@ -23,34 +23,16 @@ namespace DnDParker.Core.Services
                 await _connection.StartAsync();
         }
 
-        // ---------- MD PASSWORD ----------
-
-        public Task SetMdPasswordAsync(Guid gameId, string password)
-        {
-            return _connection.InvokeAsync("SetMdPassword", gameId, password);
-        }
-
-        public Task<string?> GetMdPasswordAsync(Guid gameId)
-        {
-            return _connection.InvokeAsync<string?>("GetMdPassword", gameId);
-        }
-
-        // ---------- EVENTS ----------
-
-        public void On(string methodName, Action handler)
-        {
-            _connection.On(methodName, handler);
-        }
-
+        #region *** TOKEN ***
         // ---------- TOKEN MOVEMENT ----------
 
-        // Envoyer le déplacement d’un token
         public Task SendTokenMove(Guid gameId, string player, string tokenType, string fromTag, string toTag)
         {
             return _connection.InvokeAsync("TokenMoved", gameId, player, tokenType, fromTag, toTag);
         }
 
-        // Recevoir un déplacement de token depuis le serveur
+        // ---------- TOKEN EVENTS ----------
+
         public void OnTokenMoved(Action<string, string, string, string> handler)
         {
             _connection.On("TokenMoved", (string player, string tokenType, string fromTag, string toTag) =>
@@ -58,5 +40,26 @@ namespace DnDParker.Core.Services
                 handler(player, tokenType, fromTag, toTag);
             });
         }
+        #endregion
+
+        #region *** CARD ***
+        // ---------- CARD MOVEMENT ----------
+
+        public Task SendCardMove(Guid gameId, string cardType, string cardImagePath, string fromTag, string toTag)
+        {
+            return _connection.InvokeAsync(
+                "CardMoved", gameId, cardType, cardImagePath, fromTag, toTag);
+        }
+
+        // ---------- CARD EVENTS ----------
+
+        public void OnCardMoved(Action<string, string, string, string> handler)
+        {
+            _connection.On("CardMoved", (string cardType, string cardImagePath, string fromTag,string toTag) =>
+            {
+                handler(cardType, cardImagePath, fromTag, toTag);
+            });
+        }
+        #endregion
     }
 }

@@ -6,6 +6,8 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
+using System.Net.Http.Json;
+using System.Numerics;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -13,7 +15,6 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Net.Http.Json;
 
 namespace DnDParker.Core
 {
@@ -135,15 +136,40 @@ namespace DnDParker.Core
                     });
                 });
 
+                _signalR.OnCardMoved((cardType, imagePath, fromTag, toTag) =>
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        Debug.WriteLine($"[CLIENT] CardMoved {fromTag} -> {toTag}");
+
+                        var fromGrid = FindGridByTag(fromTag);
+                        var toGrid = FindGridByTag(toTag);
+                        if (fromGrid == null || toGrid == null)
+                            return;
+
+                        var fromImage = fromGrid.Children.OfType<Image>().FirstOrDefault();
+                        if (fromImage?.Source == null)
+                            return;
+
+                        var targetImage = toGrid.Children.OfType<Image>().FirstOrDefault();
+                        if (targetImage == null)
+                        {
+                            targetImage = new Image { Stretch = Stretch.Uniform };
+                            toGrid.Children.Add(targetImage);
+                        }
+
+                        targetImage.Source = new BitmapImage(new Uri(imagePath, UriKind.RelativeOrAbsolute));
+                        targetImage.Tag = cardType;
+
+                        fromImage.Source = null;
+                        fromImage.Tag = null;
+                    });
+                });
+
+
                 // ✅ ENSUITE SEULEMENT
                 await _signalR.StartAsync();
-
-                if (!isHost)
-                {
-                    passwordMd = await _signalR.GetMdPasswordAsync(_gameId);
-                }
             };
-
 
             PasswordPopup.Visibility = isHost
                 ? Visibility.Visible
@@ -200,7 +226,7 @@ namespace DnDParker.Core
             }
 
             mediaPlayer.Open(new Uri(@"Resources/Music/InGameMusic.mp3", UriKind.Relative));
-            mediaPlayer.Play();
+            //mediaPlayer.Play();
             Level = level;
         }
 
@@ -233,13 +259,7 @@ namespace DnDParker.Core
              );
 
             await _signalR.StartAsync();
-
-            if (!isHost)
-            {
-                passwordMd = await _signalR.GetMdPasswordAsync(_gameId);
-            }
         }
-
 
         private async void LoadItemsAsync()
         {
@@ -689,21 +709,68 @@ namespace DnDParker.Core
                     {
                         DataObject data = new DataObject();
                         data.SetData(typeof(BitmapImage), bitmapImage);
-                        data.SetData(typeof(Image), imageControl); // Stocker l'Image
-                        if (imageControl.Tag != null)
+                        data.SetData(typeof(Image), imageControl);
+
+                        // 🔹 Catégorie métier
+                        string cardCategory = imageControl.Tag as string ?? "Unknown"; // <-- valeur par défaut
+                        data.SetData("CardCategory", cardCategory);
+
+                        // 🔥 CHEMIN IMAGE (source de vérité)
+                        string imagePath = "Unknown";
+
+                        if (imageControl.Source is BitmapImage bmp && bmp.UriSource != null)
                         {
-                            data.SetData(typeof(string), imageControl.Tag);
+                            // cas simple, BitmapImage avec UriSource
+                            imagePath = bmp.UriSource?.ToString();
                         }
                         else
                         {
-                            // Gérer l'erreur si Tag est null
-                            Console.WriteLine("Tag is null for image: " + imageControl.Name);
+                            imagePath = ImageExtensions.GetImagePath(imageControl) ?? "Unknown";
+                        }
+
+                        if (imageControl.Source is BitmapSource bitmapSource)
+                        {
+                            // convertir BitmapSource en BitmapImage pour récupérer UriSource
+                            if (bitmapSource is BitmapFrame frame && frame.Decoder != null)
+                            {
+                                var uri = frame.Decoder;
+                                if (uri != null)
+                                    imagePath = uri.ToString();
+                            }
+                        }
+
+                        // Stocker dans la propriété attachée
+                        ImageExtensions.SetImagePath(imageControl, imagePath);
+
+                        // Ajouter dans le DataObject
+                        data.SetData("ImagePath", imagePath);
+                       
+                        // Valeur par défaut pour éviter null
+                        if (string.IsNullOrEmpty(imagePath))
+                        {
+                            imagePath = "Unknown";
                         }
 
                         DragDrop.DoDragDrop(imageControl, data, DragDropEffects.Move);
                     }
                 }
             }
+        }
+
+        public static class ImageExtensions
+        {
+            public static readonly DependencyProperty ImagePathProperty =
+                DependencyProperty.RegisterAttached(
+                    "ImagePath",
+                    typeof(string),
+                    typeof(ImageExtensions),
+                    new PropertyMetadata(null));
+
+            public static void SetImagePath(UIElement element, string value)
+                => element.SetValue(ImagePathProperty, value);
+
+            public static string GetImagePath(UIElement element)
+                => (string)element.GetValue(ImagePathProperty);
         }
 
         private void Grid_DragOver(object sender, DragEventArgs e)
@@ -728,99 +795,87 @@ namespace DnDParker.Core
             }
         }
 
-        private void Grid_Drop(object sender, DragEventArgs e)
+        private async void Grid_Drop(object sender, DragEventArgs e)
         {
             var draggedImageSource = e.Data.GetData(typeof(BitmapImage)) as BitmapImage;
             var draggedImage = e.Data.GetData(typeof(Image)) as Image;
-            var draggedCategory = e.Data.GetData(typeof(string)) as string;
+            var draggedCategory = e.Data.GetData("CardCategory") as string;
+            var imagePath = e.Data.GetData("ImagePath") as string;
             var targetGrid = sender as Grid;
 
             if (draggedImageSource == null || draggedImage == null || targetGrid == null)
-            {
                 return;
-            }
 
-            string targetCategory = targetGrid.Tag as string;
-
-            // Vérification pour éviter les null
-            targetCategory = targetCategory != null ? new string(targetCategory.Where(char.IsLetter).ToArray()) : "";
-            draggedCategory = draggedCategory != null ? new string(draggedCategory.Where(char.IsLetter).ToArray()) : "";
-
-            // Vérifier si la catégorie correspond (ou si c'est un Bagpack)
-            if (targetCategory != "Bagpack" && targetCategory != draggedCategory)
-            {
+            var sourceGrid = VisualTreeHelper.GetParent(draggedImage) as Grid;
+            if (sourceGrid == null)
                 return;
-            }
+
+            string fromTag = sourceGrid.Tag as string;
+            string toTag = targetGrid.Tag as string;
+
+            if (string.IsNullOrEmpty(fromTag) || string.IsNullOrEmpty(toTag))
+                return;
+
+            // =========================
+            // 🧠 VALIDATION MÉTIER
+            // =========================
+
+            string targetCategory = new string(toTag.Where(char.IsLetter).ToArray());
+            string cleanDraggedCategory = draggedCategory != null
+                ? new string(draggedCategory.Where(char.IsLetter).ToArray())
+                : "";
+
+            if (!targetCategory.StartsWith("Bagpack") &&
+                !targetCategory.StartsWith(cleanDraggedCategory))
+                return;
 
             var targetImage = targetGrid.Children.OfType<Image>().FirstOrDefault();
-
-            if (targetImage == null) // Si aucun contrôle Image n'existe encore
+            if (targetImage == null)
             {
                 targetImage = new Image { Stretch = Stretch.UniformToFill };
                 targetGrid.Children.Add(targetImage);
             }
 
-            if (targetImage.Source == null) // Vérifier si l'image est vide (Bagpack vide)
-            {
-                // Déplacer l'image vers la nouvelle grille
-                targetImage.Source = draggedImageSource;
-                targetImage.Tag = draggedCategory;
+            bool isSwap = targetImage.Source != null;
 
-                // Supprimer l'image de la grille source
+            // ❌ interdit défausse → slot occupé
+            if (isSwap && draggedImage.Tag as string == "DiscardPile")
+                return;
+
+            // =========================
+            // 🖼️ APPLICATION VISUELLE
+            // =========================
+
+            if (!isSwap)
+            {
+                // MOVE SIMPLE
+                targetImage.Source = draggedImageSource;
+
                 draggedImage.Source = null;
-
-                // Si la carte vient de la pile de défausse, supprimer la carte de la défausse
-                if (draggedImage.Tag as string == "DiscardPile")
-                {
-                    var cardToRemove = discardedCards.FirstOrDefault(c => c.ImageSource == draggedImageSource);
-                    if (cardToRemove != null)
-                    {
-                        discardedCards.Remove(cardToRemove);
-                    }
-                }
-                else
-                {
-                    // Associer une carte avec l'image source
-                    var cardToRemove = DragDropController.GetCardFromCategory(draggedCategory, draggedImageSource, cardCategories);
-                    if (cardToRemove != null)
-                    {
-                        var removeCardCategories = new DragDropController();
-                        removeCardCategories.RemoveCardFromCategories(cardToRemove, cardCategories);
-                        cardWindow.Close();
-                    }
-                }
             }
-            else // Si la grille cible est déjà occupée, on échange les cartes
+            else
             {
-                // Vérifier si l'image vient de la pile de défausse
-                if (draggedImage.Tag as string == "DiscardPile")
-                {
-                    return;
-                }
-
+                // SWAP
                 var tempSource = targetImage.Source;
-                var tempCategory = targetImage.Tag as string;
 
-                var sourceGrid = VisualTreeHelper.GetParent(draggedImage) as Grid;
-                if (sourceGrid == null)
-                    return;
-
-                string sourceCategory = sourceGrid.Tag as string;
-
-                // Vérification pour éviter les null
-                sourceCategory = sourceCategory != null ? new string(sourceCategory.Where(char.IsLetter).ToArray()) : "";
-                tempCategory = tempCategory != null ? new string(tempCategory.Where(char.IsLetter).ToArray()) : "";
-
-                // Vérifier si l'ancienne carte peut retourner dans son emplacement d'origine
-                if (sourceCategory != "Bagpack" && sourceCategory != tempCategory)
-                    return;
-
-                // Effectuer l'échange
                 targetImage.Source = draggedImageSource;
-                targetImage.Tag = draggedCategory;
 
                 draggedImage.Source = tempSource;
-                draggedImage.Tag = tempCategory;
+            }
+
+            // =========================
+            // 🌐 SYNC SERVEUR
+            // =========================
+
+            if (!string.IsNullOrEmpty(imagePath))
+            {
+                await _signalR.SendCardMove(
+                    _gameId,
+                    cleanDraggedCategory,
+                    imagePath,
+                    fromTag,
+                    toTag
+                );
             }
         }
 
@@ -990,8 +1045,6 @@ namespace DnDParker.Core
             // --- Envoyer le mouvement via SignalR ---
             await _signalR.SendTokenMove(_gameId, player, tokenType, tagDragged, tagTarget);
         }
-
-
 
         private void Grid_DragOver_Token(object sender, DragEventArgs e)
         {
